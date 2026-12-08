@@ -36,7 +36,7 @@ Grades:
 - **INFERRED**: follows from the two above, not run.
 - **PROPOSED**: a D3 candidate.
 
-Kimi reproduces D2-R8 and the Microsoft K3 experiment independently (EXO-552 claim, 15:00Z). This document does not repeat that work: §3.5 holds a placeholder for Kimi's results.
+Kimi's independent D2-R8 reproduction remains outstanding. The Microsoft K3 artifacts were recovered and independently receipt-checked in D2-R10; §4.3 now records their supported findings and evidence limits (`10-session-recovery.md`, PR #11).
 
 ## 1. Source-pinned capability audit
 
@@ -187,15 +187,28 @@ So no outbox, inbox or saga is proposed. The smallest needs are:
 - (b) an explicit *unknown outcome* state for `ExternalHost` effects whose completion is absent after recovery;
 - (c) per-effect metadata saying whether a reconcile query exists. OGAR `EffectClass` is the natural home: it already classifies, and it is the one registry.
 
-### 4.3 Kimi's K3 (Microsoft side): pending
+### 4.3 Microsoft K3: recovered evidence and limits (D2-R10)
 
-Kimi's claim on EXO-552 includes a K3-equivalent R0 experiment: a deterministic fault between an external effect and its completion record. That result is not yet posted. When it lands, it goes here, compared by guarantee rather than by mechanism:
+The original artifacts are preserved in `receipts/k3-microsoft/`; `10-session-recovery.md` is the independent receipt review. Nothing was rerun for this update.
 
-- whether the reference repeats the effect;
-- whether it surfaces an unknown outcome;
-- what it persists to tell the difference.
+| case | supported by recovered raw artifacts | not independently established |
+|---|---|---|
+| `k3c-control` | completed; one effect | — |
+| `k3b-raw` | the same instance/execution/activity ran on two workers after the postmaster fault; two external rows landed; the orchestration then completed | every other crash boundary; a blanket exactly-once claim is falsified for this unguarded schedule |
+| `k3i-idem` | completed; one external row | the claimed second attempt and `ON CONFLICT (run_tag) DO NOTHING` no-op: executed SQL and the second-attempt worker log are absent |
+| `k3a-nocontract` | failed; one external row | the claimed uniqueness-violation/`app_error` path: DDL and the replayed database error are absent |
 
-Until then, the B-05 comparison from D2-R8 §9 stands unchanged. B-05's kill was not placed in this window.
+For `k3b`, the tested window is **after the separate-cluster effect was observable and before the interrupted activity returned**. The receipt's two activity-execution lines and matching row timestamps support takeover re-drive and external-effect duplication. The strictly narrower interval after activity SQL return but before provider completion recording remains **UNVERIFIED/BLOCKED**.
+
+Guarantees remain distinct:
+
+- **External effect identity:** a caller/external-system key can make a repeated effect harmless. The recovered `k3i` outcome is consistent with that arrangement but does not independently prove its SQL mechanism.
+- **Durable execution completion:** `k3b` recorded completion only after re-drive; the first attempt had no completion that could prevent the second execution.
+- **Acknowledgement-token idempotency:** R1's no-second-completion-on-repeated-ack contract is neither external effect identity nor proof that an effect executed once.
+- **Native transactional effects:** same-cycle native mutations are atomic with intake, unlike the K3 separate-cluster effect.
+- **Unknown external outcomes:** absence of completion after a crash does not prove absence of the effect. Reconciliation must query the external owner by effect identity, or the outcome must remain explicit unknown rather than being silently retried as certainly-not-done.
+
+B-05 remains a different schedule: its insert activity had completed before the later crash. The recovered K3 evidence fills the earlier post-effect/pre-return comparison gap, no more. Both witnessed stacks duplicated an unguarded nontransactional external effect in their respective tested K3 schedules; this is not a claim that all failure boundaries are equivalent.
 
 ## 5. D — G1–G8 obligation matrix
 
@@ -364,7 +377,7 @@ Classes:
 | F21, F24 (redelivery runs again) | G3 + G4 | Located: the WAL dedups (B1); the intake never presents the same identity (§3.3) |
 | F25 (ack is not acceptance) | G3 + G4 | Native analogue: `Committed` / `Reconciled` *is* durable acceptance at the WAL; what is missing is upstream of it |
 | F29 (no save before the first boundary) | — | Unchanged (D2-R8 K1). See the note on Kimi's P2 below |
-| F30 (effect duplication) | G6 | Unchanged: real kill in D2-R8 K3. The Microsoft side is pending from Kimi |
+| F30 (effect duplication) | G6 | Real kill in D2-R8 K3; recovered Microsoft `k3b` independently supports the same duplication guarantee gap in its tested post-effect/pre-return schedule (D2-R10) |
 | F31 (handle resolves to another plan) | G1, G2, G1b | Composed historical read (A1); silent answers remain (A2, A3) |
 | F32, F33 | — | Hold (D2-R8) |
 | F36 (resume without wait correlation) | — | Not on this path |

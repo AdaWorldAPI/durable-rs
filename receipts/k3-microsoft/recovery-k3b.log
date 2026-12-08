@@ -1,0 +1,19 @@
+completed
+2
+ id | run_tag |              ts               
+----+---------+-------------------------------
+  8 | k3b-raw | 2026-12-08 23:13:28.597109+08
+  9 | k3b-raw | 2026-12-08 23:13:58.672143+08
+(2 rows)
+
+2026-12-08T15:13:28.587936Z  INFO duroxide::activity: Executing SQL as 'postgres': SELECT public.k3_effect('k3b-raw') instance_id=70f60025 execution_id=1 orchestration_name=pg_durable::orchestration::execute-function-graph orchestration_version=1.0.0 activity_name=pg_durable::activity::execute-sql activity_id=10 worker_id=work-0-4600
+2026-12-08T15:13:58.659871Z  INFO duroxide::activity: Executing SQL as 'postgres': SELECT public.k3_effect('k3b-raw') instance_id=70f60025 execution_id=1 orchestration_name=pg_durable::orchestration::execute-function-graph orchestration_version=1.0.0 activity_name=pg_durable::activity::execute-sql activity_id=10 worker_id=work-1-2d57
+2026-12-08T15:13:58.673183Z  INFO duroxide::activity: SQL returned 1 rows instance_id=70f60025 execution_id=1 orchestration_name=pg_durable::orchestration::execute-function-graph orchestration_version=1.0.0 activity_name=pg_durable::activity::execute-sql activity_id=10 worker_id=work-1-2d57
+2026-12-08T15:14:03.989310Z  INFO duroxide::activity: SQL returned 1 rows instance_id=70f60025 execution_id=1 orchestration_name=pg_durable::orchestration::execute-function-graph orchestration_version=1.0.0 activity_name=pg_durable::activity::execute-sql activity_id=16 worker_id=work-1-2d57
+2026-12-08T15:14:04.233868Z  INFO duroxide::orchestration: Function completed (result size: 42 bytes) instance_id=70f60025 execution_id=1 orchestration_name=pg_durable::orchestration::execute-function-graph orchestration_version=1.0.0
+5e65e396|k3-plain|completed
+2686d292|k3-crash-plain|failed
+15120ea6|k3a-nocontract|failed
+25a7cd07|k3c-control|completed
+86405af3|k3i-idem|completed
+70f60025|k3b-raw|completed
