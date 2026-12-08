@@ -35,15 +35,39 @@ Answer to the sharpened question, from the empirical side: **Microsoft must reco
 | External events | `df.signal`, `df.race`, `df.wait_for_signal` | New-intake category → persist independently verifiable evidence | OBSERVED / PROPOSED |
 | Durable entities (stateful) | not in pg_durable 0.2.10 surface | DR MapTable via #1993 fire-and-forget cycle writer | N/A / OBSERVED (#1993 merged b34d195c) |
 | Termination / cancellation | `df.cancel`, cancel-status consistency e2e | Sticky terminal state before checks (action.rs:337-340) | OBSERVED / OBSERVED |
-| Effect dedup / at-least-once + ack idempotency | Conformance dedup/replay modules (207 PASS on PG 16.2) | commit_before_effect at F000 (fold-only); effect class via commit_via; landed witness = D3 gap | OBSERVED (R0) / PARTIAL (native — EXO-506, D3 deferred) |
-| Crash recovery | replay from persisted history — kill -9 postmaster mid-activity → recovered `completed`, effect exactly once (B-05, receipts/r0/crash-baseline-b05.txt) | Replay from version basis; physical crash persistence NOT proven for native | OBSERVED (R0) / UNVERIFIED (native) |
-| Exactly-once | not claimed by Microsoft (at-least-once + idempotent activities is the documented posture) | Same posture required; PR #3 language corrected accordingly | OBSERVED |
+| External-effect identity / re-drive | Recovered K3 `k3b`: after a postmaster kill in the tested post-effect / pre-activity-return window, the same activity executed on two workers, two external rows landed, and the orchestration completed. `k3i` ended completed with one row, but its claimed `ON CONFLICT` no-op mechanism is UNVERIFIED from the recovered raw artifacts | D2-R8 K3 repeated the external effect after re-drive; no effect-completion mechanism exists in the witnessed composition (G6). Native transactional mutations in the same intake cycle are a different guarantee | OBSERVED FROM RECOVERED RECEIPT (`k3b`) / OBSERVED (native D2-R8) |
+| Durable completion / ack-token idempotency | Activity completion is persisted in provider history; R1 separately specifies that repeating an acknowledgement token must not enqueue another completion. Neither is the external system's effect-identity key | WAL `(cycle, hash)` reconciliation is not durable external-effect completion; the missing execution/effect identity binding remains G3+G4/G6 | OBSERVED (R0/R1 contracts) / PARTIAL (native) |
+| Crash recovery | B-05: kill during a later sleep after the insert activity completed → recovered `completed`, one effect. K3 tested a different, earlier window: interrupted activity re-executed and the unguarded external effect duplicated | Replay from version basis; D2-R8 K2 survives seal-before-ack, while K3 repeats an external effect. Physical machine/storage crash persistence remains unproven | OBSERVED (R0 and native process-kill domains); machine/power loss UNVERIFIED |
+| Exactly-once | **Not established for an unguarded nontransactional external effect:** recovered `k3b` observed two effects. One final row in `k3i` is one run's outcome, not a general exactly-once guarantee | Same posture required; D2-R8 K3 observed duplication. Explicit unknown-outcome/reconciliation semantics remain necessary | OBSERVED counterexample to a blanket exactly-once claim |
 
 ## 3. Conformance evidence for R0
 
 - duroxide 0.1.30: 48/48 suites PASS (sqlite_provider_validations 219, replay_engine 192).
 - duroxide-pg 0.1.34: 38 unit PASS; **207/207 provider conformance PASS** vs embedded PostgreSQL 16.2 (receipts/r0/).
 - pg_durable 0.2.10: build + install + worker startup + `df.validate_installation()` on PostgreSQL 17.6 (source build); full SQL E2E catalog executed — results in receipts/r0/e2e-results.txt.
+
+## 3.1 Recovered Microsoft K3 evidence (D2-R10)
+
+Original artifacts: `receipts/k3-microsoft/`. Independent receipt review and archive inventory: `docs/d2r/10-session-recovery.md`. These were recovered, not rerun in D2-R10.
+
+| case | recovered raw outcome | evidence grade |
+|---|---|---|
+| `k3c-control` | completed; one effect | OBSERVED FROM RECOVERED RECEIPT |
+| `k3b-raw` | same activity executed on two workers for one instance/execution; two external rows; orchestration completed | SUPPORTED: re-drive and duplicated unguarded external effect in the tested post-effect / pre-activity-return crash window |
+| `k3i-idem` | completed; one external row | FINAL OUTCOME SUPPORTED; claimed `ON CONFLICT` no-op and second attempt UNVERIFIED because source/SQL and re-drive log are absent |
+| `k3a-nocontract` | failed; one external row | FINAL OUTCOME SUPPORTED; claimed uniqueness-violation path UNVERIFIED because DDL and replayed database error are absent |
+
+The strict post-activity-return / pre-completion-record boundary remains **UNVERIFIED/BLOCKED**. B-05 and K3 are not interchangeable: B-05 crashed after the insert activity had completed; `k3b` interrupted the activity after its separate-cluster effect became visible but before return.
+
+Five identities/guarantees must not be collapsed:
+
+1. **External effect identity** belongs to the caller/external owner and can deduplicate a repeated effect.
+2. **Durable execution completion** is provider/history evidence; `k3b` completed only after re-drive.
+3. **Acknowledgement-token idempotency** prevents duplicate completion enqueueing for a repeated ack; it does not prove one external effect.
+4. **Native transactional effects** can commit atomically with intake in the same native cycle; the K3 external insert was not in that transaction domain.
+5. **Unknown external outcome** is the honest recovery state when completion is absent and no external reconciliation answer exists. An absent completion record alone cannot distinguish “effect lost” from “effect landed”.
+
+Accordingly, the comparison claim is narrow: both witnessed stacks duplicated an unguarded nontransactional external effect in their tested K3 schedules. The recovered evidence does not establish equivalence at untested fault boundaries or a universal exactly-once guarantee from caller-side conflict handling.
 
 ## 4. Deliberate non-goals (per ruling)
 
