@@ -10,7 +10,7 @@ This document holds witnesses and an audit. **D3 is not approved.** Nothing chan
 
 | tree | revision |
 |---|---|
-| durable-rs | branch based on `26d541b` (main, #10 and #11 merged) |
+| durable-rs | branch based on `f2b13e1` (main, #12 merged) |
 | lance-graph | `075602c` |
 | OGAR | `e1e3734` |
 | Lance | `lance`, `lance-table`, `lance-table-runtime`, `lance-io` 15.0.0; `object_store` 0.14.2; `arrow` 59.3.3 |
@@ -24,6 +24,7 @@ Every run used `cargo test --locked`. The exact resolution is in `receipts/d2r11
 | `run-commit_point.log` | C0–C2: 3 passed |
 | `run-route_claims.log` | Q4: 1 passed |
 | `run-relational_landing.log` | R1–R4: 4 passed |
+| `run-transport_ledger-release.log` | §10.1 byte ledger, stages A–F at 64, 1,024 and 4,096 tiles, release profile |
 | `disable-expected-version.log` | `strict`/`cas` without the expected version: all 6 P tests red |
 | `disable-cas-prereconcile.log` | `cas` without its first reconciliation: P5 red |
 | `disable-key-assertion.log` | `assert` without `AssertUniqueKeys`: P1–P5 red |
@@ -158,6 +159,22 @@ With the abandoned claim sealed before the kill, step 2 reads `last=3` and the t
 - **Abandoned claims** leave nothing, and their version is issued again after restore.
 - **Reconciliation precedes the claim** at the process level: restore is that reconciliation. It fast-forwards the clock to the store before any new claim. Within one owner's lifetime, no further reconciliation is needed before a claim, because the owner holds the clock.
 
+**Three states that must not be conflated.**
+
+| state | where it lives | authority | survives a kill? |
+|---|---|---|---|
+| **claimed route** | the clock tick inside `MapTable::claim`, in process memory | none: a claim is a reservation, never a fact | no. Q4 step 2: the claim leaves nothing |
+| **landed mutation** | the `MapTable`, applied on settle by `resolve` (`:580-613`) | the owner's resident state | no, unless published |
+| **published durable cycle** | the manifest the conditional create committed (§6) | the store: the one authoritative publication | yes. Q4 step 3 and C2 |
+
+Only the third state is durable, and restore rebuilds the second from it. A claimed route never needs reconciling with the store, because the store never saw it.
+
+**Redelivery (PARTIAL).** A redelivery is an input the owner has already published once. Reconciliation must consult the existing authority (the published cycles, through restore) before a new route version is allocated for it. Otherwise the same input lands twice under two cycle ids, and nothing at the commit point can see it, because the two frames differ.
+
+- **Already enough:** restore is that reconciliation for the clock. After restore, the owner's `MapTable` equals the published state, which is the existing authority. No second ledger is needed.
+- **Missing:** a way to ask, before `advance_lanes`, whether a pending input is already contained in the restored state. `MapLog` has no such comparison. A content-addressed check against the restored state is the shape it would take: the cycle's `batch_hash`, which the commit point already compares (P2–P4), offers one. Its necessity is shown by P3. Building the check is a production change.
+- **Not established:** what makes an input "the same input" (the domain key of a redelivery). That belongs to the producer, and it is open.
+
 The only way a reissued version can meet another frame with the same id is a zombie of the previous process committing late. That is the open overlap question above. If overlap is possible, `cas` resolves it at the commit point: same batch gives `Reconciled`, a different batch gives `HashConflict`, and a stale base gives `Fenced` (P2–P4).
 
 ## 5. Historical admission: which inputs are derivable, which need a binding
@@ -185,6 +202,20 @@ Unchanged from D2-R10: principal, grant revision (role→class unversioned) and 
 
 C1 and C2 are each other's disable: moving the hold across the one call flips the outcome. **The commit point is the conditional manifest create, and nothing else.**
 
+**The four kinds of write in one append (OBSERVED, C0; IN SOURCE, `lance-table-15.0.0/src/io/commit.rs`).**
+
+| write | mode | role | death right after it |
+|---|---|---|---|
+| `data/*.lance` | Overwrite, new path | payload bytes, unreferenced until published | garbage (C1) |
+| `_transactions/*.txn` | Overwrite, new path | the transaction record a conflict resolver reads | garbage (C1) |
+| `_versions/<u64::MAX - v>.manifest` | **Create** (conditional) | **the authoritative publication** | the version is committed (C2) |
+| `_versions/latest_version_hint.json` | Overwrite | **discovery metadata**: lets a reader skip listing `_versions/` | the version stays committed with a stale hint (C2) |
+
+- **Purpose of the overwrite after the create.** The hint is advisory. A reader that trusts a stale hint lists `_versions/` and finds the newer manifest. C2 is that case: the hint still names v1, and a fresh process reads `head=v2`.
+- **Maintenance is not publication.** Compaction, cleanup and index builds publish through the same conditional create, as new versions (§3). They are versions of the same chain, not a second authority.
+
+So a process that dies between the create and the hint overwrite has published, and every reader sees it. There is no window in which a committed version is invisible to a reader that lists.
+
 What C0–C2 do not cover: `LanceCycleWriter` itself. It commits through the same Lance path, but no hook was added to it, per the no-production-change rule. The machine-crash/fsync domain is also not covered (§7).
 
 ## 7. Local filesystem vs the production object store
@@ -202,6 +233,15 @@ What C0–C2 do not cover: `LanceCycleWriter` itself. It commits through the sam
 
 - **Atomic create on the production store.** The witness proves the guarantee against `object_store`'s local filesystem. On a production store, the guarantee holds iff that store implements conditional create atomically. AWS S3 (If-None-Match), GCS and Azure (preconditions) provide it. S3-compatible stores vary, and one without conditional put would silently weaken every fence in §1 to last-writer-wins. **Not tested here** (INFERRED from the handler map; no remote store was available). Before D3: name the production store and run C0–C2 and P1–P3 against it, or against an emulator that implements its conditional put.
 - **Durability of a returned put.** The local store's fsync behaviour, and a production store's read-after-write consistency, are outside the process-kill domain. That domain stays UNVERIFIED, as in D2-R8.
+
+**The guarantees a production store must supply** (each derived from one witness, none tested off the local filesystem):
+
+1. **Atomic conditional create:** of two concurrent creates of one manifest path, exactly one succeeds and the other sees `AlreadyExists`. P1–P3 and C0 depend on it.
+2. **A create that returned is visible to every later list and get** (read-after-write on new objects). C2 and restore depend on it.
+3. **A list of `_versions/` that returns every committed manifest**, so a stale hint is never authoritative. C2 depends on it.
+4. **Durability of an acknowledged put** across a machine failure. No witness here.
+
+The local result does not generalize. On a Windows filesystem the handler is rename-based, and on an S3-compatible store without conditional put, guarantee 1 is absent and every fence is silently last-writer-wins.
 
 ## 8. XLOG: the glove and the funnel as one address correspondence
 
@@ -270,20 +310,154 @@ Each part uses only existing primitives, and each is independently falsified.
 
 Not part of it: append idempotency, the experimental composite assertions, merge-insert, transaction-history retention, or any filter at restore.
 
-## 10. Open obligations
+## 10. Native transport: owner lanes to Lance
 
-1. **Topology:** can an old and a new process overlap on one store during a restart (EXO-555)? If not, P1–P4 are outside the contract and `cas` reduces to P5–P7 protection.
-2. **Production object store:** which store it is, and C0–C2 and P1–P3 run against it (§7).
+**Scope.** This section covers where payload bytes go from the owner's lanes to the manifest create (§6). It covers who owns them at each step, and which copies a constraint actually requires. Resident execution (§8) and physical encoding and I/O are measured separately. No snapshot isolation is assumed: there is no MVCC, copy-on-write or frozen image. The one owner mutates in place and never waits for a write.
+
+### 10.1 The byte ledger (OBSERVED, `transport_ledger.rs`)
+
+The probe uses a counting global allocator, switched on per stage on the measuring thread. The cycle is N tiles of W256 `u32` (1 KiB of lane values each) plus their presence parts, and it is measured at 64, 1,024 and 4,096 tiles. Bytes allocated bound the bytes copied: every payload-sized buffer below is filled by a copy. One caveat: a `realloc` is counted by its growth only, so a moving `realloc` copies more than it counts.
+
+| id | stage | code | bytes allocated ÷ lane bytes | allocations |
+|---|---|---|---|---|
+| A | `MapLog::advance_lanes` to submit: `LaneValues::payloads`, casts, marker (R0) | production | **2.85×** | per tile |
+| B | `Vec<SweepSlot>::clone`, `seal_cycle`'s retry cache (R1, `cycle_driver.rs:459`) | the same operation | **1.70×** | per slot |
+| C | `DetachedCycleBatch::freeze`: image clone into a `BTreeMap`, plus the hash (R2) | production | **1.88×** | per slot |
+| D | payload column through `FixedSizeBinaryBuilder::append_value`, as `build_batch` does (R3) | reproduced: `build_batch` is private | **3.03×** | builder growth |
+| D'1 | the same rows into one contiguous `Vec<u8>` | the alternative | **1.51×** | **1** |
+| D'2 | `FixedSizeBinaryArray::new(512, Buffer::from_vec(contig))` | the alternative | **56 B**, for any N | 1 |
+
+The ratios hold to two digits at all three sizes (1,024 tiles: A 2.84, B 1.69, C 1.87, D 3.00, D'1 1.50; 4,096 tiles: the same). The receipt lists them per size, together with timings.
+
+**Before Lance, today's path allocates about 9.4× the lane bytes per cycle (A+B+C+D). Built from one contiguous owned buffer, it would allocate 1.5×.**
+
+Two findings go beyond #2333's representation table:
+
+- **Presence is padded to a cast.** A tile's presence part is 32 bytes (256 bits), and it travels as a full 512-byte cast. Hence D'1 is 1.5× and not 1.0×. This is a physical-encoding choice (a `FixedSizeBinary(512)` column), not a transport requirement.
+- **A NULL landing row still occupies its slot.** The landing payload is held but written NULL (R2b), and in a `FixedSizeBinary(512)` column a NULL row still reserves 512 bytes. This doubles D against D'1.
+
+**Physical encoding and I/O, apart (OBSERVED; timings in the receipt).**
+
+- E: the whole seal through `LanceCycleWriter`.
+- F: a Lance append of the prebuilt batch alone (encode, write, manifest).
+
+E − F is the resident cost of B, C and D inside the writer; F is the floor no transport change moves. The timings are not cited here: they are single local runs and not comparative claims. The release-profile receipt records them.
+
+### 10.2 The descriptor-to-publication authority map
+
+Each row is one boundary on today's path.
+
+| # | boundary | who owns the bytes | borrowed | addressed by | transferred | newly allocated / copied | the constraint that requires it |
+|---|---|---|---|---|---|---|---|
+| 1 | owner lanes | the owner. intake `Owner`: `OwnedLane::{U32,I32}(Vec<_>)`, mutated in place through `&mut self` (`intake/src/lib.rs:338-420`). `MailboxSoA`: inline arrays, every mutation `&mut` (`mailbox_soa.rs:235-247`) | — | — | — | — | — |
+| 2 | glove (`borrow_all`, #2160; `MailboxLanes`; `CubeLanes`) | the owner, unchanged | yes, under the shared borrow: `Published<'a>` for a mailbox (`mailbox_soa.rs:247`), `&self` for intake | `LaneAddr` in the socket's `CoordSpace`, **valid for one publication only** (`mailbox-lanes/src/lib.rs:6-15`) | no | nothing | none. Witnessed zero-copy in R1 (§8) |
+| 3 | `advance_lanes` → `LaneValues::payloads()` (R0) | → the frame | — | lane, tile, part (the row key, `dt64-lance/src/lib.rs:99-101`) | the cast payloads into the `CycleFrame` | **full-lane `Vec<u8>`, then 512-byte chunks: two copies** (A) | **one** copy is required under the current wiring: the frame owns `Vec<u8>` payloads because the writer job is moved through a channel into a task that has no owner context. The **second** (full-lane intermediate) copy has no constraint |
+| 4 | `seal_cycle` retry cache (R1) | the driver | — | — | — | a clone of every slot (B) | a retry after a failed seal. On the `MapLog` path the log already holds the pending cycle (`resolve`), so the clone has no constraint there (#2333 step 3) |
+| 5 | `DetachedCycleBatch::freeze` (R2, R2b) | the batch | — | slot order, `BTreeMap` | — | an image of every payload, and a landing payload kept but written NULL (C) | the hash (H) needs the bytes, not an owned image of them: it can hash in place. P3 shows the hash itself is necessary. No constraint is shown for the image |
+| 6 | `build_batch` (R3) | Arrow | — | row order | — | builder copy plus growth (D) | Arrow needs a buffer it owns. `Buffer::from_vec` takes one without copying (D'2), **given** an owned contiguous `Vec`. That shows the builder copy is avoidable. It does not show that the `Vec` itself was necessary: that is row 3's question |
+| 7 | Lance encode, data and transaction writes | Lance | — | — | the buffers, into the writer | encoding buffers (F) | the physical format. Not a transport question |
+| 8 | the conditional manifest create | the store | — | the version | — | — | **the authoritative publication** (§6) |
+
+### 10.3 What actually requires a copy, and what does not
+
+**Cross-session finding (Durable Kimi, verified in source).** The native descriptor transport was designed and remains unwired. `batch_writer.rs:30-39` (Addendum-6) specifies the payload as a descriptor: (mailbox, dirty row range, cycle), "never owned delta bytes". The sink reads the bytes through `NodeRowPacket::as_le_bytes` **at flush time**, from the live store, so that one flush coalesces all earlier intents for a row ("last-state-wins"). `SweepSlot::payload` says the same: "a descriptor (a NodeRowPacket slice in production; bytes here)" (`persist_sink.rs:193`). Today's eager `Vec<u8>` (row 3) exists because the background writer was never given the owner and source context that flush-time resolution needs. **That is unfinished composition, not evidence that zero-copy needs a different architecture.**
+
+This corrects an earlier inference of this round: "one transfer copy at submit is required". It holds only **under the current wiring**, not as a property of the architecture.
+
+What the types do establish (IN SOURCE):
+
+- `Published<'a>` is a scoped shared borrow. While it lives, no column changes, because every mutation needs `&mut`; it cannot outlive the scope (`mailbox_soa.rs:235-247`). A lane address is valid for one publication only. **Scoped `borrow_all` access is therefore not itself asynchronous transport.** A spawned writer task cannot hold a borrow of lanes that the owner keeps mutating.
+- `NodeRowPacket`'s contiguous row geometry is not `MailboxSoA`'s physical layout, which is SoA columns. Reading a packet from a mailbox is itself a gather.
+
+From those two facts, under one owner that mutates in place and never waits:
+
+- **Lower bound: one copy per published byte, at the point where the bytes leave the owner's `&mut` regime.** The cause is the borrow rule's exclusion of `&mut` and `&`, together with fire-and-forget. Isolation plays no part. The copy can go away only if the owner pauses until the write has the bytes (which is not fire-and-forget) or the lanes are shared immutably (copy-on-write, which is excluded).
+- **What a descriptor changes is when and which bytes, not whether.**
+  - Eager, today: the copy is taken at submit, and the cycle carries exactly cycle *v*'s bytes.
+  - Deferred, as designed: the copy is taken at flush, from the live store, and only the dirty ranges are read. Hot rows coalesce, so fewer bytes are copied in total.
+  - Either way, the one copy can be the Arrow buffer itself (`Buffer::from_vec`, D'2). That makes one copy reachable, against 9.4× today. It measures 1.5× of lane bytes with today's presence padding (D'1), and 1.0× without it.
+- **Deferred validity is its own contract, and it is OPEN.** Under flush-time resolution, the bytes published as cycle *v* may include writes from after *v*. Three things then need deciding:
+  - what `batch_hash` attests (P3 reconciles a redelivered cycle by data);
+  - what replay restores;
+  - who may read the live store at flush time, and when. The owner itself between cycles has no async boundary for the bytes; a background task needs a resolution point the owner yields.
+
+  None of this is snapshot isolation. It is the publication semantics of a coalesced cycle, and it is not decided.
+
+**Native addressing, deferred descriptor validity and physical encoding are three separate contracts.** §8 witnessed the first. The second is open, as above. The third holds the presence padding, the NULL slots and `FixedSizeBinary(512)`, and it is separate from both.
+
+## 11. The durability obligation matrix under one owner
+
+The one-owner ruling (EXO-555, lance-graph #2333) changes which obligations are contract and which are topology. A background persistence worker is not an additional owner.
+
+| obligation | under one owner | evidence | status |
+|---|---|---|---|
+| commit point = one conditional manifest create | contract | C0–C2 (local filesystem) | **WITNESSED** locally; production store **OPEN** (§7) |
+| a hint overwrite after the create is discovery only | contract | C0, C2 | **WITNESSED** |
+| B3, concurrent publication by two processes | **reclassified: a topology obligation, not a coordination requirement.** No lease, lock or registry | in code there is no cross-process exclusion. `WriterClaim` is an in-process `OPEN_WRITERS` set only (`cycle_sink.rs:268-298`), and no production binary constructs a cycle writer | **OPEN**: whether deployment and restart can overlap an old and a new process is a deployment fact, not shown in code |
+| if overlap is possible, fence the zombie at the existing authority | the conditional create plus an expected version (`cas`), with no new writer | P1–P4, the `disable-expected-version` and `disable-cas-prereconcile` receipts | **CANDIDATE**: not in `LanceCycleWriter`; it is a production change (D3, unapproved) |
+| reconciliation hash | contract, where shown necessary | P3: the same id with a different batch is told apart only by the hash | **KEEP** |
+| route claims across a restart | contract | Q4 | **WITNESSED** |
+| redelivery reconciled before a new claim | contract | §4 | **PARTIAL**: restore is the authority; there is no pre-claim containment check |
+| completeness after retention | contract | §3 | **OPEN** (design only) |
+| machine crash / fsync | store | — | **UNVERIFIED** |
+| owner-to-publication transport | contract | §10 | **PARTIAL**: today 9.4×, floor 1.0×; the deferred-validity contract is open |
+| external effects | **separate** from cycle durability | Microsoft K3 is an external-effect witness only | out of scope here |
+
+## 12. A minimal convergence sequence
+
+Nothing here adds an owner, a tuple carrier, a writer, a snapshot mechanism, a WAL, a registry or a lease. Per the cross-session instruction, the shared transport interfaces are not changed before the durable convergence ledger is reviewed: this document is this session's contribution to that ledger, and no production code is touched.
+
+1. **Decide the publication semantics of a cycle's bytes:** as of seal (eager) or as of flush (coalesced, the Addendum-6 design). Every transport step below that touches `SweepSlot` or the writer job is gated on this. *Owner: architecture review, not this session.*
+2. **Steps that hold under either answer:**
+   1. Remove `payloads()`'s full-lane intermediate copy (row 3, the second copy).
+   2. Build the payload column with `Buffer::from_vec` from one contiguous owned buffer (row 6; D → D'2).
+   3. Drop the R1 retry clone on the `MapLog` path (row 4).
+   4. Drop the R2 image and R2b, hashing in place. The falsifier is a `batch_hash` byte-identical to today's.
+3. **Under the answer from step 1:**
+   - **Eager:** keep one transfer at submit. The floor is 1.0× plus encoding.
+   - **Deferred:** give the writer the owner and source context at flush (the descriptor `(mailbox, dirty range, cycle)`, already specified). Define the resolution point at which the owner yields. Define what `batch_hash` attests for a coalesced cycle.
+4. **Physical encoding**, separately: presence padding and NULL slots in `FixedSizeBinary(512)`.
+5. **Topology:** establish whether processes overlap. Only if they can does `cas` enter `LanceCycleWriter` (D3, unapproved).
+
+For other sessions' refactors, which keep the existing descriptor contracts and their historical witnesses:
+
+- `SweepSlot::payload`'s descriptor contract (`persist_sink.rs:193`);
+- `batch_writer.rs`'s Addendum-6 zero-copy sink;
+- `MailboxLanes`'s per-publication address scope.
+
+These are the design this ledger converges on. Lance-graph #2332 should be checked against §10.3 before any of these implementations is retired.
+
+## 13. OPEN, PARTIAL, BLOCKED
+
+**OPEN**
+
+1. **Topology:** can an old and a new process overlap on one store during a restart? If not, P1–P4 fall outside the contract and `cas` reduces to P5–P7 protection (§11).
+2. **Production object store:** which store it is, and C0–C2 and P1–P3 run against it. The guarantees needed are listed in §7.
 3. **Whole-cycle completeness without history:** a predecessor reference in the frame (design only, §3).
-4. **`cas` in `LanceCycleWriter`:** today the writer fences on its cached head and commits a rebasing append (`cycle_sink.rs:855-1014`). Using `cas` there is a production change. D3 is not approved.
-5. **Admission:** an `ExecPermit` issuer (Jan's decision), versioned role→class grants, and bindings for principal, guard source and OGAR `now_millis` (§5).
-6. **Funnel:**
-   - a production path from a cube correspondence to `LaneTile`s;
-   - a declaration site for joined-write multiplicity under registered methods;
-   - the owner of cube relations;
-   - restore without map-and-sort;
-   - `payloads()` without the full-lane copy.
-7. **Unread:** OGAR `ActionDef` apply and `cube/body.rs`.
+4. **Deferred descriptor validity:** the publication semantics of a coalesced cycle (§10.3).
+5. **Funnel, multiplicity:** where a registered method declares aggregate, repeat-mutate or deduplicate for a joined contribution (§8).
+6. **Owner of cube relations:** `Cube::new` copies tuples into its own lanes. `CubeLanes` is an in-place read socket over that copy; it does not show that the Cube is owner-backed.
+7. **Redelivery identity:** what the domain key of "the same input" is (§4).
+
+**PARTIAL**
+
+1. **Redelivery:** restore is the authority, but there is no pre-claim containment check (§4).
+2. **Transport:** the ledger and the authority map are measured (§10.1–10.2). The 1.0× floor is shown reachable for the Arrow stage only (D'2).
+3. **Relational landing:** R1 witnesses **zero associative lookups**, a **correct correspondence** (bag and order against the oracle), and **correct durable recovery** (a fresh-process restore). It does **not** witness zero payload copies or zero allocations: its landing goes through row 3 and then rows 4–6.
+4. **Interner ids vs placed coordinates:** codegraph interner ids are not placed coordinates. The `pos.at` mapping (`Positions::of_id`) is the existing position table and stays the only mapping authority. R1 lands coordinates and decodes only at the edge, through the landed map.
+
+**BLOCKED**
+
+1. **`cas` in `LanceCycleWriter`:** a production change. D3 is not approved.
+2. **Admission:** an `ExecPermit` issuer (Jan's decision); versioned role→class grants; bindings for principal, guard source and OGAR `now_millis` (§5).
+3. **Shared transport interfaces:** these wait on the durable convergence ledger review (§12).
+
+**Handed off**
+
+- **Flow Kimi** owns the general relational composition, MethodBinding contributions, address-native landing and tuple-oracle equivalence. This round's 410-row witness (R1–R4, 0 against 1,230 lookups) and its disables are handed to Flow Kimi as evidence, not as a competing Cube executor.
+- **Not read this round:** OGAR `ActionDef` apply and `cube/body.rs`.
+
+**Baseline.** lance-graph is pinned at `075602c`. Main has since moved to `719c575`, which adds xlog `cube/prepared.rs` and touches no write path. The receipts are from the pin.
 
 ## Reproduce
 
