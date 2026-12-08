@@ -4,7 +4,7 @@ Tracking: EXO-552. Related: EXO-555 (one-owner ruling, lance-graph #2333), EXO-5
 
 This document holds witnesses and an audit. **D3 is not approved.** Nothing changed in production code, in coordination infrastructure or in any reference fork. Every new test is probe code in `probes/d2r-restart/tests/`.
 
-**Topology this document assumes.** The EXO-555 handoff records the one-owner ruling: `MapLog` is one writer by construction (`dt64-lance/src/lib.rs:23-27`), and `WriterClaim` refuses a second writer within a process. The two-writer schedules below (P1–P4) are therefore reachable only if an old and a new process overlap on one store during a restart. Whether a deployment allows that is **OPEN**: it is a topology fact, not something the code states. The single-owner schedules (P5–P7, H1–H2, Q4, C0–C2, R1–R4) hold either way.
+**Topology this document assumes.** The EXO-555 handoff records the one-owner ruling: `MapLog` is one writer by construction (`dt64-lance/src/lib.rs:23-27`), and `WriterClaim` refuses a second writer within a process. The two-writer schedules below (P1–P4) are therefore reachable only if an old and a new process overlap on one store during a restart. Whether a deployment allows that is **OPEN**: it is a topology fact, not something the code states. The single-owner schedules (P5–P7b, H1–H2, Q4, C0–C2, R1–R4) hold either way.
 
 ## 0. Pins and receipts
 
@@ -20,7 +20,7 @@ Every run used `cargo test --locked`. The exact resolution is in `receipts/d2r11
 
 | receipt | content |
 |---|---|
-| `run-publish_modes.log` | P1–P7, H1, H2: 8 passed |
+| `run-publish_modes.log` | P1–P7, P7b, H1, H2: 9 passed |
 | `run-commit_point.log` | C0–C2: 3 passed |
 | `run-route_claims.log` | Q4: 1 passed |
 | `run-relational_landing.log` | R1–R4: 4 passed |
@@ -67,11 +67,12 @@ The transaction type is the same in both crates (`lance::dataset::transaction::T
 | P5 crash after publish, redelivery on read 1 / on head / changed on head | Conflict / **Ok, duplicate** / **Ok, duplicate** | `Reconciled` / `HashConflict` / `HashConflict` | Conflict / **duplicate** / **duplicate** | Conflict / Ok, +0 rows / Ok, +0 rows |
 | P6 compaction between read and commit | Conflict | `Fenced(base2)` | Conflict | Ok, lands |
 | P7 clean v2 (history removed), redeliver c2 on read 1 | Conflict | `Reconciled` | Conflict (fails closed) | Conflict (fails closed) |
+| P7b clean v1 and v2 (the redelivered frame's **own** base removed), redeliver c2 and offer a new c4 on read 1 | `BaseGone` ×2 | c2 `Reconciled`, c4 `BaseGone` | `BaseGone` ×2 | `BaseGone` ×2 |
 
 What each mode gives:
 
 - **Expected version** fences the commit point: concurrent writers, stale writers (same or fresh id) and duplicates. It carries no identity of its own: a redelivery re-staged on the head lands again (P5). Any intervening version refuses it, including a maintenance version (P6). That costs liveness, never safety.
-- **`cas`** is the only mode that lands no non-authoritative frame under any schedule above. It needs no transaction history (P7) and no new state.
+- **`cas`** is the only mode that lands no non-authoritative frame under any schedule above. It needs no transaction history and no base manifest for a cycle already at the head (P7, P7b), and no new state. That holds only because it reconciles **before** it checks out the frame's base: the first version of this probe checked out first, so retiring the base made it panic before it could reconcile (Codex review on #13; fixed, and P7b pins it).
 
 Against D2-R10's candidates:
 

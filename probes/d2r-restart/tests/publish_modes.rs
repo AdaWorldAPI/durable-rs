@@ -211,15 +211,26 @@ fn composite(read: u64, appended: &Transaction, c: u64) -> Transaction {
     )
 }
 
+/// The frame's base version, checked out. `None` when retention removed it.
+async fn base(path: &str, read: u64) -> Option<Arc<Dataset>> {
+    let ds = Dataset::open(path).await.unwrap();
+    ds.checkout_version(read).await.ok().map(Arc::new)
+}
+
 async fn offer(mode: &str, path: &str, read: u64, c: u64, fill: u8, staged: bool) -> String {
-    let ds = Arc::new(
-        Dataset::open(path)
-            .await
-            .unwrap()
-            .checkout_version(read)
-            .await
-            .unwrap(),
-    );
+    // `cas` reconciles at the head first: its verdict for a cycle already
+    // published needs no historical manifest, so it must not wait on the
+    // base checkout (which retention may have removed).
+    if mode == "cas" {
+        if let Some(v) = reconcile(path, c, read, fill).await {
+            return v;
+        }
+    }
+    let Some(ds) = base(path, read).await else {
+        // The base is gone, so the head has moved past it: no strict
+        // publication onto it can succeed.
+        return format!("BaseGone(base{read})");
+    };
     let wait = || {
         if staged {
             emit("HOLD", "staged");
@@ -233,9 +244,6 @@ async fn offer(mode: &str, path: &str, read: u64, c: u64, fill: u8, staged: bool
             strict_commit(path, &txn, read).await
         }
         "cas" => {
-            if let Some(v) = reconcile(path, c, read, fill).await {
-                return v;
-            }
             let txn = append_txn(&ds, c, read, fill).await;
             wait();
             let r = strict_commit(path, &txn, read).await;
@@ -737,6 +745,43 @@ fn p7_redelivery_across_a_retention_gap() {
         assert!(
             t[m].1.ends_with("c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1"),
             "{m}: no second cycle 2: {:?}",
+            t[m]
+        );
+    }
+}
+
+/// P7b. Retention removes the redelivered frame's OWN base: cycles 2 and 3
+/// land, versions 1 and 2 are cleaned up, then the cycle-2 batch (base 1) is
+/// redelivered, together with a new cycle 4 offered on the same removed base.
+/// FAILS IF: `cas` needs the base manifest to reconcile a cycle already at the
+/// head, or publishes cycle 4 onto a base it can no longer read.
+#[test]
+fn p7b_redelivery_after_its_own_base_is_retired() {
+    let t = table("P7b", |m| {
+        let dir = workdir(&format!("p7b-{m}"));
+        seed(&dir);
+        assert!(run(&dir, m, "1", "2:22").starts_with("c2:Ok(v2"));
+        assert!(run(&dir, m, "2", "3:3a").starts_with("c3:Ok(v3"));
+        let cleaned = once(&dir, "phase_admin", "ADMIN", &[("D2R_CLEAN", "1,2")]);
+        (
+            format!("{cleaned} | {}", run(&dir, m, "1", "2:22,4:44")),
+            read(&dir),
+        )
+    });
+    assert_eq!(
+        t["cas"].0,
+        "removed=2 | c2:Reconciled(head3),c4:BaseGone(base1)"
+    );
+    for m in ["strict", "assert", "merge"] {
+        assert_eq!(
+            t[m].0, "removed=2 | c2:BaseGone(base1),c4:BaseGone(base1)",
+            "{m}"
+        );
+    }
+    for m in MODES {
+        assert!(
+            t[m].1.ends_with("c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1"),
+            "{m}: no second cycle 2, no cycle 4: {:?}",
             t[m]
         );
     }
