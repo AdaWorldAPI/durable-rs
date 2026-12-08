@@ -241,7 +241,7 @@ Classes:
 |---|---|
 | Observed failure | A2: a pin at 5 is answered by version 2. D2-R8 M1: v1 is answered from v2 unless the caller checks |
 | Owning component | dt64-lance (bounded restore) |
-| Invariant | §2.3, second clause |
+| Invariant | §2.3 |
 | Existing capability | `restored.last` lets a caller check |
 | Refs | `restart.rs:1306` |
 | Falsifier | A2 (gap witness) |
@@ -427,7 +427,7 @@ Composition alone is not enough here. The WAL's identity is correct and B1 shows
 | # | change | owner | extends | gap | acceptance gate | compatibility |
 |---|---|---|---|---|---|---|
 | C-1 | Completion observation recorded through intake, keyed to the execution identity | dt64 intake + OGAR | intake schema | G6 | K3 re-drive after a kill before completion reports *unknown outcome*; after completion, it does not repeat | additive |
-| C-2 | Unknown-outcome state and reconcile-capability metadata for `ExternalHost` | OGAR `EffectClass` | effect_class.rs | G6 | an effect with no reconcile query is never retried blindly | additive classification |
+| C-2 | Unknown-outcome state and reconcile-capability metadata for `ExternalHost` | OGAR `EffectClass` | `effect_class.rs` | G6 | an effect with no reconcile query is never retried blindly | additive classification |
 | C-3 | Admission evidence (only if ruled necessary) | OGAR `commit_via` | intake payload | G5 | after a restart, the admission at T is readable for the identity | ruling first |
 
 Composition alone is not enough here. No component records an external effect's completion. That fact is not re-derivable, which is why it is the one new persistent fact the effect track adds.
