@@ -12,6 +12,7 @@ This set amends PR #3 (base `1aa7bbb`). It is **documentation and audit only**. 
 | `05-polyfill-durable-functions-crosswalk.md` | 7. Crosswalk from Method Polyfills to Durable Functions (§2 superseded by `06`) |
 | `06-durability-through-immutability.md` | Reconciliation after the EXO-552 ruling: composition, trajectory, what can be re-derived, what needs evidence, Microsoft comparison by guarantee, delegation |
 | `07-falsifier-run.md` | F21–F37 run against main: observed results, disable runs, the F28 caller census. Probes in `probes/d2r-gate/` |
+| `08-composed-native-witness.md` | One composed native function, real SIGKILL at four sync points, fresh-process re-derivation against an independent oracle; gaps G1–G8 classified. Probe in `probes/d2r-restart/`, receipts in `receipts/d2r8/` |
 
 Grades: **OBSERVED** (read in source at the pinned revision), **INFERRED** (reasoning from observed rows, stated), **PROPOSED** (design, not built), **UNVERIFIED** (not read or not executed).
 

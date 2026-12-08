@@ -1,0 +1,43 @@
+[package]
+name = "d2r-restart"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "D2R milestone probe: one composed native function over a pinned Lance version, a real process restart, and an independently checked re-derivation. Probe only: no production code."
+
+# Standalone: not part of any workspace. Siblings are wired by path, the same
+# layout as probes/d2r-gate (checkouts side by side under one parent).
+[workspace]
+
+[dependencies]
+lance-graph-dt64-lance = { path = "../../../lance-graph/crates/lance-graph-dt64-lance" }
+lance-graph = { path = "../../../lance-graph/crates/lance-graph", default-features = false, features = ["planner", "ndarray-hpc"] }
+lance-graph-supervisor = { path = "../../../lance-graph/crates/lance-graph-supervisor", features = ["cycle-driver"] }
+lance-graph-intake = { path = "../../../lance-graph/crates/lance-graph-intake" }
+lance-graph-dt64 = { path = "../../../lance-graph/crates/lance-graph-dt64" }
+lance-graph-contract = { path = "../../../lance-graph/crates/lance-graph-contract" }
+lance-graph-r2il = { path = "../../../lance-graph/crates/lance-graph-r2il" }
+lance-graph-mask-risc = { path = "../../../lance-graph/crates/lance-graph-mask-risc" }
+ogar-loco = { git = "https://github.com/AdaWorldAPI/OGAR", branch = "main" }
+ogar-r2il = { git = "https://github.com/AdaWorldAPI/OGAR", branch = "main" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+
+[features]
+# Ablation passthrough: dt64-lance stops writing the lane width, so the i32
+# tiles restore as u64. The restart test must turn red.
+disable-lane-kind = ["lance-graph-dt64-lance/disable-lane-kind"]
+
+# One contract, one ndarray, one OGAR: the sibling checkouts, as lance-graph's
+# own root Cargo.toml wires them.
+[patch."https://github.com/AdaWorldAPI/lance-graph"]
+lance-graph-contract = { path = "../../../lance-graph/crates/lance-graph-contract" }
+
+[patch."https://github.com/AdaWorldAPI/OGAR"]
+ogar-loco = { path = "../../../OGAR/crates/ogar-loco" }
+ogar-r2il = { path = "../../../OGAR/crates/ogar-r2il" }
+
+[patch."https://github.com/AdaWorldAPI/ndarray"]
+ndarray = { path = "../../../ndarray" }
+
+[patch.crates-io]
+ndarray = { path = "../../../ndarray" }
