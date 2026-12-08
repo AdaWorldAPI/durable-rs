@@ -1,0 +1,19 @@
+warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
+    Finished `test` profile [unoptimized] target(s) in 0.44s
+     Running tests/relational_landing.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/36c3098491e956ce/out/relational_landing-36c3098491e956ce)
+
+running 6 tests
+test phase_land ... ignored, child process entry point; run by the r* tests
+test phase_read ... ignored, child process entry point; run by the r* tests
+test r1_landed_join_commutes_with_the_tuple_join ... R1 land: rows=410;tiles=2;version=1;lookups=0
+R1 rows: oracle=410 landed=410 distinct-oracle=384
+ok
+test r2_dropping_join_multiplicity_is_seen ... R2 land: rows=384;tiles=2;version=1;lookups=0; landed=384 oracle=410
+ok
+test r3_landing_order_is_checked_apart_from_the_bag ... R3 land: rows=410;tiles=2;version=1;lookups=0
+ok
+test r4_an_associative_landing_is_seen_by_the_lookup_count ... R4 land: rows=410;tiles=2;version=1;lookups=1230
+ok
+
+test result: ok. 4 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.68s
+

@@ -1,0 +1,159 @@
+warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
+   Compiling d2r-restart v0.0.0 (/home/user/durable-rs/probes/d2r-restart)
+warning: unnecessary parentheses around assigned value
+   --> tests/publish_modes.rs:197:19
+    |
+197 |     let _unused = (Action::AssertUniqueKeys(AssertUniqueKeys {
+    |                   ^
+...
+203 |     }));
+    |       ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+197 ~     let _unused = Action::AssertUniqueKeys(AssertUniqueKeys {
+198 |         key_fields: vec![FieldRef::Committed(0)],
+...
+202 |         },
+203 ~     });
+    |
+
+warning: `d2r-restart` (test "publish_modes") generated 1 warning (run `cargo fix --test "publish_modes" -p d2r-restart` to apply 1 suggestion)
+    Finished `test` profile [unoptimized] target(s) in 5.97s
+     Running tests/publish_modes.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/2cd3362797ba0e7b/out/publish_modes-2cd3362797ba0e7b)
+
+running 9 tests
+test p1_concurrent_conflicting_publication ... P1[strict][0] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][1] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][2] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][3] A: c2:Conflict(Retryable commit conflict for version 1: latest version adva)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][4] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[strict][5] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][6] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][7] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1 strict winners: A=1 B=7
+P1[cas][0] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][1] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][2] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][3] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][4] A: c2:Ok(v2)  B: c2:HashConflict(head2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[cas][5] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][6] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][7] A: c2:Ok(v2)  B: c2:HashConflict(head2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1 cas winners: A=2 B=6
+P1[assert][0] A: c2:Ok(v3)  B: c2:Ok(v2)  store: head=v3;c1/b0/11x1,c2/b1/22x1,c2/b1/33x1
+
+thread 'p1_concurrent_conflicting_publication' (15893) panicked at tests/publish_modes.rs:559:22:
+assert: c2:Ok(v3)
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: publish_modes::p1_concurrent_conflicting_publication
+   3: publish_modes::p1_concurrent_conflicting_publication::{closure#0}
+   4: <publish_modes::p1_concurrent_conflicting_publication::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+test p2_p3_stale_worker ... P2 strict  WAL: c2:Conflict(Retryable commit conflict for version 1: latest version adva)
+P2 strict  store: head=v3;c1/b0/11x1,c2/b1/33x1,c3/b2/3ax1
+P2 cas     WAL: c2:HashConflict(head3)
+P2 cas     store: head=v3;c1/b0/11x1,c2/b1/33x1,c3/b2/3ax1
+P2 assert  WAL: c2:Ok(v4)
+P2 assert  store: head=v4;c1/b0/11x1,c2/b1/22x1,c2/b1/33x1,c3/b2/3ax1
+P2 merge   WAL: c2:Conflict(Retryable commit conflict for version 2: This Update transac)
+P2 merge   store: head=v3;c1/b0/11x1,c2/b1/33x1,c3/b2/3ax1
+
+thread 'p2_p3_stale_worker' (16614) panicked at tests/publish_modes.rs:601:13:
+("c2:Ok(v4)", "head=v4;c1/b0/11x1,c2/b1/22x1,c2/b1/33x1,c3/b2/3ax1")
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: publish_modes::p2_p3_stale_worker
+   3: publish_modes::p2_p3_stale_worker::{closure#0}
+   4: <publish_modes::p2_p3_stale_worker::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+test p4_duplicate_identical_publication ... P4[strict][0] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][1] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][2] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][3] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][4] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][5] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][6] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][7] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][0] A: c2:Reconciled(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][1] A: c2:Reconciled(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][2] A: c2:Reconciled(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][3] A: c2:Ok(v2)  B: c2:Reconciled(head2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][4] A: c2:Reconciled(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][5] A: c2:Ok(v2)  B: c2:Reconciled(head2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][6] A: c2:Reconciled(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][7] A: c2:Reconciled(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[assert][0] A: c2:Ok(v3)  B: c2:Ok(v2)  store: head=v3;c1/b0/11x1,c2/b1/22x2
+
+thread 'p4_duplicate_identical_publication' (16839) panicked at tests/publish_modes.rs:633:13:
+assertion `left == right` failed: assert: c2:Ok(v3) c2:Ok(v2)
+  left: "head=v3;c1/b0/11x1,c2/b1/22x2"
+ right: "head=v2;c1/b0/11x1,c2/b1/22x1"
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::assert_failed_inner
+   3: core::panicking::assert_failed::<alloc::string::String, &str>
+   4: publish_modes::p4_duplicate_identical_publication
+   5: publish_modes::p4_duplicate_identical_publication::{closure#0}
+   6: <publish_modes::p4_duplicate_identical_publication::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+test p5_crash_after_publication_then_redelivery ... P5 strict  WAL: c2:Conflict(Retryable commit conflict for version 1: latest version adva) | c2:Ok(v3) | c2:Ok(v4)
+P5 strict  store: head=v4;c1/b0/11x1,c2/b1/22x1,c2/b2/22x1,c2/b3/33x1
+P5 cas     WAL: c2:Reconciled(head2) | c2:HashConflict(head2) | c2:HashConflict(head2)
+P5 cas     store: head=v2;c1/b0/11x1,c2/b1/22x1
+P5 assert  WAL: c2:Ok(v3) | c2:Ok(v4) | c2:Ok(v5)
+P5 assert  store: head=v5;c1/b0/11x1,c2/b1/22x2,c2/b3/22x1,c2/b4/33x1
+P5 merge   WAL: c2:Conflict(Retryable commit conflict for version 2: This Update transac) | c2:Ok(v3,+0) | c2:Ok(v4,+0)
+P5 merge   store: head=v4;c1/b0/11x1,c2/b1/22x1
+
+thread 'p5_crash_after_publication_then_redelivery' (17560) panicked at tests/publish_modes.rs:672:9:
+assert: ("c2:Ok(v3) | c2:Ok(v4) | c2:Ok(v5)", "head=v5;c1/b0/11x1,c2/b1/22x2,c2/b3/22x1,c2/b4/33x1")
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: publish_modes::p5_crash_after_publication_then_redelivery
+   3: publish_modes::p5_crash_after_publication_then_redelivery::{closure#0}
+   4: <publish_modes::p5_crash_after_publication_then_redelivery::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+test p6_maintenance_between_read_and_commit ... P6 strict  WAL: compacted=2,head=v4 | c3:Conflict(Retryable commit conflict for version 2: latest version adva)
+P6 strict  store: head=v4;c1/b0/11x1,c2/b1/22x1
+P6 cas     WAL: compacted=2,head=v4 | c3:Fenced(base2)
+P6 cas     store: head=v4;c1/b0/11x1,c2/b1/22x1
+P6 assert  WAL: compacted=2,head=v4 | c3:Conflict(Retryable commit conflict for version 3: This CompositeOpera)
+P6 assert  store: head=v4;c1/b0/11x1,c2/b1/22x1
+P6 merge   WAL: compacted=2,head=v4 | c3:Ok(v5,+2)
+P6 merge   store: head=v5;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+ok
+test p7_redelivery_across_a_retention_gap ... P7 strict  WAL: removed=1 | c2:Conflict(Retryable commit conflict for version 1: latest version adva)
+P7 strict  store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+P7 cas     WAL: removed=1 | c2:Reconciled(head3)
+P7 cas     store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+P7 assert  WAL: removed=1 | c2:Conflict(Retryable commit conflict for version 3: versions [2] betwee)
+P7 assert  store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+P7 merge   WAL: removed=1 | c2:Conflict(Retryable commit conflict for version 3: versions [2] betwee)
+P7 merge   store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+ok
+test phase_admin ... ignored, child process entry point
+test phase_pub ... ignored, child process entry point
+test phase_read ... ignored, child process entry point
+
+failures:
+
+failures:
+    p1_concurrent_conflicting_publication
+    p2_p3_stale_worker
+    p4_duplicate_identical_publication
+    p5_crash_after_publication_then_redelivery
+
+test result: FAILED. 2 passed; 4 failed; 3 ignored; 0 measured; 0 filtered out; finished in 8.94s
+
+error: test failed, to rerun pass `--test publish_modes`

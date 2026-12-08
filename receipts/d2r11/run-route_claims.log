@@ -1,0 +1,18 @@
+warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
+   Compiling d2r-restart v0.0.0 (/home/user/durable-rs/probes/d2r-restart)
+    Finished `test` profile [unoptimized] target(s) in 6.67s
+     Running tests/route_claims.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/7097971506a43ce4/out/route_claims-7097971506a43ce4)
+
+running 3 tests
+test phase_claim ... ignored, child process entry point; run by the q4 tests
+test phase_cycles ... ignored, child process entry point; run by the q4 tests
+test q4_skipped_and_abandoned_route_versions_are_gaps ... Q4 first: skipped=1 restored_last=0;clock_after_restore=0;landed=2
+Q4 after first: last=2;clock=2
+Q4 abandoned claim: v3
+Q4 after kill: last=2;clock=2
+Q4 next: restored_last=2;clock_after_restore=2;landed=3
+Q4 end: last=3;clock=3
+ok
+
+test result: ok. 1 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.59s
+

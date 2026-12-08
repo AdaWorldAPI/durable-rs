@@ -1,0 +1,21 @@
+warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
+   Compiling d2r-restart v0.0.0 (/home/user/durable-rs/probes/d2r-restart)
+    Finished `test` profile [unoptimized] target(s) in 5.81s
+     Running tests/commit_point.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/171a91acdc5e7c93/out/commit_point-171a91acdc5e7c93)
+
+running 5 tests
+test c0_one_append_publishes_by_one_conditional_manifest_put ... C0 ops: put:Overwrite:data:ok,put:Overwrite:_transactions:ok,put:Create:_versions:ok,put:Overwrite:hint:ok
+C0 done: v2
+ok
+test c1_kill_before_the_manifest_put_commits_nothing ... C1 before: head=v1;cycles=[1];data=1,_transactions=1,_versions=2
+C1 killed at before-manifest after ops: put:Overwrite:data:ok,put:Overwrite:_transactions:ok,put:Create:_versions
+C1 after: head=v1;cycles=[1];data=2,_transactions=2,_versions=2
+ok
+test c2_kill_after_the_manifest_put_has_committed ... C2 killed at after-manifest after ops: put:Overwrite:data:ok,put:Overwrite:_transactions:ok,put:Create:_versions:ok
+C2 after: head=v2;cycles=[1, 2];data=2,_transactions=2,_versions=3
+ok
+test phase_append ... ignored, child process entry point; run by the c* tests
+test phase_look ... ignored, child process entry point; run by the c* tests
+
+test result: ok. 3 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
