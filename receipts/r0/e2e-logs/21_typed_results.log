@@ -1,0 +1,17 @@
+NOTICE:  PASSED: numeric → JSON string (123456.7890)
+NOTICE:  PASSED: uuid → JSON string (a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11)
+NOTICE:  PASSED: timestamptz → RFC3339 string (2024-06-15T12:30:00+00:00)
+NOTICE:  PASSED: timestamp → JSON string (2024-06-15T12:30:00)
+NOTICE:  PASSED: date → JSON string (2024-06-15)
+NOTICE:  PASSED: jsonb → native JSON object
+NOTICE:  PASSED: int2 → JSON integer (32767)
+NOTICE:  PASSED: float4/float8 → JSON number (f4=3.140000104904175, f8=2.718281828)
+NOTICE:  PASSED: SQL NULL → JSON null
+NOTICE:  PASSED: unsupported type (bytea) → explicit error
+NOTICE:  PASSED: NaN/Infinity float → JSON null
+NOTICE:  table "test_typed_roundtrip" does not exist, skipping
+NOTICE:  PASSED: numeric end-to-end round-trip (9876543.12345678)
+   result    
+-------------
+ TEST PASSED
+(1 row)

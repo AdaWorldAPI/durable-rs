@@ -1,0 +1,10 @@
+NOTICE:  pg_durable: granted df usage privileges to "quota_trust_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+   result    
+-------------
+ TEST PASSED
+(1 row)

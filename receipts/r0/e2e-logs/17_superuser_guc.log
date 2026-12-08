@@ -1,0 +1,8 @@
+NOTICE:  pg_durable: granted df usage privileges to "su_guc_forger"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+ERROR:  TEST 1 FAILED: expected df.start() to raise an error for superuser when GUC is off
+CONTEXT:  PL/pgSQL function inline_code_block line 14 at RAISE

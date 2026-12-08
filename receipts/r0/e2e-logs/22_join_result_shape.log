@@ -1,0 +1,7 @@
+NOTICE:  PASSED: df.join result is a JSON array of objects
+NOTICE:  PASSED: df.join3 result is a JSON array of objects
+NOTICE:  PASSED: nested join result preserves array nesting (no double-encoding)
+   result    
+-------------
+ TEST PASSED
+(1 row)

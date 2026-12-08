@@ -1,0 +1,33 @@
+NOTICE:  Testing instance: 6f853087
+NOTICE:  TEST PASSED: monitoring
+NOTICE:  Dry-run explain passed
+NOTICE:  Dry-run RACE explain passed
+NOTICE:  Testing instance: f3930b09
+NOTICE:  TEST PASSED: explain
+NOTICE:  TEST PASSED: live race explain
+NOTICE:  TEST PASSED: explain plain SQL
+ pg_sleep 
+----------
+ 
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+NOTICE:  TEST PASSED: multi-instance ordering + list/instance_info equivalence
+ pg_sleep 
+----------
+ 
+(1 row)
+
+NOTICE:  TEST PASSED: label_filter + timestamps + keyset pagination
+NOTICE:  TEST PASSED: completed_at is NULL for failed instance
+NOTICE:  TEST PASSED: default list_instances_max_limit raises over-limit error
+NOTICE:  TEST PASSED: list_instances_max_limit is tunable at runtime
+NOTICE:  TEST PASSED: non-superuser cannot raise list_instances_max_limit
+   result    
+-------------
+ TEST PASSED
+(1 row)

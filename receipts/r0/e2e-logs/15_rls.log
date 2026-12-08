@@ -1,0 +1,90 @@
+NOTICE:  pg_durable: granted df usage privileges to "rls_alice"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  pg_durable: granted df usage privileges to "rls_bob"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  Test 1 PASSED: Users can only see own instances
+NOTICE:  Test 2 PASSED: Users cannot see other users' nodes
+NOTICE:  Test 3 PASSED: Bob cannot cancel Alice's instance
+NOTICE:  Test 4 PASSED: Bob cannot signal Alice's instance
+NOTICE:  Test 5 PASSED: Monitoring functions respect RLS
+NOTICE:  Test 6 PASSED: Superuser can see all instances
+NOTICE:  Test 7 PASSED: Column-level UPDATE on status works, RLS enforced
+NOTICE:  Test 8 PASSED: DELETE on df.instances denied (no DELETE grant)
+NOTICE:  Test 9 PASSED: Cannot UPDATE identity columns (column-level grant restricts)
+NOTICE:  Test 10 PASSED: INSERT is limited to df.start()-shaped columns
+NOTICE:  Test 11 PASSED: Direct INSERT must satisfy metadata shape constraints
+NOTICE:  pg_durable: granted df usage privileges to "vars_alice"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  pg_durable: granted df usage privileges to "vars_bob"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+NOTICE:  Test 1 PASSED: Per-user variable isolation (same key, different values)
+NOTICE:  Test 2 PASSED: df.start() captures only the calling user's vars
+ clearvars 
+-----------
+ OK
+(1 row)
+
+NOTICE:  Test 3 PASSED: df.clearvars() only clears the calling user's variables
+ setvar 
+--------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+ unsetvar 
+----------
+ OK
+(1 row)
+
+NOTICE:  Test 4 PASSED: df.unsetvar() only removes the calling user's variable
+ clearvars 
+-----------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+NOTICE:  Test 5 PASSED: Superuser sees all variables (2 total)
+NOTICE:  Test 5b PASSED: Superuser df.start() captures only its own vars
+ clearvars 
+-----------
+ OK
+(1 row)
+
+   result    
+-------------
+ TEST PASSED
+(1 row)

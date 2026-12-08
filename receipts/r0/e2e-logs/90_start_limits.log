@@ -1,0 +1,96 @@
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table start_limits_test.ids
+drop cascades to function start_limits_test.expect_rejected(text,bigint,text)
+drop cascades to function start_limits_test.start_as_owner()
+NOTICE:  pg_durable: granted df usage privileges to "start_limits_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  pg_durable: granted df usage privileges to "start_limits_new_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+ expect_rejected 
+-----------------
+ 
+(1 row)
+
+ expect_rejected 
+-----------------
+ 
+(1 row)
+
+ _e2e_wait_for_engine_terminal 
+-------------------------------
+ Completed
+(1 row)
+
+ expect_rejected 
+-----------------
+ 
+(1 row)
+
+                     cancel                     
+------------------------------------------------
+ Instance 0ce30bee cancelled: Cancelled by user
+ Instance 9ee536db cancelled: Cancelled by user
+(2 rows)
+
+ expect_rejected 
+-----------------
+ 
+(1 row)
+
+ expect_rejected 
+-----------------
+ 
+(1 row)
+
+                     cancel                     
+------------------------------------------------
+ Instance 55821d18 cancelled: Cancelled by user
+(1 row)
+
+ _e2e_wait_for_engine_terminal 
+-------------------------------
+ Failed
+(1 row)
+
+ _e2e_wait_for_engine_terminal 
+-------------------------------
+ Completed
+(1 row)
+
+ expect_rejected 
+-----------------
+ 
+(1 row)
+
+                     cancel                     
+------------------------------------------------
+ Instance 4496ecf6 cancelled: Cancelled by user
+ Instance 0ce30bee cancelled: Cancelled by user
+ Instance 1dcebad8 cancelled: Cancelled by user
+ Instance 9ee536db cancelled: Cancelled by user
+ Instance 55821d18 cancelled: Cancelled by user
+ Instance 4b38a266 cancelled: Cancelled by user
+ Instance d4069927 cancelled: Cancelled by user
+ Instance 8e338506 cancelled: Cancelled by user
+ Instance 095915b4 cancelled: Cancelled by user
+ Instance 9b52e1bf cancelled: Cancelled by user
+ Instance 8ad4e6e9 cancelled: Cancelled by user
+ Instance 29a9a220 cancelled: Cancelled by user
+(12 rows)
+
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table start_limits_test.ids
+drop cascades to function start_limits_test.expect_rejected(text,bigint,text)
+drop cascades to function start_limits_test.start_as_owner()
+   result    
+-------------
+ TEST PASSED
+(1 row)

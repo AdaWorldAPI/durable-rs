@@ -1,0 +1,112 @@
+NOTICE:  extension "dblink" already exists, skipping
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ INSERT 0 1
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ INSERT 0 1
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ SET
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ SET
+(1 row)
+
+ dblink_exec 
+-------------
+ INSERT 0 1
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ SELECT 1
+(1 row)
+
+ dblink_exec 
+-------------
+ SET
+(1 row)
+
+ dblink_exec 
+-------------
+ INSERT 0 1
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+ OK
+ OK
+(3 rows)
+
+                result                 
+---------------------------------------
+ TEST PASSED: multi-database lifecycle
+(1 row)

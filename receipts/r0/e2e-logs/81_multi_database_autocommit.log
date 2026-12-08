@@ -1,0 +1,37 @@
+NOTICE:  extension "dblink" already exists, skipping
+NOTICE:  database "_e81_origin" does not exist, skipping
+NOTICE:  database "_e81_target" does not exist, skipping
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+NOTICE:  AUTOCOMMIT route=control-default kind=vacuum status=completed result={"rows": [], "row_count": 0}
+NOTICE:  AUTOCOMMIT route=control-default kind=concurrent-index status=completed result={"rows": [], "row_count": 0}
+NOTICE:  AUTOCOMMIT route=satellite-default kind=vacuum status=completed result={"rows": [], "row_count": 0}
+NOTICE:  AUTOCOMMIT route=satellite-default kind=concurrent-index status=completed result={"rows": [], "row_count": 0}
+NOTICE:  AUTOCOMMIT route=satellite-explicit-self kind=vacuum status=completed result={"rows": [], "row_count": 0}
+NOTICE:  AUTOCOMMIT route=satellite-explicit-self kind=concurrent-index status=completed result={"rows": [], "row_count": 0}
+NOTICE:  AUTOCOMMIT route=control-remote kind=vacuum status=completed result={"rows": [], "row_count": 0}
+NOTICE:  AUTOCOMMIT route=control-remote kind=concurrent-index status=completed result={"rows": [], "row_count": 0}
+NOTICE:  AUTOCOMMIT route=satellite-remote kind=vacuum status=completed result={"rows": [], "row_count": 0}
+NOTICE:  AUTOCOMMIT route=satellite-remote kind=concurrent-index status=completed result={"rows": [], "row_count": 0}
+                    result                     
+-----------------------------------------------
+ TEST PASSED: multi-database autocommit matrix
+(1 row)

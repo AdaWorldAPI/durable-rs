@@ -1,0 +1,20 @@
+NOTICE:  table "test_graph_reuse" does not exist, skipping
+NOTICE:  First execution completed
+NOTICE:  Second execution completed
+NOTICE:  Test 1 PASSED: Graph stored and reused successfully
+NOTICE:  Test 2 PASSED: Identical DSL expressions produce identical Durofut JSON
+NOTICE:  Test 3 PASSED: Different graphs produce different Durofut JSON
+NOTICE:  Caught expected error: Invalid durable function: Unknown node_type 'NOT_A_NODE'. Valid types: SQL, THEN, IF, JOIN, LOOP, BREAK, RACE, SLEEP, WAIT_SCHEDULE, HTTP, HTTP_MULTIPART, SIGNAL
+NOTICE:  TEST PASSED: invalid node_type handling
+NOTICE:  Testing await_instance blocked in workflow: 6e30a5f8
+NOTICE:  TEST PASSED: await_instance_blocked_in_workflow
+NOTICE:  TEST PASSED: df.seq composes beyond serde recursion limit
+NOTICE:  TEST PASSED: ?>/!> composes beyond parser recursion limit
+NOTICE:  TEST PASSED: config children compose beyond serde recursion limit
+NOTICE:  TEST PASSED: df.explain enforces the configured depth boundary
+NOTICE:  TEST PASSED: 200-step graph executes end to end
+NOTICE:  TEST PASSED: df.start inserts nodes across the batch boundary
+   result    
+-------------
+ TEST PASSED
+(1 row)

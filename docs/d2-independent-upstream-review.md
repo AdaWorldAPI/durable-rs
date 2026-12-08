@@ -1,0 +1,28 @@
+# D2 Independent Upstream Review — Duroxide/Durable-Functions Perspective on PR #3 / D2R Ledger
+
+Reviewer role: empirical foundation + upstream contract verification (EXO-553). Method: all findings below were checked against the actual crate sources (duroxide 0.1.30/0.2.1, duroxide-pg 0.1.34/0.2.0) and against R0 execution results in this sandbox, not against PR #3's prose alone. Frame: Jan's immutability ruling (durable execution = derivable from immutable, version-addressable basis; compare guarantees, not mechanisms).
+
+## A. What holds up against the upstream source of truth
+
+1. **Duroxide→Gate composition direction (ledger claim A-series).** OBSERVED-consistent. duroxide 0.1.30's provider contract acknowledges completion via tokens and serves activity results from history on replay; admitting an activity attempt against the gate per attempt (with IAM re-adjudication) matches the provider model — the provider never assumes the callee executed. The R1 ack-idempotency contract ("repeating an acknowledgement with the same token MUST NOT enqueue another completion") is exactly the guarantee the gate needs to make `Committed` safe at the boundary. **Grade: OBSERVED (contract text); the end-to-end composition itself is INFERRED, not executed.**
+2. **Effect at-least-once.** OBSERVED. Microsoft's documented posture is at-least-once with idempotent activities; duroxide conformance (dedup/replay modules, 207 PASS) backs the idempotency half. PR #3's removal of exactly-once language is correct and stays corrected.
+3. **Method identity across restart.** OBSERVED-consistent. duroxide 0.1.30's replay keys on persisted names/inputs, never on runtime object identity; the ledger's "persist DT64 binding digest (FNV-1a 128), never MethodRef" matches how the provider layer identifies work.
+4. **Survivor-skip ≠ provider authorization (Jan's Major finding).** Correct and now load-bearing: the upstream provider contract has no concept of our RBAC skip at `commit_via`'s `None`-role path (action.rs:343-358). Any DuroxideTarget-as-executor design (D3 scope) must place authorization where the provider cannot bypass it.
+
+## B. Where PR #3 / the D2R ledger still overreaches or under-specifies (upstream view)
+
+1. **F9/F14 referencing `ExternalProviderOp`.** The type is superseded (Duroxide rides the existing `CapabilityExecutor` boundary). Residual references make the gate model look like it gains a parallel provider abstraction. Upstream review agrees with Ada: reconcile before D3.
+2. **Sticky `Committed` re-dispatch.** duroxide's contract tolerates duplicate admission, but our gate escalates post-commit failure (graph-flow-action-ogar). The ledger's redispatch proposal must state which side dedups against the ack-token contract — otherwise "retry after Committed" and "ack idempotency" can both be true while the *effect* still double-fires at the native executor. **Grade: INFERRED gap; falsifiable with the dedup/replay conformance modules pointed at the composed path.**
+3. **Synchronous CapabilityExecutor assumption.** duroxide-pg 0.1.34 is poll-based (short/long poll) — fine. But R1's notifier.rs (LISTEN/NOTIFY) shows the provider family moving to push; if the native gate ever upgrades the duroxide dependency, async admission changes the failure window the gate's escalation logic sees. Record as a version-coupling risk, not a defect.
+4. **Daemon defects (ack-before-gate, idempotency_key=0, guard None → Cancelled).** Independently consistent with what the provider contract would expose: with idempotency_key constant, duroxide's dedup sees all attempts as one logical operation — masking duplicate native effects in exactly the way the ack-token contract warns about. Fixing order (gate first, ack second) is a precondition for any honest differential test of the composition.
+5. **Session snapshot last-writer-wins / LanceRegistry counter restart.** Upstream-neutral (native-side concerns), but they break the "replay same mapping" guarantee #1993 provides for MapTable. Not Duroxide's problem; flagged so D3 doesn't misattribute them.
+
+## C. Board question answered from the upstream side
+
+Jan: *"What must Microsoft record during execution that we already possess as an immutable, version-addressable derivation basis?"* — Short answer: **nothing extra that we'd need a second ledger for; and three irreducible things neither side can derive: new intake, external observations, effect completion.** Microsoft additionally records orchestration history (step results/position) explicitly; in our model that is re-derived from the pinned composition + version basis. What we record that Microsoft does not: admission evidence per attempt (commit_via + route log version), which is the surplus our gate needs for authorization-at-T. Full matrix: microsoft-durable-functions-capability-matrix.md §1.
+
+## D. Recommended next gate (empirical, upstream-anchored)
+
+1. **Dedup-at-the-boundary test:** run duroxide 0.1.30's dedup/replay conformance modules against a mock CapabilityExecutor that records native effect invocations; assert effect count = 1 under lost-ack + retry (this is the exact scenario R1's contract text names). No native code required — the mock is test scaffolding, not a provider implementation.
+2. **Crash-during-activity against R0:** **EXECUTED 2026-12-08** (receipts/r0/crash-baseline-b05.txt). kill -9 of the postmaster mid-orchestration → instance recovered to `completed`; the committed INSERT effect fired exactly once (history replay dedup). This is the Microsoft-side crash baseline to compare the native #1993 line against.
+3. Keep D3 deferred until 1–2 falsify the current design or pass cleanly.

@@ -1,0 +1,3 @@
+NOTICE:  table "_orphan" does not exist, skipping
+ERROR:  TEST FAILED [orphan_reclaimed]: reconciliation did not reclaim the df-less engine record 93c6434f
+CONTEXT:  PL/pgSQL function inline_code_block line 31 at RAISE

@@ -1,0 +1,8 @@
+NOTICE:  pg_durable: granted df usage privileges to "quota_cleanup_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+ERROR:  TEST FAILED: reconciled rollback accounting still consumes quota: 2
+CONTEXT:  PL/pgSQL function inline_code_block line 54 at RAISE

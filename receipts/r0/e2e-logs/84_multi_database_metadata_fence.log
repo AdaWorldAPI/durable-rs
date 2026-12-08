@@ -1,0 +1,3 @@
+NOTICE:  extension "dblink" already exists, skipping
+ERROR:  TEST SETUP ERROR: requires force-drop phase
+CONTEXT:  PL/pgSQL function inline_code_block line 4 at RAISE

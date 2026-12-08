@@ -1,0 +1,217 @@
+NOTICE:  extension "dblink" already exists, skipping
+NOTICE:  Test running in correct database: postgres
+NOTICE:  drop cascades to 49 other objects
+DETAIL:  drop cascades to table _duroxide._duroxide_migrations
+drop cascades to table _duroxide.instances
+drop cascades to table _duroxide.executions
+drop cascades to table _duroxide.history
+drop cascades to table _duroxide.orchestrator_queue
+drop cascades to table _duroxide.worker_queue
+drop cascades to table _duroxide.instance_locks
+drop cascades to function _duroxide.list_instances()
+drop cascades to function _duroxide.list_executions(text)
+drop cascades to function _duroxide.latest_execution_id(text)
+drop cascades to function _duroxide.list_instances_by_status(text)
+drop cascades to function _duroxide.get_execution_info(text,bigint)
+drop cascades to function _duroxide.get_system_metrics()
+drop cascades to function _duroxide.enqueue_orchestrator_work(text,text,timestamp with time zone,text,text,bigint)
+drop cascades to function _duroxide.fetch_history(text)
+drop cascades to function _duroxide.fetch_history_with_execution(text,bigint)
+drop cascades to function _duroxide.append_history(text,bigint,jsonb)
+drop cascades to function _duroxide.renew_orchestration_item_lock(text,bigint,bigint)
+drop cascades to function _duroxide.get_queue_depths(bigint)
+drop cascades to function _duroxide.abandon_work_item(text,bigint,bigint,boolean)
+drop cascades to function _duroxide.abandon_orchestration_item(text,bigint,bigint,boolean)
+drop cascades to function _duroxide.enqueue_orchestration_work(text,text,bigint)
+drop cascades to function _duroxide.enqueue_completion(text,text,bigint)
+drop cascades to function _duroxide.enqueue_message(text,text,bigint,bigint)
+drop cascades to function _duroxide.ack_orchestration(text,jsonb,bigint)
+drop cascades to function _duroxide.get_instance_info(text)
+drop cascades to function _duroxide.list_children(text)
+drop cascades to function _duroxide.get_parent_id(text)
+drop cascades to table _duroxide.sessions
+drop cascades to function _duroxide.renew_work_item_lock(text,bigint,bigint)
+drop cascades to function _duroxide.renew_session_lock(text[],bigint,bigint,bigint)
+drop cascades to function _duroxide.cleanup_orphaned_sessions(bigint)
+drop cascades to function _duroxide.ack_worker(text,text,text,bigint)
+drop cascades to function _duroxide.get_custom_status(text,bigint)
+drop cascades to function _duroxide.enqueue_worker_work(text,bigint,text,bigint,bigint,text,text)
+drop cascades to function _duroxide.fetch_work_item(bigint,bigint,text,bigint,text[],text)
+drop cascades to table _duroxide.kv_store
+drop cascades to function _duroxide.fetch_orchestration_item(bigint,bigint,bigint,bigint)
+drop cascades to function _duroxide.prune_executions(text,integer,bigint)
+drop cascades to table _duroxide.kv_delta
+drop cascades to function _duroxide.ack_orchestration_item(text,bigint,bigint,jsonb,jsonb,jsonb,jsonb,jsonb)
+drop cascades to function _duroxide.delete_instances_atomic(text[],boolean)
+drop cascades to function _duroxide.get_kv_value(text,text)
+drop cascades to function _duroxide.get_kv_all_values(text)
+drop cascades to function _duroxide.get_instance_stats(text)
+drop cascades to function _duroxide.cleanup_schema()
+drop cascades to table _duroxide._origins
+drop cascades to table _duroxide._submissions
+drop cascades to table _duroxide._worker_ready
+ _e2e_drop_extension_safe 
+--------------------------
+ 
+(1 row)
+
+NOTICE:  database "_test_satellite_db" does not exist, skipping
+NOTICE:  pg_durable: granted df usage privileges to "df_e2e_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  Background worker ready (all migrations applied)
+ _e2e_wait_for_worker_ready 
+----------------------------
+ 
+(1 row)
+
+NOTICE:  PASSED: CREATE EXTENSION succeeded in correct database
+NOTICE:  PASSED: Workflow executed successfully in correct database
+NOTICE:  table "test_satellite_log" does not exist, skipping
+NOTICE:  pg_durable: granted df usage privileges to "df_e2e_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+   dblink_exec    
+------------------
+ CREATE EXTENSION
+(1 row)
+
+ dblink_exec  
+--------------
+ CREATE TABLE
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ INSERT 0 1
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ BEGIN
+(1 row)
+
+ dblink_exec 
+-------------
+ ROLLBACK
+(1 row)
+
+ dblink_exec 
+-------------
+ INSERT 0 1
+(1 row)
+
+ instance_id 
+-------------
+ f26e30a0
+(1 row)
+
+ dblink_exec 
+-------------
+ ROLLBACK
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ INSERT 0 1
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+                          result                          
+----------------------------------------------------------
+ Instance 62edca26 cancelled: satellite test cancellation
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+  dblink_exec   
+----------------
+ DROP EXTENSION
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+NOTICE:  database "_test_multi_db" does not exist, skipping
+ dblink_exec  
+--------------
+ CREATE TABLE
+(1 row)
+
+ dblink_exec 
+-------------
+ GRANT
+(1 row)
+
+NOTICE:  PASSED: durable function completed in target database
+NOTICE:  PASSED: verified row exists in target database: hello from multi-db
+NOTICE:  PASSED: database column correctly set on instance and nodes
+NOTICE:  PASSED: invalid database correctly rejected: database "nonexistent_database_abc" does not exist
+NOTICE:  PASSED: regression test - df.start() without database works
+NOTICE:  PASSED: multi-node sequence completed (5 nodes, all with database)
+NOTICE:  PASSED: multi-node sequence results verified in target database
+NOTICE:  database "_test_drop_db" does not exist, skipping
+ dblink_exec  
+--------------
+ CREATE TABLE
+(1 row)
+
+ dblink_exec 
+-------------
+ GRANT
+(1 row)
+
+ dblink_exec 
+-------------
+ GRANT
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+ pg_terminate_backend 
+----------------------
+(0 rows)
+
+NOTICE:  PASSED: deferred connection failure produced clean failed status
+   result    
+-------------
+ TEST PASSED
+(1 row)

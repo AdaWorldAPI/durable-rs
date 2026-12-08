@@ -1,0 +1,2 @@
+ERROR:  TEST FAILED: custom allowlist is not visible to an ordinary user
+CONTEXT:  PL/pgSQL function inline_code_block line 6 at RAISE

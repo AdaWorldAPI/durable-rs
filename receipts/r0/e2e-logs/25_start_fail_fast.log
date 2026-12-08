@@ -1,0 +1,12 @@
+NOTICE:  PASSED [fail_fast]: df.start() aborted and committed no instance row
+NOTICE:  Background worker ready (all migrations applied)
+ _e2e_wait_for_worker_ready 
+----------------------------
+ 
+(1 row)
+
+NOTICE:  PASSED [normal_start]: df.start() completes normally when the worker is ready
+            result            
+------------------------------
+ TEST PASSED: start fail-fast
+(1 row)

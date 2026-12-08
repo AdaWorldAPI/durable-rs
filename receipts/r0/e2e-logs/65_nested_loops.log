@@ -1,0 +1,6 @@
+NOTICE:  table "test_nested_loop_outer" does not exist, skipping
+NOTICE:  table "test_nested_loop_inner" does not exist, skipping
+   result    
+-------------
+ TEST PASSED
+(1 row)

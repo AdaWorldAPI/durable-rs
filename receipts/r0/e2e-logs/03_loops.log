@@ -1,0 +1,27 @@
+NOTICE:  table "test_loop_log" does not exist, skipping
+NOTICE:  Testing func variant: 412ae643
+NOTICE:  PASSED: loop_cancel [func]
+NOTICE:  Testing op variant: 44bd1373
+NOTICE:  PASSED: loop_cancel [op]
+NOTICE:  TEST PASSED: loop_cancel (func + @> operator)
+NOTICE:  table "test_break_log" does not exist, skipping
+NOTICE:  Test 1 - df.break(): instance e398a5e2
+NOTICE:  PASSED: df.break() - loop exited after 3 iterations
+NOTICE:  Test 2 - while loop: instance 467e1968
+NOTICE:  PASSED: while loop - exited when condition became false
+NOTICE:  Test 3 - df.break(value): instance df3a90ca
+NOTICE:  Break returned: {"total": 2, "status": "done"}
+NOTICE:  PASSED: df.break(value) - loop completed with value
+NOTICE:  table "test_loop_named" does not exist, skipping
+NOTICE:  Test 4 - named loop result: instance b4d88488
+NOTICE:  PASSED: named LOOP result stored
+NOTICE:  table "test_running_status_log" does not exist, skipping
+NOTICE:  Test running_status_during_loop: instance 970eaa1d
+NOTICE:  PASSED: running_status_during_loop - status is running while loop executes
+NOTICE:  table "test_zero_sleep_log" does not exist, skipping
+NOTICE:  Test zero_sleep_loop_rate_limited: instance 615bfb6e
+NOTICE:  PASSED: zero_sleep_loop_rate_limited - 3 iterations in ~3s (within expected range)
+   result    
+-------------
+ TEST PASSED
+(1 row)

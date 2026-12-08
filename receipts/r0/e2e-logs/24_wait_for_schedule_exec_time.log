@@ -1,0 +1,8 @@
+NOTICE:  Testing instance: 2bb0d4fa
+NOTICE:  fire 1 at 2026-12-08 21:29:00.328852+08 (0.3 s from boundary 2026-12-08 21:29:00+08)
+NOTICE:  fire 2 at 2026-12-08 21:30:00.491237+08 (0.5 s from boundary 2026-12-08 21:30:00+08)
+NOTICE:  TEST PASSED: both waits fired within 5s of successive minute boundaries
+   result    
+-------------
+ TEST PASSED
+(1 row)

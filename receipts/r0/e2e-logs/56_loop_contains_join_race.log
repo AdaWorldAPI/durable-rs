@@ -1,0 +1,13 @@
+NOTICE:  table "test_loopjoin_prefix" does not exist, skipping
+NOTICE:  table "test_loopjoin_left" does not exist, skipping
+NOTICE:  table "test_loopjoin_right" does not exist, skipping
+NOTICE:  Test 1 - JOIN inside loop body: instance a23a052c
+NOTICE:  PASSED: JOIN inside loop body — both branches ran once per iteration (3 iterations)
+NOTICE:  table "test_looprace_prefix" does not exist, skipping
+NOTICE:  table "test_looprace_log" does not exist, skipping
+NOTICE:  Test 2 - RACE inside loop body: instance f8c2729c
+NOTICE:  PASSED: RACE inside loop body — loop ran 2 iterations and exited on break
+   result    
+-------------
+ TEST PASSED
+(1 row)

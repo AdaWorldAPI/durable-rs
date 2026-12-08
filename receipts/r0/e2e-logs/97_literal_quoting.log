@@ -1,0 +1,15 @@
+NOTICE:  pg_durable: granted df usage privileges to "df_literal_quoting_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  schema "test_literal_quoting" does not exist, skipping
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to function test_literal_quoting.quote_literal(text)
+drop cascades to table test_literal_quoting.source
+drop cascades to table test_literal_quoting.copied
+   result    
+-------------
+ TEST PASSED
+(1 row)

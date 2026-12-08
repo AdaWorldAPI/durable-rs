@@ -1,0 +1,138 @@
+NOTICE:  extension "dblink" already exists, skipping
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+   dblink_exec    
+------------------
+ CREATE EXTENSION
+(1 row)
+
+ dblink_exec 
+-------------
+ BEGIN
+(1 row)
+
+ e87_wait 
+----------
+ 
+(1 row)
+
+ dblink_send_query 
+-------------------
+                 1
+(1 row)
+
+ e87_wait 
+----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ e87_wait 
+----------
+ 
+(1 row)
+
+ status 
+--------
+ BEGIN
+(1 row)
+
+   status   
+------------
+ LOCK TABLE
+(1 row)
+
+ status 
+--------
+(0 rows)
+
+ e87_wait 
+----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ ROLLBACK
+(1 row)
+
+ dblink_exec 
+-------------
+ BEGIN
+(1 row)
+
+ e87_wait 
+----------
+ 
+(1 row)
+
+ dblink_send_query 
+-------------------
+                 1
+(1 row)
+
+ e87_wait 
+----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ e87_wait 
+----------
+ 
+(1 row)
+
+ status 
+--------
+ BEGIN
+(1 row)
+
+   status   
+------------
+ LOCK TABLE
+(1 row)
+
+ status 
+--------
+(0 rows)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ e87_wait 
+----------
+ 
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+                                  result                                  
+--------------------------------------------------------------------------
+ TEST PASSED: transaction-aware routing retries transient lock contention
+(1 row)

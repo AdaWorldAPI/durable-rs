@@ -1,0 +1,20 @@
+B-05 crash-during-activity baseline — R0 (pg_durable 0.2.10, PG 17.6)
+Date: 2026-12-08
+
+Procedure:
+  1. CREATE TABLE public.crash_probe(n int)
+ 2. df.start(df.seq(df.sql('INSERT ... VALUES (1)')::text, df.sleep(60)::text)::text, 'crash-baseline')
+ 3. waited ~10s (first activity committed; sleep activity in flight)
+ 4. kill -9 <postmaster> (SIGKILL, no clean shutdown)
+ 5. killed orphaned pg_durable_worker child; removed orphaned shm (ipcrm -m 29)
+ 6. restarted PostgreSQL 17.6
+
+Observed (from server log + SQL after restart):
+  - worker reconnected, epoch sentinel rewritten, 'processing durable functions...'
+  - duroxide replay: 'Function completed (result size: 30 bytes) instance_id=783e378d execution_id=1'
+  - df.list_instances(): 783e378d status = COMPLETED
+  - SELECT * FROM public.crash_probe -> exactly 1 row (n=1)
+
+Conclusion (OBSERVED): crash during activity -> orchestration recovered to completion;
+the already-committed effect (INSERT) was NOT re-executed after recovery (history replay dedup).
+Exactly-once observable effect for a completed activity; recovery is automatic after postmaster restart.

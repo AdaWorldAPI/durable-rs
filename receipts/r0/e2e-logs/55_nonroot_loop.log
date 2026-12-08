@@ -1,0 +1,17 @@
+NOTICE:  table "test_nonroot_prefix" does not exist, skipping
+NOTICE:  table "test_nonroot_body" does not exist, skipping
+NOTICE:  Test 1 - non-root loop prefix: instance c9ea9d6c
+NOTICE:  PASSED: non-root loop prefix — prefix ran once, body ran 3 times
+NOTICE:  table "test_nonroot2_prefix" does not exist, skipping
+NOTICE:  table "test_nonroot2_body" does not exist, skipping
+NOTICE:  table "test_nonroot2_suffix" does not exist, skipping
+NOTICE:  Test 2 - non-root loop prefix+suffix: instance 5bc6b0d0
+NOTICE:  PASSED: non-root loop prefix+suffix — prefix once, body twice, suffix once
+NOTICE:  table "test_nonroot3_log" does not exist, skipping
+NOTICE:  table "test_nonroot3_suffix" does not exist, skipping
+NOTICE:  Test 3 - non-root loop uses prefix named result: instance 26af2dff
+NOTICE:  PASSED: non-root loop uses prefix named result across iterations
+   result    
+-------------
+ TEST PASSED
+(1 row)

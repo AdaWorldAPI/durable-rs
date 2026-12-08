@@ -1,0 +1,20 @@
+NOTICE:  server "ec_server" does not exist, skipping
+NOTICE:  role "ec_owner" does not exist, skipping
+NOTICE:  role "ec_caller" does not exist, skipping
+NOTICE:  pg_durable: granted df usage privileges to "ec_owner"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  pg_durable: granted df usage privileges to "ec_caller"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  drop cascades to user mapping for ec_caller on server ec_server
+   result    
+-------------
+ TEST PASSED
+(1 row)

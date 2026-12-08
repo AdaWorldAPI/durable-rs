@@ -1,0 +1,20 @@
+NOTICE:  server "eh_none" does not exist, skipping
+NOTICE:  server "eh_bearer" does not exist, skipping
+NOTICE:  server "eh_header" does not exist, skipping
+NOTICE:  server "eh_query" does not exist, skipping
+NOTICE:  server "eh_missing" does not exist, skipping
+NOTICE:  server "eh_denied" does not exist, skipping
+NOTICE:  server "eh_blocked" does not exist, skipping
+NOTICE:  pg_durable: granted df usage privileges to "eh_no_http"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  pg_durable: granted df usage privileges to "df_e2e_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+ERROR:  role "eh_raw_http" already exists

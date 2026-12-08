@@ -1,0 +1,2 @@
+ERROR:  TEST FAILED: HTTP must be explicitly disabled at startup
+CONTEXT:  PL/pgSQL function inline_code_block line 10 at RAISE

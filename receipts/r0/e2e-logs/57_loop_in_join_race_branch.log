@@ -1,0 +1,14 @@
+NOTICE:  table "test_joinloop_body" does not exist, skipping
+NOTICE:  table "test_joinloop_sibling" does not exist, skipping
+NOTICE:  Test 1 - loop inside JOIN branch: instance a30ca92b
+NOTICE:  PASSED: loop inside JOIN branch — loop iterated twice, sibling ran once
+NOTICE:  table "test_raceloop_body" does not exist, skipping
+NOTICE:  Test 2 - loop inside RACE branch: instance 80ebdb1c
+NOTICE:  PASSED: loop inside RACE branch — loop iterated twice and won the race
+NOTICE:  table "test_topo_log" does not exist, skipping
+NOTICE:  Test 3 - race(loop, sleep) topology: instance 6ad66084
+NOTICE:  PASSED: race(loop, sleep) = 1 parent + 2 subs; loop spawned directly (3 distinct scopes)
+   result    
+-------------
+ TEST PASSED
+(1 row)

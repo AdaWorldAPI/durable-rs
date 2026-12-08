@@ -1,0 +1,13 @@
+NOTICE:  role "labUser" does not exist, skipping
+NOTICE:  pg_durable: granted df usage privileges to "labUser"
+NOTICE:  role "role with space" does not exist, skipping
+NOTICE:  pg_durable: granted df usage privileges to "role with space"
+NOTICE:  role "role"with"quote" does not exist, skipping
+NOTICE:  pg_durable: granted df usage privileges to "role"with"quote"
+NOTICE:  role ""quoteedge"" does not exist, skipping
+NOTICE:  role "quoteedge" does not exist, skipping
+NOTICE:  pg_durable: granted df usage privileges to ""quoteedge""
+   result    
+-------------
+ TEST PASSED
+(1 row)

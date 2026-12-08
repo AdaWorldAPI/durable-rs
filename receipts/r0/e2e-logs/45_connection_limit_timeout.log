@@ -1,0 +1,2 @@
+ERROR:  TEST FAILED: victim status = completed, expected failed
+CONTEXT:  PL/pgSQL function inline_code_block line 18 at RAISE

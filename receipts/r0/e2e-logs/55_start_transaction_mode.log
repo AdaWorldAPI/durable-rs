@@ -1,0 +1,19 @@
+  start   
+----------
+ 596452bb
+(1 row)
+
+NOTICE:  PASSED [survives_rollback]: transaction_mode => new survived the caller rollback
+  start   
+----------
+ e2717b1f
+(1 row)
+
+NOTICE:  PASSED [caller]: default transaction_mode rolled back with the caller
+NOTICE:  PASSED [plain]: transaction_mode => new outside a transaction behaves normally
+NOTICE:  PASSED [invalid_mode]: unrecognised transaction_mode rejected
+NOTICE:  PASSED [three_arg]: three-argument df.start() still resolves
+   result    
+-------------
+ TEST PASSED
+(1 row)

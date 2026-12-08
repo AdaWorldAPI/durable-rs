@@ -1,0 +1,7 @@
+NOTICE:  PASSED: df.nodes composite primary key and deferred graph references
+NOTICE:  Testing composite-PK regression: abda8e7c
+NOTICE:  PASSED: composite-PK regression (3 nodes completed)
+   result    
+-------------
+ TEST PASSED
+(1 row)

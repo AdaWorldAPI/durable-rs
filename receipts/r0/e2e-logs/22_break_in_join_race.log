@@ -1,0 +1,15 @@
+NOTICE:  table "test_break_join_log" does not exist, skipping
+NOTICE:  Test 1 - df.break() in JOIN branch: instance a86ab752
+NOTICE:  PASSED: df.break() in JOIN branch exits the loop after 1 iteration
+NOTICE:  table "test_break_race_log" does not exist, skipping
+NOTICE:  Test 2 - df.break() in RACE branch: instance 46670657
+NOTICE:  PASSED: df.break() in RACE winning branch exits the loop after 1 iteration
+NOTICE:  Test 3 - top-level df.break(): instance f4c3000e
+NOTICE:  PASSED: top-level df.break() fails instead of completing with a sentinel
+NOTICE:  table "test_break_nested_log" does not exist, skipping
+NOTICE:  Test 4 - df.break() in IF in JOIN in loop: instance 2bfb4819
+NOTICE:  PASSED: df.break() nested in IF-in-JOIN exits the enclosing loop with the break value
+   result    
+-------------
+ TEST PASSED
+(1 row)

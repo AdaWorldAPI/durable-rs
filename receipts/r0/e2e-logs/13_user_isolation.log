@@ -1,0 +1,41 @@
+NOTICE:  TEST PASSED: superuser durable sql (pg_authid)
+NOTICE:  pg_durable: granted df usage privileges to "iso_alice"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  pg_durable: granted df usage privileges to "iso_bob"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  Test 1 PASSED: Alice can access her own table
+NOTICE:  Test 2 PASSED: Alice cannot access Bob's table
+NOTICE:  Test 3 PASSED: Bob can access his own table
+NOTICE:  Test 4 PASSED: Bob cannot access Alice's table
+NOTICE:  pg_durable: granted df usage privileges to "iso_analysts"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  Test 5a PASSED: df.start() rejects NOLOGIN group role with LOGIN error
+NOTICE:  Test 5b PASSED: SET ROLE with LOGIN group role works (submitted_by=iso_analysts)
+NOTICE:  Test 6a PASSED: SECURITY DEFINER runs as definer, can access alice table
+NOTICE:  Test 6b PASSED: SECURITY DEFINER runs as definer, CAN access superuser table (expected in simplified model)
+NOTICE:  pg_durable: granted df usage privileges to "iso_ephemeral"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  table "_test_state_7_persistent" does not exist, skipping
+NOTICE:  Test 7: Sleep node started, now dropping role iso_ephemeral
+NOTICE:  Test 7: Dropped role iso_ephemeral, SQL node should fail when it tries to execute
+NOTICE:  Test 7 PASSED: Dropped role causes clear failure (status=failed)
+   result    
+-------------
+ TEST PASSED
+(1 row)
