@@ -387,6 +387,80 @@ From those two facts, under one owner that mutates in place and never waits:
 
 **Native addressing, deferred descriptor validity and physical encoding are three separate contracts.** §8 witnessed the first. The second is open, as above. The third holds the presence padding, the NULL slots and `FixedSizeBinary(512)`, and it is separate from both.
 
+### 10.4 The historical design and where today's path left it
+
+**Sources read in full** (lance-graph at the pin `075602c`): `docs/ALIGNMENT_PRIMER.md`, `docs/SOA_BAKE_DEPLOYMENT.md`, `.claude/knowledge/zero-copy-lens-law.md`, `.claude/knowledge/s3-hydration-lifecycle.md`, `.claude/plans/persistence-cycle-wal-bootstrap-v1.md`, `examples/soa_to_lance.rs`, `tests/soa_verbatim.rs` and `examples/hydration_probe.rs`. Also read: `persistence-artifact-backed-commit-v1.md`, `split-tunnel-sparse-append-resident-fold.md`, `d-dr64-focus-lease-foreign-cache-v1.md`, `.claude/v3/INTEGRATION-PLAN.md` Addenda 6–8, and the module docs of `batch_writer.rs`, `persist_sink.rs` and `cycle_sink.rs`. Dates are commit dates from the GitHub API.
+
+What is already settled and is not re-proposed here:
+
+- the 512-byte row's natural alignment;
+- verbatim full-zip storage of `FixedSizeBinary(512)`;
+- adoption through `Buffer::from_vec`, with a pointer-equality witness;
+- the mmap-backed working view of a hydrated file.
+
+**No source names a "two-buffer" persistence design in those words.** A search for two-buffer, double-buffer, two-copy and write-buffer across the plans and knowledge docs finds only the renderer's double buffer, which is not persistence, and D-CE64-NEXTSTATE-0's "the mailbox does not double-buffer". The design the owner remembers is nonetheless stated piecewise, in three documents that agree with each other:
+
+- **#878, `persistence-cycle-wal-bootstrap-v1.md`, "Payload-duplication warning" (2026-08-02).** It names the in-memory duplication that the contract probe carries: `SweepSlot` owns the payload, the batch keeps the landings, and `freeze` clones an image. It accepts that duplication for the fake sink only. The concrete sink "must NOT persist duplicate copies"; its shape is "landing metadata + **one detached coalesced dirty-row image** + a small cycle footer".
+- **`d-dr64-focus-lease-foreign-cache-v1.md` §6 (2026-10-24).** It marks dirty positions in a 512-byte plane and coalesces them by canonical destination. It builds "**one complete 512-byte final row image per changed destination**" and moves those detached owned payloads into the existing writer path. "The writer never needs a mutable SoA-owner borrow across I/O" (§2). §6.5 then records that the current `LanceCycleWriter` "still copies frozen payloads into Arrow builders. Do not call that physical seam end-to-end zero-copy."
+- **`split-tunnel-sparse-append-resident-fold.md` (2026-10-10, measured in a consumer).** The write is a sparse append, one Lance version per batch. The read is a fold over resident records. Lance is read once, at replay.
+
+Taken together, they describe **two representations of a published row and no more**:
+
+- the owner's live backing, mutated in place and borrowed for work;
+- one detached image of the cycle's dirty rows, built once.
+
+Arrow adopts the image's allocation, and those bytes become the durable rows. Reading back is the mmap of the verbatim file (bake §4b) or the resident records (split tunnel), never a third copy kept beside the second.
+
+#### The five things, kept apart
+
+| | what it is | designed | today, at the pin |
+|---|---|---|---|
+| **physical backing allocation** | the bytes the owner mutates | `MailboxSoA` inline arrays and the intake `OwnedLane` `Vec`s. One owner, `&mut` only | as designed (§10.2 row 1) |
+| **borrowed working view** | reading without owning | in memory: `borrow_all` / `Published<'a>` (#2160), scoped to one publication. After hydration: `mmap(file)[off..off+rows*512]` as `&[NodeRow]`, sound because the slab is verbatim and 64-byte aligned (`soa_verbatim.rs:205`, `:375`). Split tunnel: resident records | the in-memory glove is witnessed (§8). The mmap view is a documented deployment pattern: a search of `crates/**/*.rs` finds no crate mapping the slab, a navigation result and not proof of absence. Lance itself does not mmap (`lance-cache-surface.md`) |
+| **sparse write buffer** | the one owned copy of a cycle's dirty rows | **one** detached coalesced image of the dirty rows (#878; DRF §6.3). Addendum-6/7 (2026-07-02) instead read the live store at flush, with no detached buffer at all | **three** owned copies, none of them coalesced into a single image: `SweepSlot` payloads (A, with a full-lane intermediate), the R1 retry clone (B) and the R2 freeze image (C) |
+| **allocation ownership transfer** | handing the buffer to Arrow without a copy | `Buffer::from_vec`, adopting the allocation. Witnessed by the pointer check in `soa_to_lance.rs:147-188` (`df1d0832`, 2026-08-07) | **not applied to the cycle writer.** `build_batch` appends through `FixedSizeBinaryBuilder` (D), and Phase A (`7d8d2248`, 2026-08-09) recorded this as "the honest copy boundary" |
+| **durable representation** | the bytes after the manifest create | a verbatim `FixedSizeBinary(512)` full-zip slab. The cycle sink writes frame, landing and image row kinds, with the landing payload NULL | as designed, plus the two encoding costs of §10.1: presence padded to a 512-byte cast, and NULL landing slots that still reserve 512 bytes each |
+
+#### Supersession history
+
+| date | commit | what it established | status now |
+|---|---|---|---|
+| 2026-06-06 | — | `cycle-coherent-soa-snapshot-v1`: copy-on-write column snapshots, swapped with an `Arc` | excluded by the one-owner ruling (no snapshot isolation) |
+| 2026-07-02 | `9dfaf407` | Addendum-6: the cast carries a descriptor, read at flush through `NodeRowPacket::as_le_bytes`. "No double-buffering, no copies". A mutation freeze on rows while they sink | the freeze is withdrawn by Addendum-7. The descriptor stands in `batch_writer.rs:30-39` and `persist_sink.rs:193`, unwired |
+| 2026-07-02 | `e0027b02` | Addendum-7: no refusal. Coalescing comes from reading the live store at flush (last-state-wins) | stands in the docs. Once there is no freeze, the flush-time read races the owner's mutation: this is §10.3's lower bound and OPEN deferred validity |
+| 2026-07-02 | `a9ed99cb` | W1b implemented: `SweepSlot.payload` holds owned bytes ("bytes here") | **the first divergence**, the starting point of A |
+| 2026-08-02 | `c82a3367` | `cycle_driver` instantiates `BatchWriter<Vec<u8>>`. #878 accepts the duplication as probe-only and requires a single image in the concrete sink | B and C enter here. The concrete-sink requirement was met for **persisted** bytes (landings written NULL), not for in-memory ones |
+| 2026-08-07 | `df1d0832` | bake: verbatim slab, `Buffer::from_vec` adoption with a pointer witness, the mmap deployment pattern | stands, on the bake path only |
+| 2026-08-09 | `7d8d2248` | Phase A: the concrete `LanceCycleWriter`. Builder copy and `to_vec` on read, named as the copy boundary. It records the `BatchWriter<Vec<u8>>` contradiction "not silently corrected" | stands. D enters here, two days after the bake had shown adoption |
+| 2026-10-10 | — | split tunnel: sparse append plus resident fold | stands, as a pattern measured in a consumer |
+| 2026-10-24 | — | DRF §6: one complete row image per changed destination, without a second writer. The zero-copy law's DR64³ cache exception (scoped, a HYPOTHESIS until DRF-P2) | stands as reference design. §6.5 repeats Phase A's copy boundary |
+
+#### Verdict: does today's overhead come from the divergence?
+
+**For about 8.4 of the 9.4×, yes. The remaining ≈1.0× is the designed write buffer itself.**
+
+| stage | ratio | against the design | kind |
+|---|---|---|---|
+| A | 2.85× | ≈1.0× is the designed write buffer: one copy per dirty byte, which #878 and DRF describe and §10.3's lower bound requires. The full-lane intermediate and the per-cast padding go beyond it | about 1.0× designed, the rest divergence |
+| B | 1.70× | in no design. #878 already lists "`SweepSlot` owns payload bytes" as a probe-only duplication | divergence |
+| C | 1.88× | the exact in-memory duplication #878 names (owned payload plus freeze image), never closed after the probe | divergence |
+| D | 3.03× | Phase A's builder instead of the bake's adoption. Doubled by NULL landing slots | divergence (the transfer), plus encoding (the NULL slots) |
+
+This changes the framing of §10.3, not its result. §10.3 tells the history as "the descriptor was designed and is unwired". The full record holds **two** designs that have never been reconciled in writing:
+
+- **Addendum-6/7, deferred.** A descriptor read from the live store at flush. There is no detached buffer, and the validity contract is OPEN.
+- **#878 and DRF §6, eager-detached.** One coalesced image of the dirty rows, built once and then independent of the source. This is the two-representation shape: one working representation, one write buffer.
+
+The later documents describe the second. DRF §6.5 releases a focus lease only when "writer inputs are genuinely independent of that source, not merely when a descriptor names a future live SoA read". Neither document retires the other. §12 step 1 is that choice, and it is not made here.
+
+Under either design, today's path goes beyond the record in the same three places:
+
+- more than one owned copy before Arrow (A's intermediate, B, C);
+- a builder copy where adoption was available (D);
+- an encoding that pays for NULL and padding bytes.
+
+None of these needs a new buffer, a new writer or a new owner to remove; §12 step 2 removes them inside the existing path. No production code is changed by this section, and D3 is not approved.
+
 ## 11. The durability obligation matrix under one owner
 
 The one-owner ruling (EXO-555, lance-graph #2333) changes which obligations are contract and which are topology. A background persistence worker is not an additional owner.
@@ -409,7 +483,7 @@ The one-owner ruling (EXO-555, lance-graph #2333) changes which obligations are 
 
 Nothing here adds an owner, a tuple carrier, a writer, a snapshot mechanism, a WAL, a registry or a lease. Per the cross-session instruction, the shared transport interfaces are not changed before the durable convergence ledger is reviewed: this document is this session's contribution to that ledger, and no production code is touched.
 
-1. **Decide the publication semantics of a cycle's bytes:** as of seal (eager) or as of flush (coalesced, the Addendum-6 design). Every transport step below that touches `SweepSlot` or the writer job is gated on this. *Owner: architecture review, not this session.*
+1. **Decide the publication semantics of a cycle's bytes:** as of seal (eager: one detached coalesced dirty-row image, the #878 and DRF §6 design) or as of flush (deferred: a descriptor read from the live store, the Addendum-6/7 design). §10.4 records both and their history. Every transport step below that touches `SweepSlot` or the writer job is gated on this. *Owner: architecture review, not this session.*
 2. **Steps that hold under either answer:**
    1. Remove `payloads()`'s full-lane intermediate copy (row 3, the second copy).
    2. Build the payload column with `Buffer::from_vec` from one contiguous owned buffer (row 6; D → D'2).
@@ -444,7 +518,7 @@ These are the design this ledger converges on. Lance-graph #2332 should be check
 **PARTIAL**
 
 1. **Redelivery:** restore is the authority, but there is no pre-claim containment check (§4).
-2. **Transport:** the ledger and the authority map are measured (§10.1–10.2). The 1.0× floor is shown reachable for the Arrow stage only (D'2).
+2. **Transport:** the ledger and the authority map are measured (§10.1–10.2), and the divergence from the historical design is traced per stage (§10.4). The 1.0× floor is shown reachable for the Arrow stage only (D'2).
 3. **Relational landing:** R1 witnesses **zero associative lookups**, a **correct correspondence** (bag and order against the oracle), and **correct durable recovery** (a fresh-process restore). It does **not** witness zero payload copies or zero allocations: its landing goes through row 3 and then rows 4–6.
 4. **Interner ids vs placed coordinates:** codegraph interner ids are not placed coordinates. The `pos.at` mapping (`Positions::of_id`) is the existing position table and stays the only mapping authority. R1 lands coordinates and decodes only at the edge, through the landed map.
 
