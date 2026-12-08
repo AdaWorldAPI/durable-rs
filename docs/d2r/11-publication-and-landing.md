@@ -10,7 +10,7 @@ This document holds witnesses and an audit. **D3 is not approved.** Nothing chan
 
 | tree | revision |
 |---|---|
-| durable-rs | branch based on `f2b13e1` (main, #12 merged) |
+| durable-rs | branch rebased onto `d864223` (main, #14 merged); receipts were produced on `f2b13e1` and are unchanged by the rebase |
 | lance-graph | `075602c` |
 | OGAR | `e1e3734` |
 | Lance | `lance`, `lance-table`, `lance-table-runtime`, `lance-io` 15.0.0; `object_store` 0.14.2; `arrow` 59.3.3 |
@@ -557,7 +557,7 @@ Consequences:
 
 ### 10.6 Cross-reference: durable-rs #14 (independent source audit)
 
-#14 (`jan/exo-555-transport-convergence` at `c9410af`, draft) audits the same path from source at lance-graph `719c575`. Its maintainer owns that review. This section links the two documents and does not merge them.
+#14 (merged to main in `d864223`; [`11-transport-publication-convergence.md`](11-transport-publication-convergence.md)) audits the same path from source at lance-graph `719c575`. Its maintainer owns that document. This section links the two documents and does not merge them.
 
 | #14 | this document | relation |
 |---|---|---|
