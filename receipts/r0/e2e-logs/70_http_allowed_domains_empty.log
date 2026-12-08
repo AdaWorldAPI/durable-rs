@@ -1,0 +1,2 @@
+ERROR:  TEST FAILED: expected an explicitly empty allowlist
+CONTEXT:  PL/pgSQL function inline_code_block line 4 at RAISE

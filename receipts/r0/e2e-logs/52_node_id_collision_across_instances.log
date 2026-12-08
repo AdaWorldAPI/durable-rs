@@ -1,0 +1,5 @@
+NOTICE:  PASSED: cross-instance node-ID collision resolved by instance_id scoping
+   result    
+-------------
+ TEST PASSED
+(1 row)

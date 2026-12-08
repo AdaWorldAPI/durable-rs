@@ -1,0 +1,37 @@
+NOTICE:  pg_durable: granted df usage privileges to "start_limits_race"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  pg_durable: granted df usage privileges to "start_limits_other"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  df.start rejected: user "start_limits_race" has 1 active instances (limit 1)
+HINT:  Wait for in-flight instances to finish or for cancellation or rollback to be processed, or ask an administrator to raise df.max_concurrent_per_user.
+NOTICE:  df.start rejected: user "start_limits_race" has 1 active instances (limit 1)
+HINT:  Wait for in-flight instances to finish or for cancellation or rollback to be processed, or ask an administrator to raise df.max_concurrent_per_user.
+NOTICE:  df.start rejected: user "start_limits_race" has 1 active instances (limit 1)
+HINT:  Wait for in-flight instances to finish or for cancellation or rollback to be processed, or ask an administrator to raise df.max_concurrent_per_user.
+NOTICE:  df.start rejected: user "start_limits_race" has 1 active instances (limit 1)
+HINT:  Wait for in-flight instances to finish or for cancellation or rollback to be processed, or ask an administrator to raise df.max_concurrent_per_user.
+NOTICE:  df.start rejected: user "start_limits_race" has 1 active instances (limit 1)
+HINT:  Wait for in-flight instances to finish or for cancellation or rollback to be processed, or ask an administrator to raise df.max_concurrent_per_user.
+NOTICE:  canceling statement due to lock timeout
+                     cancel                     
+------------------------------------------------
+ Instance 17bfa79a cancelled: Cancelled by user
+ Instance 8146038e cancelled: Cancelled by user
+ Instance b79cdbdf cancelled: Cancelled by user
+ Instance c2a4bed0 cancelled: Cancelled by user
+ Instance f5d190cd cancelled: Cancelled by user
+ Instance b7b23efb cancelled: Cancelled by user
+(6 rows)
+
+   result    
+-------------
+ TEST PASSED
+(1 row)

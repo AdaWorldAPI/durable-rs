@@ -1,0 +1,25 @@
+NOTICE:  Testing auto variant: cd376979
+NOTICE:  PASSED: simple_sql [auto]
+NOTICE:  Testing func variant: 5af439c8
+NOTICE:  PASSED: simple_sql [func]
+NOTICE:  TEST PASSED: simple_sql (both variants)
+NOTICE:  table "test_sequence_log" does not exist, skipping
+NOTICE:  Testing operator variant: 484b663e
+NOTICE:  PASSED: sequence [operator]
+NOTICE:  Testing function variant: 7059ff11
+NOTICE:  PASSED: sequence [function]
+NOTICE:  TEST PASSED: sequence (both variants)
+NOTICE:  table "test_parallel_log" does not exist, skipping
+NOTICE:  PASSED: parallel_join [func + & operator]
+NOTICE:  table "test_sleep_log" does not exist, skipping
+NOTICE:  Testing instance: 6e9e16aa
+NOTICE:  TEST PASSED: sleep
+NOTICE:  table "test_join3_log" does not exist, skipping
+NOTICE:  Testing join3: 0618b663
+NOTICE:  TEST PASSED: scenario_join3
+NOTICE:  table "test_race_log" does not exist, skipping
+NOTICE:  PASSED: race [func + | operator]
+   result    
+-------------
+ TEST PASSED
+(1 row)

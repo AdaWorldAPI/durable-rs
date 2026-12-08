@@ -1,0 +1,9 @@
+NOTICE:  PASSED [normal_completion]: all three APIs agree on status = completed
+NOTICE:  PASSED [failure_mid_execution]: all three APIs agree on status = failed
+NOTICE:  table "_cancel_log" does not exist, skipping
+NOTICE:  PASSED [cancel_running_instance]: all three APIs agree on status = cancelled
+NOTICE:  PASSED [cancel_noop_on_completed]: all three APIs agree on status = completed
+                 result                 
+----------------------------------------
+ TEST PASSED: cancel status consistency
+(1 row)

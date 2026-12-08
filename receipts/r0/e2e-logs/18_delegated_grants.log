@@ -1,0 +1,42 @@
+NOTICE:  pg_durable: granted df usage privileges to "dg_admin"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  TEST 1 PASSED: admin role has EXECUTE on admin helpers after with_grant => true
+NOTICE:  TEST 2 PASSED: admin role can use pg_durable
+NOTICE:  pg_durable: granted df usage privileges to "dg_delegate_target"
+NOTICE:  TEST 3 PASSED: delegated admin can set with_grant => true
+NOTICE:  TEST 3 verification PASSED: delegated with_grant propagated admin helper access
+NOTICE:  pg_durable: revoked df usage privileges granted by "postgres" from "dg_delegate_target"
+ revoke_usage 
+--------------
+ 
+(1 row)
+
+NOTICE:  TEST 4 PASSED: non-superuser admin blocked from setting include_http => true without HTTP grant permission
+NOTICE:  TEST 4 verification PASSED: failed include_http attempt did not grant HTTP access
+NOTICE:  pg_durable: granted df usage privileges to "dg_app"
+NOTICE:  TEST 5 PASSED: admin role successfully called df.grant_usage for app role
+NOTICE:  TEST 5 verification PASSED: app role does not have admin helper access
+NOTICE:  TEST 5b PASSED: USAGE gates ordinary functions; df.http remains opt-in for a plain grant
+NOTICE:  TEST 6 PASSED: app role can use pg_durable via delegated grant
+NOTICE:  TEST 7 PASSED: app role blocked from calling df.grant_usage (insufficient privilege)
+NOTICE:  pg_durable: revoked df usage privileges granted by "dg_admin" from "dg_app"
+NOTICE:  TEST 8 PASSED: admin role successfully called df.revoke_usage for app role
+NOTICE:  TEST 8 PASSED: dg_app lost USAGE on schema df (access gate closed)
+NOTICE:  TEST 9 PASSED: revoked app role blocked from df.start()
+NOTICE:  pg_durable: revoked df usage privileges granted by "dg_admin" from "dg_admin"
+NOTICE:  TEST 10 PASSED: self-revoke is a no-op; dg_admin retains access (built into PostgreSQL)
+NOTICE:  pg_durable: revoked df usage privileges granted by "postgres" from "dg_admin"
+ revoke_usage 
+--------------
+ 
+(1 row)
+
+NOTICE:  SURFACE CHECK PASSED: df.debug_connection() absent on fresh install
+              result              
+----------------------------------
+ TEST PASSED: 18_delegated_grants
+(1 row)

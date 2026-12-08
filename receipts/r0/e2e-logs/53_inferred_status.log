@@ -1,0 +1,9 @@
+NOTICE:  TEST PASSED: inferred_status if-untaken-skipped
+NOTICE:  TEST PASSED: inferred_status then-failure-skipped
+NOTICE:  TEST PASSED: inferred_status completed-sequence
+NOTICE:  table "test_inferred_loop_body" does not exist, skipping
+NOTICE:  TEST PASSED: inferred_status non-root-loop-scope-aware
+   result    
+-------------
+ TEST PASSED
+(1 row)

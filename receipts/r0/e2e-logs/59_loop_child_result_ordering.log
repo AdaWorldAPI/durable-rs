@@ -1,0 +1,25 @@
+NOTICE:  table "test_loop_ordering_log" does not exist, skipping
+ clearvars 
+-----------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+ clearvars 
+-----------
+ OK
+(1 row)
+
+   result    
+-------------
+ TEST PASSED
+(1 row)

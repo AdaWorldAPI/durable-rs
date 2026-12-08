@@ -1,0 +1,7 @@
+NOTICE:  drop cascades to table "Sink.Schema"."Body.Table"
+NOTICE:  table "_http_sink_partitioned_foreign" does not exist, skipping
+NOTICE:  table "_http_sink_foreign_data" does not exist, skipping
+NOTICE:  server "_http_sink_loopback" does not exist, skipping
+ERROR:  extension "postgres_fdw" is not available
+DETAIL:  Could not open extension control file "/home/kimi/pg17/share/postgresql/extension/postgres_fdw.control": No such file or directory.
+HINT:  The extension must first be installed on the system where PostgreSQL is running.

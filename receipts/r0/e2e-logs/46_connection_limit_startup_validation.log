@@ -1,0 +1,2 @@
+ERROR:  TEST FAILED: worker became ready despite invalid max_duroxide_connections=1
+CONTEXT:  PL/pgSQL function inline_code_block line 30 at RAISE

@@ -1,0 +1,11 @@
+NOTICE:  pg_durable: granted df usage privileges to "loop_child_start_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  table "test_loop_child_start_log" does not exist, skipping
+   result    
+-------------
+ TEST PASSED
+(1 row)

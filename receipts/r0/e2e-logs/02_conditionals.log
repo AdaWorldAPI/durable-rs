@@ -1,0 +1,33 @@
+NOTICE:  table "test_cond_log" does not exist, skipping
+NOTICE:  Testing func variant: ffdf5a33
+NOTICE:  PASSED: conditional_true [func]
+NOTICE:  Testing op variant: daa026c8
+NOTICE:  PASSED: conditional_true [op]
+NOTICE:  TEST PASSED: conditional_true (func + ?> !> operators)
+NOTICE:  table "test_cond_false_log" does not exist, skipping
+NOTICE:  Testing func variant: 881000b9
+NOTICE:  PASSED: conditional_false [func]
+NOTICE:  Testing op variant: 2caed798
+NOTICE:  PASSED: conditional_false [op]
+NOTICE:  TEST PASSED: conditional_false (func + ?> !> operators)
+NOTICE:  Test 1 PASSED: Caught malformed condition_node object: Invalid durable function graph: root.condition_node: failed to deserialize Durofut child: missing field `node_type` at line 1 column 14
+NOTICE:  Test 2 PASSED: Caught string condition_node: Invalid durable function: Malformed Durofut JSON with node_type 'LOOP': condition_node must be a Durofut JSON object at line 5 column 9
+NOTICE:  Test 3 PASSED: Caught numeric condition_node: Invalid durable function: Malformed Durofut JSON with node_type 'IF': condition_node must be a Durofut JSON object at line 6 column 9
+NOTICE:  Test 4 PASSED: Valid IF graph produced: {"node_type":"IF","left_node":{"node_type":"SQL","query":"SELECT 1"},"right_node
+NOTICE:  Test 5 PASSED: Caught legacy condition_node format: Invalid durable function graph: root: condition_node in IF must be a first-class Durofut field, not embedded in query
+NOTICE:  Test 6 PASSED: Caught string extra_nodes: Invalid durable function: Malformed Durofut JSON with node_type 'JOIN': extra_nodes entries must be Durofut JSON objects at line 6 column 9
+NOTICE:  Test 7 PASSED: Caught invalid config query: Invalid durable function graph: root: query in IF must be valid JSON config: expected ident at line 1 column 2
+NOTICE:  table "test_if_rows_log" does not exist, skipping
+NOTICE:  Testing has_rows variant: 5103da96
+NOTICE:  PASSED: if_rows [has_rows]
+NOTICE:  Testing no_rows variant: fb35bf80
+NOTICE:  PASSED: if_rows [no_rows]
+NOTICE:  TEST PASSED: if_rows (both variants)
+NOTICE:  table "test_if_rows_dot" does not exist, skipping
+NOTICE:  PASSED: if_rows combined with dot-notation
+NOTICE:  table "test_if_named" does not exist, skipping
+NOTICE:  PASSED: named IF result stored
+   result    
+-------------
+ TEST PASSED
+(1 row)

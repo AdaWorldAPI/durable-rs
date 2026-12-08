@@ -1,0 +1,9 @@
+ERROR:  pg_durable must be loaded via shared_preload_libraries.
+
+HINT: Add 'pg_durable' to shared_preload_libraries in postgresql.conf and restart the server.
+                 List of installed extensions
+  Name   | Version |   Schema   |         Description          
+---------+---------+------------+------------------------------
+ plpgsql | 1.0     | pg_catalog | PL/pgSQL procedural language
+(1 row)
+

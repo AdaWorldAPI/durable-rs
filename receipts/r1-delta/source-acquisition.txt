@@ -1,0 +1,7 @@
+# R1 source acquisition receipts (duroxide 0.2.1, duroxide-pg 0.2.0)
+
+Source: static.crates.io + index.crates.io metadata
+
+duroxide-0.2.1 sha256: af9acf22082cd0a22b54b54e9c7a61a8073859251210460f53476930978629c2c
+duroxide-pg-0.2.0 sha256: a4fc0e8c9e4da9f9a400867be31e4df8c16bfadfa120e7863d22ebc34353523d
+PR #2 pins: duroxide 0.2.1 @ 93f52234, duroxide-pg 0.2.0 @ e54e7cdf

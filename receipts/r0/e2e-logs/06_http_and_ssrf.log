@@ -1,0 +1,3 @@
+NOTICE:  Testing HTTP GET: d545a486
+ERROR:  TEST FAILED: HTTP GET status = failed
+CONTEXT:  PL/pgSQL function inline_code_block line 12 at RAISE

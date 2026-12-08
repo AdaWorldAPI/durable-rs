@@ -1,0 +1,6 @@
+NOTICE:  table "test_loop_branch_failure_iterations" does not exist, skipping
+NOTICE:  table "test_loop_branch_failure_sibling" does not exist, skipping
+   result    
+-------------
+ TEST PASSED
+(1 row)

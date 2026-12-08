@@ -1,0 +1,5 @@
+NOTICE:  PASSED: all 4 workflows completed with backpressure (max_user_connections=2)
+   result    
+-------------
+ TEST PASSED
+(1 row)

@@ -1,0 +1,7 @@
+NOTICE:  Testing instance: b9f31a04
+NOTICE:  TEST PASSED: instance_executions returns execution history for a completed instance
+NOTICE:  TEST PASSED: instance_executions rejects limit_count < 1
+   result    
+-------------
+ TEST PASSED
+(1 row)

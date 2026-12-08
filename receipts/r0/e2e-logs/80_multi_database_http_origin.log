@@ -1,0 +1,3 @@
+ERROR:  syntax error at or near ":"
+LINE 1: SELECT set_config('test.e80_port', :'e80_port', false);
+                                           ^

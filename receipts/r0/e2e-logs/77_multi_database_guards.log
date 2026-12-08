@@ -1,0 +1,276 @@
+NOTICE:  extension "dblink" already exists, skipping
+NOTICE:  database "_e2e74_origin" does not exist, skipping
+NOTICE:  function public.e74_effect(pg_catalog.int4) does not exist, skipping
+NOTICE:  table "e74_effects" does not exist, skipping
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ e74_start 
+-----------
+ 
+(1 row)
+
+ e74_sql_waiting 
+-----------------
+ 
+(1 row)
+
+ dblink_send_query 
+-------------------
+                 1
+(1 row)
+
+ e74_wait 
+----------
+ 
+(1 row)
+
+   status    
+-------------
+ ALTER TABLE
+(1 row)
+
+ status 
+--------
+(0 rows)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ e74_completed 
+---------------
+ 
+(1 row)
+
+ e74_drain 
+-----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ e74_start 
+-----------
+ 
+(1 row)
+
+ e74_sql_waiting 
+-----------------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ LOCK TABLE
+(1 row)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ e74_wait 
+----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ e74_completed 
+---------------
+ 
+(1 row)
+
+ e74_drain 
+-----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ e74_start 
+-----------
+ 
+(1 row)
+
+ e74_sql_waiting 
+-----------------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ e74_wait 
+----------
+ 
+(1 row)
+
+                 result                  
+-----------------------------------------
+ Instance 8370aa01 cancelled: e74 cancel
+(1 row)
+
+ e74_drain 
+-----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ e74_start 
+-----------
+ 
+(1 row)
+
+ e74_completed 
+---------------
+ 
+(1 row)
+
+ e74_drain 
+-----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ e74_start 
+-----------
+ 
+(1 row)
+
+ e74_sql_waiting 
+-----------------
+ 
+(1 row)
+
+ dblink_send_query 
+-------------------
+                 1
+(1 row)
+
+ e74_wait 
+----------
+ 
+(1 row)
+
+     status     
+----------------
+ DROP EXTENSION
+(1 row)
+
+ status 
+--------
+(0 rows)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ e74_wait 
+----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ e74_start 
+-----------
+ 
+(1 row)
+
+ e74_completed 
+---------------
+ 
+(1 row)
+
+ e74_drain 
+-----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ LOCK TABLE
+(1 row)
+
+ dblink_send_query 
+-------------------
+                 1
+(1 row)
+
+ e74_wait 
+----------
+ 
+(1 row)
+
+NOTICE:  pg_durable control installation unavailable: error returned from database: canceling statement due to statement timeout
+ dblink_exec 
+-------------
+ ROLLBACK
+(1 row)
+
+ e74_start 
+-----------
+ 
+(1 row)
+
+ e74_completed 
+---------------
+ 
+(1 row)
+
+ e74_drain 
+-----------
+ 
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+ OK
+ OK
+ OK
+ OK
+(5 rows)
+
+                                       result                                       
+------------------------------------------------------------------------------------
+ TEST PASSED: short metadata transactions, DDL ordering and admission-based removal
+(1 row)

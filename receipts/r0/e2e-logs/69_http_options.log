@@ -1,0 +1,9 @@
+NOTICE:  pg_durable: granted df usage privileges to "df_e2e_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  TEST PASSED: HTTP options validation and byte preservation
+ERROR:  TEST FAILED: HTTP with options ended with failed
+CONTEXT:  PL/pgSQL function inline_code_block line 9 at RAISE

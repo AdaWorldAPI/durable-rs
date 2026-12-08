@@ -1,0 +1,21 @@
+NOTICE:  table "signal_test_log" does not exist, skipping
+ pg_sleep 
+----------
+ 
+(1 row)
+
+NOTICE:  Verified workflow is waiting (status: running)
+NOTICE:  Sent signal to b7c4492e
+NOTICE:  Testing basic signal: b7c4492e
+NOTICE:  TEST PASSED: signal_basic
+NOTICE:  Testing signal timeout: 400c2a9f
+NOTICE:  TEST PASSED: signal_timeout
+NOTICE:  Testing signal with data: faf443ce
+NOTICE:  TEST PASSED: signal_data
+NOTICE:  Testing signal with plain text data: db0b0e5b
+NOTICE:  TEST PASSED: signal_plain_text_data
+NOTICE:  TEST PASSED: composite THEN capture
+         result          
+-------------------------
+ ALL SIGNAL TESTS PASSED
+(1 row)

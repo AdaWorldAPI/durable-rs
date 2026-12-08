@@ -1,0 +1,6 @@
+NOTICE:  PASSED [cancellation]: terminal and history event payload identifiers match row identifiers
+NOTICE:  PASSED [plain_failure]: terminal and history event payload identifiers match row identifiers
+                     result                      
+-------------------------------------------------
+ TEST PASSED: terminal event payload identifiers
+(1 row)

@@ -1,0 +1,43 @@
+NOTICE:  table "test_join_vars_result" does not exist, skipping
+ clearvars 
+-----------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+NOTICE:  Testing vars in JOIN branches: 7a997536
+NOTICE:  TEST PASSED: vars_in_join
+NOTICE:  table "test_join_label_result" does not exist, skipping
+ clearvars 
+-----------
+ OK
+(1 row)
+
+NOTICE:  Testing sys_label in JOIN branches: 43017060
+NOTICE:  TEST PASSED: label_in_join
+NOTICE:  table "test_race_vars_result" does not exist, skipping
+ clearvars 
+-----------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+NOTICE:  Testing vars in RACE branches: 4f780fe8
+NOTICE:  TEST PASSED: vars_in_race
+ clearvars 
+-----------
+ OK
+(1 row)
+
+   result    
+-------------
+ TEST PASSED
+(1 row)

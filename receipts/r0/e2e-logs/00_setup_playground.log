@@ -1,0 +1,29 @@
+NOTICE:  extension "dblink" already exists, skipping
+NOTICE:  pg_durable: granted df usage privileges to "df_e2e_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  schema "playground" already exists, skipping
+NOTICE:  relation "users" already exists, skipping
+NOTICE:  relation "orders" already exists, skipping
+NOTICE:  relation "task_queue" already exists, skipping
+NOTICE:  relation "logs" already exists, skipping
+NOTICE:  relation "staging" already exists, skipping
+NOTICE:  relation "target" already exists, skipping
+              status              
+----------------------------------
+ Playground schema setup complete
+(1 row)
+
+NOTICE:  Background worker ready (all migrations applied)
+ _e2e_wait_for_worker_ready 
+----------------------------
+ 
+(1 row)
+
+   result    
+-------------
+ TEST PASSED
+(1 row)

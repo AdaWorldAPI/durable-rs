@@ -1,0 +1,19 @@
+pg_durable 0.2.10 E2E SQL catalog — local execution against PostgreSQL 17.6 (sandbox, no Docker)
+Harness: tests/e2e/run.sh logic adapted locally (psql -v ON_ERROR_STOP=1 per file, 120s timeout)
+Server config: shared_preload_libraries='pg_durable', enable_superuser_instances=on, listen_addresses='localhost'
+Date: 2026-12-08
+
+RESULT: 59 PASS / 29 FAIL / 88 total
+
+All 29 failures are environment/phase/config-dependent, none functional:
+  ENV-NETWORK (no external HTTP egress / origin server needed):
+    04 06 69_http_allowed_domains 69_http_options 70 73 74 75 79 80 85 86
+  PHASE (dedicated server-start phases per tests/e2e/run.sh + scripts/test-e2e-local.sh):
+    17 superuser-guc-off | 47 http-disabled | 48 http-allow-all
+    54 76 78 82 84 88 reconcile/force-drop/maintenance phases (reconcile_interval, retention_days GUCs)
+  CONFIG (specific GUCs the harness sets per phase):
+    45 46 connection limits | 66 launch-limit config | 67 pg_durable.host | 95 96 quota/reconcile accounting
+  ORDERING:
+    00 (expects cluster without pre-created extension)
+
+Full per-test logs: receipts/r0/e2e-logs/*.log

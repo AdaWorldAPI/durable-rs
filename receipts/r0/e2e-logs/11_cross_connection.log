@@ -1,0 +1,36 @@
+ pg_sleep 
+----------
+ 
+(1 row)
+
+NOTICE:  Workflow bc243b9a is waiting (status: running)
+NOTICE:  Signal sent from other connection: OK
+NOTICE:  TEST PASSED: cross_connection_signal
+NOTICE:  Workflow 9f482030 is running (status: running, iterations: 1)
+NOTICE:  Cancel sent from other connection: Instance 9f482030 cancelled: Canceled from external system
+NOTICE:  TEST PASSED: cross_connection_cancel
+NOTICE:  Status from other connection: pending, from this connection: pending
+NOTICE:  TEST PASSED: cross_connection_monitor
+NOTICE:  table "txn_test_log" does not exist, skipping
+NOTICE:  Test 1: DF started within same transaction (tests retry logic)
+NOTICE:  Started DF: 746f38b3. Worker will retry until this txn commits...
+NOTICE:  Transaction about to commit after 500ms delay...
+NOTICE:  Test 1: Waiting for DF: 746f38b3
+NOTICE:  TEST PASSED: same_transaction_with_retry
+NOTICE:  Test 2: Rolled back transaction (via savepoint)
+NOTICE:  Started DF that will be rolled back: 25e79722
+NOTICE:  Transaction rolled back (exception caught)
+NOTICE:  After rollback, checking if DF data persisted...
+NOTICE:  TEST PASSED: rollback_transaction_no_instance
+ pg_sleep 
+----------
+ 
+(1 row)
+
+NOTICE:  TEST PASSED: rollback_transaction_no_execution
+NOTICE:  Test 3: Explicit transaction rollback via separate connection
+NOTICE:  TEST PASSED: explicit_rollback_transaction
+                      result                       
+---------------------------------------------------
+ ALL CROSS-CONNECTION AND TRANSACTION TESTS PASSED
+(1 row)

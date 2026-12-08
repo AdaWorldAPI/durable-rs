@@ -1,0 +1,11 @@
+NOTICE:  table "test_signal_race_log" does not exist, skipping
+ pg_sleep 
+----------
+ 
+(1 row)
+
+NOTICE:  TEST PASSED: signal_in_race
+   result    
+-------------
+ TEST PASSED
+(1 row)

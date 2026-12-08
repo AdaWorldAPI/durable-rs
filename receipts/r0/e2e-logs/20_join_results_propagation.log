@@ -1,0 +1,10 @@
+NOTICE:  table "test_join_propagation" does not exist, skipping
+NOTICE:  Testing join results propagation: 09e5df28
+NOTICE:  PASSED: join results propagation (left=100, right=200)
+NOTICE:  table "test_join_named" does not exist, skipping
+NOTICE:  Testing named JOIN result: 199c1fc0
+NOTICE:  PASSED: named JOIN result stored (combined=[{"rows":[{"x":1}],"row_count":1},{"rows":[{"x":2}],"row_count":1}])
+   result    
+-------------
+ TEST PASSED
+(1 row)

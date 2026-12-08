@@ -1,0 +1,48 @@
+NOTICE:  pg_durable: granted df usage privileges to "metrics_test_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  TEST 1 (ordinary grant_usage omits df.metrics()) PASSED
+ assert_metrics_exec 
+---------------------
+ 
+(1 row)
+
+NOTICE:  pg_durable: granted df usage privileges to "metrics_test_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  TEST 2 (with_grant admin gets df.metrics()) PASSED
+ assert_metrics_exec 
+---------------------
+ 
+(1 row)
+
+NOTICE:  TEST 2 PASSED (WITH GRANT OPTION)
+NOTICE:  pg_durable: revoked df usage privileges granted by "postgres" from "metrics_test_user"
+ revoke_usage 
+--------------
+ 
+(1 row)
+
+NOTICE:  TEST 3 (revoke_usage removes df.metrics()) PASSED
+ assert_metrics_exec 
+---------------------
+ 
+(1 row)
+
+NOTICE:  pg_durable: granted df usage privileges to "metrics_test_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  TEST 4 PASSED: explicit GRANT allows df.metrics() (total_instances = 97)
+             result             
+--------------------------------
+ TEST PASSED: 50_metrics_grants
+(1 row)

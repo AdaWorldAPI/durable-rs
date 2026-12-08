@@ -1,0 +1,225 @@
+NOTICE:  drop cascades to 49 other objects
+DETAIL:  drop cascades to table _duroxide._duroxide_migrations
+drop cascades to table _duroxide.instances
+drop cascades to table _duroxide.executions
+drop cascades to table _duroxide.history
+drop cascades to table _duroxide.orchestrator_queue
+drop cascades to table _duroxide.worker_queue
+drop cascades to table _duroxide.instance_locks
+drop cascades to function _duroxide.list_instances()
+drop cascades to function _duroxide.list_executions(text)
+drop cascades to function _duroxide.latest_execution_id(text)
+drop cascades to function _duroxide.list_instances_by_status(text)
+drop cascades to function _duroxide.get_execution_info(text,bigint)
+drop cascades to function _duroxide.get_system_metrics()
+drop cascades to function _duroxide.enqueue_orchestrator_work(text,text,timestamp with time zone,text,text,bigint)
+drop cascades to function _duroxide.fetch_history(text)
+drop cascades to function _duroxide.fetch_history_with_execution(text,bigint)
+drop cascades to function _duroxide.append_history(text,bigint,jsonb)
+drop cascades to function _duroxide.renew_orchestration_item_lock(text,bigint,bigint)
+drop cascades to function _duroxide.get_queue_depths(bigint)
+drop cascades to function _duroxide.abandon_work_item(text,bigint,bigint,boolean)
+drop cascades to function _duroxide.abandon_orchestration_item(text,bigint,bigint,boolean)
+drop cascades to function _duroxide.enqueue_orchestration_work(text,text,bigint)
+drop cascades to function _duroxide.enqueue_completion(text,text,bigint)
+drop cascades to function _duroxide.enqueue_message(text,text,bigint,bigint)
+drop cascades to function _duroxide.ack_orchestration(text,jsonb,bigint)
+drop cascades to function _duroxide.get_instance_info(text)
+drop cascades to function _duroxide.list_children(text)
+drop cascades to function _duroxide.get_parent_id(text)
+drop cascades to table _duroxide.sessions
+drop cascades to function _duroxide.renew_work_item_lock(text,bigint,bigint)
+drop cascades to function _duroxide.renew_session_lock(text[],bigint,bigint,bigint)
+drop cascades to function _duroxide.cleanup_orphaned_sessions(bigint)
+drop cascades to function _duroxide.ack_worker(text,text,text,bigint)
+drop cascades to function _duroxide.get_custom_status(text,bigint)
+drop cascades to function _duroxide.enqueue_worker_work(text,bigint,text,bigint,bigint,text,text)
+drop cascades to function _duroxide.fetch_work_item(bigint,bigint,text,bigint,text[],text)
+drop cascades to table _duroxide.kv_store
+drop cascades to function _duroxide.fetch_orchestration_item(bigint,bigint,bigint,bigint)
+drop cascades to function _duroxide.prune_executions(text,integer,bigint)
+drop cascades to table _duroxide.kv_delta
+drop cascades to function _duroxide.ack_orchestration_item(text,bigint,bigint,jsonb,jsonb,jsonb,jsonb,jsonb)
+drop cascades to function _duroxide.delete_instances_atomic(text[],boolean)
+drop cascades to function _duroxide.get_kv_value(text,text)
+drop cascades to function _duroxide.get_kv_all_values(text)
+drop cascades to function _duroxide.get_instance_stats(text)
+drop cascades to function _duroxide.cleanup_schema()
+drop cascades to table _duroxide._origins
+drop cascades to table _duroxide._submissions
+drop cascades to table _duroxide._worker_ready
+ _e2e_drop_extension_safe 
+--------------------------
+ 
+(1 row)
+
+NOTICE:  PASSED: BGW did not create _duroxide schema pre-extension
+NOTICE:  pg_durable: granted df usage privileges to "df_e2e_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  Background worker ready (all migrations applied)
+ _e2e_wait_for_worker_ready 
+----------------------------
+ 
+(1 row)
+
+NOTICE:  PASSED: workflow completed after CREATE EXTENSION
+NOTICE:  drop cascades to 49 other objects
+DETAIL:  drop cascades to table _duroxide._duroxide_migrations
+drop cascades to table _duroxide.instances
+drop cascades to table _duroxide.executions
+drop cascades to table _duroxide.history
+drop cascades to table _duroxide.orchestrator_queue
+drop cascades to table _duroxide.worker_queue
+drop cascades to table _duroxide.instance_locks
+drop cascades to function _duroxide.list_instances()
+drop cascades to function _duroxide.list_executions(text)
+drop cascades to function _duroxide.latest_execution_id(text)
+drop cascades to function _duroxide.list_instances_by_status(text)
+drop cascades to function _duroxide.get_execution_info(text,bigint)
+drop cascades to function _duroxide.get_system_metrics()
+drop cascades to function _duroxide.enqueue_orchestrator_work(text,text,timestamp with time zone,text,text,bigint)
+drop cascades to function _duroxide.fetch_history(text)
+drop cascades to function _duroxide.fetch_history_with_execution(text,bigint)
+drop cascades to function _duroxide.append_history(text,bigint,jsonb)
+drop cascades to function _duroxide.renew_orchestration_item_lock(text,bigint,bigint)
+drop cascades to function _duroxide.get_queue_depths(bigint)
+drop cascades to function _duroxide.abandon_work_item(text,bigint,bigint,boolean)
+drop cascades to function _duroxide.abandon_orchestration_item(text,bigint,bigint,boolean)
+drop cascades to function _duroxide.enqueue_orchestration_work(text,text,bigint)
+drop cascades to function _duroxide.enqueue_completion(text,text,bigint)
+drop cascades to function _duroxide.enqueue_message(text,text,bigint,bigint)
+drop cascades to function _duroxide.ack_orchestration(text,jsonb,bigint)
+drop cascades to function _duroxide.get_instance_info(text)
+drop cascades to function _duroxide.list_children(text)
+drop cascades to function _duroxide.get_parent_id(text)
+drop cascades to table _duroxide.sessions
+drop cascades to function _duroxide.renew_work_item_lock(text,bigint,bigint)
+drop cascades to function _duroxide.renew_session_lock(text[],bigint,bigint,bigint)
+drop cascades to function _duroxide.cleanup_orphaned_sessions(bigint)
+drop cascades to function _duroxide.ack_worker(text,text,text,bigint)
+drop cascades to function _duroxide.get_custom_status(text,bigint)
+drop cascades to function _duroxide.enqueue_worker_work(text,bigint,text,bigint,bigint,text,text)
+drop cascades to function _duroxide.fetch_work_item(bigint,bigint,text,bigint,text[],text)
+drop cascades to table _duroxide.kv_store
+drop cascades to function _duroxide.fetch_orchestration_item(bigint,bigint,bigint,bigint)
+drop cascades to function _duroxide.prune_executions(text,integer,bigint)
+drop cascades to table _duroxide.kv_delta
+drop cascades to function _duroxide.ack_orchestration_item(text,bigint,bigint,jsonb,jsonb,jsonb,jsonb,jsonb)
+drop cascades to function _duroxide.delete_instances_atomic(text[],boolean)
+drop cascades to function _duroxide.get_kv_value(text,text)
+drop cascades to function _duroxide.get_kv_all_values(text)
+drop cascades to function _duroxide.get_instance_stats(text)
+drop cascades to function _duroxide.cleanup_schema()
+drop cascades to table _duroxide._origins
+drop cascades to table _duroxide._submissions
+drop cascades to table _duroxide._worker_ready
+ _e2e_drop_extension_safe 
+--------------------------
+ 
+(1 row)
+
+NOTICE:  PASSED: DROP EXTENSION removed _duroxide schema
+NOTICE:  pg_durable: granted df usage privileges to "df_e2e_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  Background worker ready (all migrations applied)
+ _e2e_wait_for_worker_ready 
+----------------------------
+ 
+(1 row)
+
+NOTICE:  PASSED: workflow completed after re-create
+NOTICE:  drop cascades to 49 other objects
+DETAIL:  drop cascades to table _duroxide._duroxide_migrations
+drop cascades to table _duroxide.instances
+drop cascades to table _duroxide.executions
+drop cascades to table _duroxide.history
+drop cascades to table _duroxide.orchestrator_queue
+drop cascades to table _duroxide.worker_queue
+drop cascades to table _duroxide.instance_locks
+drop cascades to function _duroxide.list_instances()
+drop cascades to function _duroxide.list_executions(text)
+drop cascades to function _duroxide.latest_execution_id(text)
+drop cascades to function _duroxide.list_instances_by_status(text)
+drop cascades to function _duroxide.get_execution_info(text,bigint)
+drop cascades to function _duroxide.get_system_metrics()
+drop cascades to function _duroxide.enqueue_orchestrator_work(text,text,timestamp with time zone,text,text,bigint)
+drop cascades to function _duroxide.fetch_history(text)
+drop cascades to function _duroxide.fetch_history_with_execution(text,bigint)
+drop cascades to function _duroxide.append_history(text,bigint,jsonb)
+drop cascades to function _duroxide.renew_orchestration_item_lock(text,bigint,bigint)
+drop cascades to function _duroxide.get_queue_depths(bigint)
+drop cascades to function _duroxide.abandon_work_item(text,bigint,bigint,boolean)
+drop cascades to function _duroxide.abandon_orchestration_item(text,bigint,bigint,boolean)
+drop cascades to function _duroxide.enqueue_orchestration_work(text,text,bigint)
+drop cascades to function _duroxide.enqueue_completion(text,text,bigint)
+drop cascades to function _duroxide.enqueue_message(text,text,bigint,bigint)
+drop cascades to function _duroxide.ack_orchestration(text,jsonb,bigint)
+drop cascades to function _duroxide.get_instance_info(text)
+drop cascades to function _duroxide.list_children(text)
+drop cascades to function _duroxide.get_parent_id(text)
+drop cascades to table _duroxide.sessions
+drop cascades to function _duroxide.renew_work_item_lock(text,bigint,bigint)
+drop cascades to function _duroxide.renew_session_lock(text[],bigint,bigint,bigint)
+drop cascades to function _duroxide.cleanup_orphaned_sessions(bigint)
+drop cascades to function _duroxide.ack_worker(text,text,text,bigint)
+drop cascades to function _duroxide.get_custom_status(text,bigint)
+drop cascades to function _duroxide.enqueue_worker_work(text,bigint,text,bigint,bigint,text,text)
+drop cascades to function _duroxide.fetch_work_item(bigint,bigint,text,bigint,text[],text)
+drop cascades to table _duroxide.kv_store
+drop cascades to function _duroxide.fetch_orchestration_item(bigint,bigint,bigint,bigint)
+drop cascades to function _duroxide.prune_executions(text,integer,bigint)
+drop cascades to table _duroxide.kv_delta
+drop cascades to function _duroxide.ack_orchestration_item(text,bigint,bigint,jsonb,jsonb,jsonb,jsonb,jsonb)
+drop cascades to function _duroxide.delete_instances_atomic(text[],boolean)
+drop cascades to function _duroxide.get_kv_value(text,text)
+drop cascades to function _duroxide.get_kv_all_values(text)
+drop cascades to function _duroxide.get_instance_stats(text)
+drop cascades to function _duroxide.cleanup_schema()
+drop cascades to table _duroxide._origins
+drop cascades to table _duroxide._submissions
+drop cascades to table _duroxide._worker_ready
+ _e2e_drop_extension_safe 
+--------------------------
+ 
+(1 row)
+
+NOTICE:  role "test_nonsuperuser" does not exist, skipping
+NOTICE:  TEST 1 PASSED: Non-superuser correctly denied extension creation
+NOTICE:  TEST 2 PASSED: Extension creation correctly prevented with pre-existing df schema
+NOTICE:  TEST 3a PASSED: df.sql() blocked for ungranted role (insufficient privilege)
+NOTICE:  TEST 3b PASSED: df.start() blocked for ungranted role (insufficient privilege)
+NOTICE:  TEST 3c PASSED: admin helpers are not executable by non-superusers by default
+NOTICE:  pg_durable: granted df usage privileges to "df_e2e_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  TEST 4 PASSED: df.grant_usage() does not grant EXECUTE on admin helpers
+NOTICE:  role "test_helper_grantee" does not exist, skipping
+WARNING:  no privileges were granted for "df"
+NOTICE:  TEST 5a PASSED: df.grant_usage() blocked by PostgreSQL privilege check
+WARNING:  no privileges could be revoked for "grant_usage"
+WARNING:  no privileges could be revoked for "revoke_usage"
+NOTICE:  TEST 5b PASSED: df.revoke_usage() blocked by PostgreSQL privilege check
+NOTICE:  Background worker ready (all migrations applied)
+ _e2e_wait_for_worker_ready 
+----------------------------
+ 
+(1 row)
+
+NOTICE:  Background worker reinitialized successfully
+NOTICE:  Extension restored successfully
+NOTICE:  Shared E2E HTTP privileges restored successfully
+   result    
+-------------
+ TEST PASSED
+(1 row)

@@ -1,0 +1,43 @@
+NOTICE:  table "test_vars_log" does not exist, skipping
+NOTICE:  Testing operator variant: a51e4317
+NOTICE:  PASSED: variables [operator]
+NOTICE:  Testing function variant: 363f888b
+NOTICE:  PASSED: variables [function]
+NOTICE:  TEST PASSED: variables (both variants)
+ clearvars 
+-----------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+NOTICE:  Testing simple vars: 8ff40079
+NOTICE:  TEST PASSED: vars_simple
+ clearvars 
+-----------
+ OK
+(1 row)
+
+NOTICE:  Testing system vars: ad0ee106
+NOTICE:  TEST PASSED: sys_vars
+ clearvars 
+-----------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+NOTICE:  Testing vars in HTTP: c1d222ff
+ERROR:  TEST FAILED: vars HTTP status = failed
+CONTEXT:  PL/pgSQL function inline_code_block line 12 at RAISE

@@ -1,0 +1,3 @@
+NOTICE:  extension "dblink" already exists, skipping
+ERROR:  TEST SETUP ERROR: run in the PG17+ control database, force-drop phase (1 slot, 30s admission)
+CONTEXT:  PL/pgSQL function inline_code_block line 7 at RAISE

@@ -1,0 +1,64 @@
+NOTICE:  schema "schema_qualification" does not exist, skipping
+NOTICE:  pg_durable: granted df usage privileges to "schema_qualification_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+ unsetvar 
+----------
+ OK
+(1 row)
+
+                     cancel                     
+------------------------------------------------
+ Instance e24b27d4 cancelled: Cancelled by user
+ Instance 73f03ce1 cancelled: Cancelled by user
+ Instance 794cb09f cancelled: Cancelled by user
+ Instance d63c7b5b cancelled: Cancelled by user
+(4 rows)
+
+ clearvars 
+-----------
+ OK
+(1 row)
+
+NOTICE:  drop cascades to 24 other objects
+DETAIL:  drop cascades to function schema_qualification.unexpected(text,text)
+drop cascades to function schema_qualification.unexpected(name,name)
+drop cascades to function schema_qualification.unexpected(oid,oid)
+drop cascades to function schema_qualification.unexpected(timestamp with time zone,timestamp with time zone)
+drop cascades to operator schema_qualification.=(text,text)
+drop cascades to operator schema_qualification.=(name,name)
+drop cascades to operator schema_qualification.=(oid,oid)
+drop cascades to operator schema_qualification.<>(text,text)
+drop cascades to operator schema_qualification.~(text,text)
+drop cascades to operator schema_qualification.>(text,text)
+drop cascades to operator schema_qualification.<(timestamp with time zone,timestamp with time zone)
+drop cascades to operator schema_qualification.<=(timestamp with time zone,timestamp with time zone)
+drop cascades to function schema_qualification.quote_ident(text)
+drop cascades to function schema_qualification.quote_ident(name)
+drop cascades to function schema_qualification.to_char(timestamp with time zone,text)
+drop cascades to function schema_qualification.count_trap(bigint)
+drop cascades to function schema_qualification.count()
+drop cascades to function schema_qualification.array_agg_trap(text[],text)
+drop cascades to function schema_qualification.array_agg(text)
+drop cascades to function schema_qualification.user_value()
+drop cascades to type schema_qualification.text
+drop cascades to type schema_qualification.oid
+drop cascades to type schema_qualification.regrole
+drop cascades to type schema_qualification.int4
+   result    
+-------------
+ TEST PASSED
+(1 row)

@@ -1,0 +1,2 @@
+ERROR:  TEST FAILED: pg_durable.host is not the configured socket directory
+CONTEXT:  PL/pgSQL function inline_code_block line 4 at RAISE

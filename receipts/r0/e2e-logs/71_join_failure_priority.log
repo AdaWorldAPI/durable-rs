@@ -1,0 +1,5 @@
+NOTICE:  sequence "test_join_failure_priority_attempt_seq" does not exist, skipping
+   result    
+-------------
+ TEST PASSED
+(1 row)

@@ -1,0 +1,14 @@
+NOTICE:  pg_durable: granted df usage privileges to "quota_rollback_tx"
+NOTICE:  pg_durable: granted df usage privileges to "quota_rollback_sp"
+NOTICE:  pg_durable: granted df usage privileges to "quota_rollback_atomic"
+ grant_usage 
+-------------
+ 
+ 
+ 
+(3 rows)
+
+   result    
+-------------
+ TEST PASSED
+(1 row)

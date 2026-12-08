@@ -1,0 +1,12 @@
+NOTICE:  table "test_loop_continue_attempts" does not exist, skipping
+NOTICE:  table "test_nested_continue" does not exist, skipping
+NOTICE:  function test_conditional_continue_body() does not exist, skipping
+NOTICE:  function test_conditional_continue_condition() does not exist, skipping
+NOTICE:  function test_conditional_continue_failing_condition() does not exist, skipping
+NOTICE:  sequence "test_conditional_continue_attempt_seq" does not exist, skipping
+NOTICE:  table "test_conditional_continue_state" does not exist, skipping
+NOTICE:  table "test_nested_condition_failure_attempts" does not exist, skipping
+   result    
+-------------
+ TEST PASSED
+(1 row)

@@ -1,0 +1,20 @@
+NOTICE:  pg_durable: granted df usage privileges to "quota_ssi_a"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  pg_durable: granted df usage privileges to "quota_ssi_b"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+NOTICE:  could not serialize access due to read/write dependencies among transactions
+DETAIL:  Reason code: Canceled on identification as a pivot, during conflict out checking.
+HINT:  The transaction might succeed if retried.
+NOTICE:  Two overlapping serializable starts completed with 1 transaction retries
+   result    
+-------------
+ TEST PASSED
+(1 row)

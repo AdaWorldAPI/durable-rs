@@ -1,0 +1,8 @@
+NOTICE:  table "test_root_loop_join_left" does not exist, skipping
+NOTICE:  table "test_root_loop_join_right" does not exist, skipping
+NOTICE:  table "test_root_loop_race_iterations" does not exist, skipping
+NOTICE:  table "test_root_loop_race_winners" does not exist, skipping
+   result    
+-------------
+ TEST PASSED
+(1 row)

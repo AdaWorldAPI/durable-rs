@@ -1,0 +1,14 @@
+pgbench (17.6)
+starting vacuum...end.
+transaction type: <builtin: TPC-B (sort of)>
+scaling factor: 2
+query mode: prepared
+number of clients: 4
+number of threads: 2
+maximum number of tries: 1
+number of transactions per client: 2000
+number of transactions actually processed: 8000/8000
+number of failed transactions: 0 (0.000%)
+latency average = 0.519 ms
+initial connection time = 3.683 ms
+tps = 7707.849385 (without initial connection time)
