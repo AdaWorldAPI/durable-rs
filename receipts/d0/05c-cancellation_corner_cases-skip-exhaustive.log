@@ -1,0 +1,104 @@
+
+running 48 tests
+test continue_as_new_exact_unread_positions_preserve_cross_name_arrival_order ... ok
+test continue_as_new_writes_no_drop_cancellations_or_child_side_effects ... ok
+test independent_cancellation_block_permutations_preserve_replay_and_next_turn_for_both_stamps ... ok
+test legacy_diagnostic_template_rejects_non_numeric_set_elements - should panic ... ok
+test legacy_diagnostic_template_rejects_overflow_in_the_other_set - should panic ... ok
+test legacy_fingerprint_normalizes_only_named_numeric_diagnostic_sets ... ok
+test legacy_fingerprint_retains_history_and_live_decision_changes ... ok
+test ms10_legacy_hazard_remains_detectable_after_upgrade ... ok
+test ms13_held_and_nonprefix_continue_as_new_carry_exact_unread_positions ... ok
+test ms14_unbound_replacement_drops_same_batch_signal_as_early ... ok
+test ms16_cancellation_blocks_are_deterministic_by_type_and_id ... ok
+test ms1_positional_barrier_delivers_fresh_signal_and_replays ... ok
+test ms3_resolve_at_creation_discards_dropped_slots_old_value ... ok
+test exhaustive_signal_slot_family_orders ... ok
+test ms7_quiescence_drop_is_recorded_and_policy_pinned ... ok
+test ms8_gate_boundary_prerelease_build_and_invalid_are_replay_stable ... ok
+[2m2026-12-08T02:19:45.055994Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.056301Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+test positional_drop_before_continue_as_new_replays_for_both_policies ... ok
+[2m2026-12-08T02:19:45.057105Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.057220Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.057487Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.057619Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.057714Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.057810Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+test positional_s1_same_batch_preserves_bound_slot_signal_contract ... ok
+[2m2026-12-08T02:19:45.058359Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.058453Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.058583Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.058696Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.058770Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.058850Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+test positional_s2_two_waits_timer_same_batch_preserves_policy ... ok
+[2m2026-12-08T02:19:45.059592Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.059762Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.060019Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.060302Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.060519Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.060727Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+test positional_s3_signal_queue_timer_same_batch_preserves_policy ... ok
+test q10_explicit_bound_drop_followed_by_message ... ok
+test q11_catch_up_batch_fifty_arrivals ... ok
+test q12_continue_as_new_retains_policy_and_fresh_execution_selects_its_own ... ok
+[2m2026-12-08T02:19:45.065918Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m Invalid pinned version; retaining legacy race cancellation semantics [3minstance[0m[2m=[0mtest-instance [3mversion[0m[2m=[0m [3merror[0m[2m=[0mempty string, expected a semver version
+[2m2026-12-08T02:19:45.065996Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m Invalid pinned version; retaining legacy race cancellation semantics [3minstance[0m[2m=[0mtest-instance [3mversion[0m[2m=[0m [3merror[0m[2m=[0mempty string, expected a semver version
+[2m2026-12-08T02:19:45.066049Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m Invalid pinned version; retaining legacy race cancellation semantics [3minstance[0m[2m=[0mtest-instance [3mversion[0m[2m=[0m [3merror[0m[2m=[0mempty string, expected a semver version
+[2m2026-12-08T02:19:45.066121Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m Invalid pinned version; retaining legacy race cancellation semantics [3minstance[0m[2m=[0mtest-instance [3mversion[0m[2m=[0m [3merror[0m[2m=[0mempty string, expected a semver version
+[2m2026-12-08T02:19:45.066197Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m Invalid pinned version; retaining legacy race cancellation semantics [3minstance[0m[2m=[0mtest-instance [3mversion[0m[2m=[0mnot-a-version [3merror[0m[2m=[0munexpected character 'n' while parsing major version number
+[2m2026-12-08T02:19:45.066244Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m Invalid pinned version; retaining legacy race cancellation semantics [3minstance[0m[2m=[0mtest-instance [3mversion[0m[2m=[0mnot-a-version [3merror[0m[2m=[0munexpected character 'n' while parsing major version number
+[2m2026-12-08T02:19:45.066293Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m Invalid pinned version; retaining legacy race cancellation semantics [3minstance[0m[2m=[0mtest-instance [3mversion[0m[2m=[0mnot-a-version [3merror[0m[2m=[0munexpected character 'n' while parsing major version number
+[2m2026-12-08T02:19:45.066363Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m Invalid pinned version; retaining legacy race cancellation semantics [3minstance[0m[2m=[0mtest-instance [3mversion[0m[2m=[0mnot-a-version [3merror[0m[2m=[0munexpected character 'n' while parsing major version number
+test q14_invalid_or_missing_stamp_retains_legacy_policy ... ok
+test q14_missing_version_field_is_a_deserialization_error_not_legacy ... ok
+[2m2026-12-08T02:19:45.088843Z[0m [33m WARN[0m [2mduroxide::providers::sqlite[0m[2m:[0m History deserialization failed, returning item with history_error [3mtarget[0m[2m=[0m"duroxide::providers::sqlite" [3minstance[0m[2m=[0mtest-instance [3merror[0m[2m=[0mFailed to deserialize history: encountered unexpected or invalid data: Failed to deserialize history event at position 0 for instance 'test-instance' execution 1: missing field `duroxide_version` at line 1 column 232
+[2m2026-12-08T02:19:45.089271Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::orchestration[0m[2m:[0m Orchestration message exceeded max attempts, marking as poison [3minstance[0m[2m=[0mtest-instance [3mattempt_count[0m[2m=[0m1 [3mmax_attempts[0m[2m=[0m0
+test q14_missing_version_is_poisoned_by_sqlite_dispatcher ... ok
+test q2_first_dequeue_wins_dropped_sibling_preserves_second_message ... ok
+test q3_same_queue_select2_fifo ... ok
+test q4_cross_queue_cancellations_are_independent ... ok
+test q5_partial_join_resolved_child_drop_does_not_duplicate ... ok
+test q6_nested_select_queue_and_two_timers ... ok
+test q7_queue_activity_timer_cancellation ... ok
+test q8_queue_child_completion_same_batch ... ok
+test q9_unbound_drop_followed_by_message ... ok
+test queue_q1_select3_two_losers_preserves_fifo_and_legacy_outcome ... ok
+[2m2026-12-08T02:19:45.119759Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.120064Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.120144Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.120233Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.120365Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.120609Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.120705Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.120809Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+test s4_signal_before_subscription_is_dropped_consistently ... ok
+[2m2026-12-08T02:19:45.122609Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.122841Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+test s5_two_signal_arrivals_match_active_waits_consistently ... ok
+[2m2026-12-08T02:19:45.145000Z[0m [31mERROR[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed [3minstance_id[0m[2m=[0mtest-instance [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mTestOrch [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-1-cbe5 [3mhistory_events[0m[2m=[0m10 [3merror_type[0m[2m=[0mconfiguration [3merror[0m[2m=[0m"nondeterministic: history schedule but no emitted action"
+test sqlite_legacy_hazard_keeps_the_retained_failure ... ok
+test ms4_sqlite_continue_as_new_preserves_unconsumed_queue_messages ... ok
+test sqlite_legacy_safe_history_keeps_old_decisions ... ok
+[2m2026-12-08T02:19:45.201771Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0mping
+[2m2026-12-08T02:19:45.213095Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0mping
+test sqlite_q1_two_dequeue_losers_restart ... ok
+test sqlite_q13_legacy_continue_as_new_gets_new_execution_policy ... ok
+test sqlite_q2_first_dequeue_wins_restart ... ok
+test sqlite_q6_nested_select_restart ... ok
+[2m2026-12-08T02:19:45.274579Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.274972Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.287656Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.288034Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+[2m2026-12-08T02:19:45.288366Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+test sqlite_s1_positional_same_batch_replays_after_restart ... ok
+[2m2026-12-08T02:19:45.300216Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0ms
+test sqlite_s3_mixed_same_batch_replays_after_restart ... ok
+test t1_timer_loser_does_not_consume_queue_arrival ... ok
+[2m2026-12-08T02:19:45.314229Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0mping
+[2m2026-12-08T02:19:45.350074Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0mtest-instance [3mevent_name[0m[2m=[0mping
+test sqlite_unread_messages_carry_across_two_continue_as_new_for_both_policies ... ok
+
+test result: ok. 48 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.49s
+

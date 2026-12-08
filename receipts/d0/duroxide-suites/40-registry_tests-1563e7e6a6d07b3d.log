@@ -1,0 +1,40 @@
+
+running 35 tests
+test test_activity_always_1_0_0_and_latest ... ok
+test test_activity_register_typed ... ok
+test test_activity_registry_builder_detects_duplicates ... ok
+test test_activity_registry_chained_register ... ok
+test test_activity_registry_count ... ok
+test test_activity_registry_from_registry ... ok
+test test_activity_registry_has ... ok
+test test_activity_registry_introspection_after_merge ... ok
+test test_activity_registry_list_names ... ok
+test test_activity_registry_merge ... ok
+test test_activity_registry_merge_duplicate_errors ... ok
+test test_activity_registry_merge_with_chained_register ... ok
+test activity_context_metadata ... ok
+test test_cross_crate_composition_pattern ... ok
+test test_empty_registry_resolution ... ok
+test test_list_versions_ordering ... ok
+test test_multiple_policies ... ok
+test test_orchestration_registry_builder_from ... ok
+test test_orchestration_registry_chained_register ... ok
+test test_orchestration_registry_has_and_count ... ok
+test test_orchestration_registry_list_names ... ok
+test test_orchestration_registry_list_versions ... ok
+test test_orchestration_registry_merge ... ok
+test test_orchestration_registry_merge_with_chained_register ... ok
+test test_register_all ... ok
+test test_register_versioned_typed ... ok
+test test_registry_clone_shares_policy ... ok
+test test_registry_default ... ok
+test test_reserved_prefix_rejected ... ok
+test test_resolve_handler_exact_policy_missing_version ... ok
+test test_resolve_version_exact ... ok
+test test_resolve_version_latest ... ok
+test test_typed_admission_registration_validation ... ok
+test test_user_cannot_override_builtins ... ok
+test test_builtins_exist_with_empty_registry ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+

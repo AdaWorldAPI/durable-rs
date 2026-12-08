@@ -1,0 +1,27 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.21s
+     Running tests/postgres_provider_test.rs (target/debug/deps/postgres_provider_test-664ca5ef32190fd1)
+
+running 20 tests
+test queue_semantics_tests::test_orphan_queue_messages_dropped ... ok
+test queue_semantics_tests::test_timer_delayed_visibility ... ok
+test queue_semantics_tests::test_worker_ack_atomicity ... ok
+test queue_semantics_tests::test_worker_deferred_item_does_not_starve_ready_work ... ok
+test queue_semantics_tests::test_worker_delayed_visibility_skips_future_items ... ok
+test queue_semantics_tests::test_worker_item_immediate_visibility ... ok
+test queue_semantics_tests::test_worker_peek_lock_semantics ... ok
+test queue_semantics_tests::test_worker_queue_fifo_ordering ... ok
+test race_replay_tests::test_continue_as_new_duplicate_start ... ok
+test race_replay_tests::test_continue_as_new_poisoned_successor_is_own_execution ... ok
+test race_replay_tests::test_continue_as_new_queue_race_replay ... ok
+test race_replay_tests::test_continue_as_new_transition_delivery_legacy_stamp ... ok
+test queue_semantics_tests::test_lost_lock_token_handling ... ok
+test race_replay_tests::test_continue_as_new_unregistered_backoff ... ok
+test race_replay_tests::test_duplicate_start_preserves_pinned_handler ... ok
+test race_replay_tests::test_legacy_queue_race_decision_preserved ... ok
+test race_replay_tests::test_positional_wait_race_replay ... ok
+test race_replay_tests::test_queue_race_cancellation_replay ... ok
+test race_replay_tests::test_queue_replay_version_stamp_roundtrip ... ok
+test race_replay_tests::test_continue_as_new_transition_delivery_new_stamp ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 214 filtered out; finished in 49.14s
+

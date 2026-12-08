@@ -1,0 +1,15 @@
+
+running 10 tests
+test test_abandon_orchestration_item_error_handling ... ok
+test test_abandon_orchestration_item ... ok
+test test_ack_orchestration_item_atomic ... ok
+test test_ack_orchestration_item_error_handling ... ok
+test test_fetch_orchestration_item_existing_instance ... ok
+test test_fetch_orchestration_item_new_instance ... ok
+test test_fetch_orchestration_item_no_work ... ok
+test test_ignore_work_after_terminal_event ... ok
+test test_in_memory_provider_atomic_operations ... ok
+test test_abandon_orchestration_item_with_delay ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+

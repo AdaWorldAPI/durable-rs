@@ -1,0 +1,14 @@
+
+running 9 tests
+test multiple_timers_recovery_after_crash ... ok
+test multiple_timers_fire_in_order ... ok
+test single_timer_fires ... ok
+test timer_cancellation ... ok
+test timer_recovery_after_crash_after_fire ... ok
+test timer_recovery_after_crash_before_fire ... ok
+test timer_with_activity ... ok
+test zero_duration_timer ... ok
+test timer_fires_at_correct_time_after_previous_timer ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.94s
+

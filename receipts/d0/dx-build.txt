@@ -1,0 +1,8 @@
+cmd: cargo test --features sqlite,provider-test,test-hooks --no-run
+exit: 0
+test executables built: 63
+  Executable tests/unit_tests.rs (target/debug/deps/unit_tests-d3c93cb6b6d98b0b)
+  Executable tests/unregistered_backoff_tests.rs (target/debug/deps/unregistered_backoff_tests-5e282e4330aee79a)
+  Executable tests/user_cleanup_tests.rs (target/debug/deps/user_cleanup_tests-0a4fa634866cac98)
+  Executable tests/versioning_tests.rs (target/debug/deps/versioning_tests-7fda6dafbd8132aa)
+  Executable tests/worker_reliability_test.rs (target/debug/deps/worker_reliability_test-430f01f30436cce2)

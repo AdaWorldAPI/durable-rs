@@ -1,0 +1,18 @@
+
+running 11 tests
+test test_concurrent_delete_operations ... ok
+test test_cascade_delete_real_sub_orchestrations ... ok
+test test_delete_orphan_race_condition_detection ... ok
+[2m2026-12-08T02:10:33.744439Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Activity failed (application error) [3minstance_id[0m[2m=[0mdelete-failed [3mexecution_id[0m[2m=[0m1 [3mactivity_name[0m[2m=[0mFailActivity [3mactivity_id[0m[2m=[0m2 [3mworker_id[0m[2m=[0mwork-0-6b27 [3mactivity_tag[0m[2m=[0mNone [3moutcome[0m[2m=[0m"app_error" [3mduration_ms[0m[2m=[0m0 [3merror[0m[2m=[0mintentional failure
+[2m2026-12-08T02:10:33.790302Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mdelete-failed [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mFailOrch [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-1-6b27 [3mhistory_events[0m[2m=[0m4 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"intentional failure"
+test test_delete_terminal_orchestrations ... ok
+test test_delete_error_cases ... ok
+test test_dispatcher_resilience_after_delete ... ok
+test test_get_instance_tree ... ok
+test test_get_parent_id_primitive ... ok
+test test_force_delete_in_flight_work ... ok
+test test_identity_reuse_after_delete ... ok
+test test_list_children_primitive ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
+

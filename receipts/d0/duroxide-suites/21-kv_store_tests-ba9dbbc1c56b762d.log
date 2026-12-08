@@ -1,0 +1,76 @@
+
+running 65 tests
+test kv_accessible_after_completion ... ok
+test client_get_value_running ... ok
+[2m2026-12-08T02:11:07.070701Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Activity failed (application error) [3minstance_id[0m[2m=[0mkv-fail [3mexecution_id[0m[2m=[0m1 [3mactivity_name[0m[2m=[0mFailActivity [3mactivity_id[0m[2m=[0m4 [3mworker_id[0m[2m=[0mwork-0-8f87 [3mactivity_tag[0m[2m=[0mNone [3moutcome[0m[2m=[0m"app_error" [3mduration_ms[0m[2m=[0m0 [3merror[0m[2m=[0mboom
+[2m2026-12-08T02:11:07.085913Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mkv-fail [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mFailer [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-1-8f87 [3mhistory_events[0m[2m=[0m6 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"boom"
+test kv_at_key_limit_succeeds ... ok
+test kv_accessible_after_failure ... ok
+test kv_can_chain_accumulation ... ok
+test kv_bulk_prune ... ok
+test kv_clear_after_can ... ok
+test kv_clear_all_resets_key_count ... ok
+test kv_clear_all_values ... ok
+test kv_clear_single_value ... ok
+test kv_clear_all_then_set_across_turns ... ok
+test kv_clear_value_then_reset ... ok
+test kv_clear_single_with_prior_execution_value ... ok
+test kv_clear_value_then_set_same_key ... ok
+test kv_client_get_all_values ... ok
+test kv_client_get_all_values_across_can ... ok
+test kv_client_get_all_values_after_overwrite ... ok
+test kv_client_get_all_values_after_clear ... ok
+test kv_delete_instance_removes_all_kv ... ok
+test kv_client_get_all_values_empty ... ok
+test kv_delete_parent_cascades_child_kv ... ok
+test kv_empty_key ... ok
+[2m2026-12-08T02:11:08.156765Z[0m [31mERROR[0m [2mduroxide::runtime[0m[2m:[0m KV key count exceeds limit, failing orchestration [3minstance_id[0m[2m=[0mkv-limit [3mexecution_id[0m[2m=[0m1 [3mkv_key_count[0m[2m=[0m151 [3mmax_keys[0m[2m=[0m150
+[2m2026-12-08T02:11:08.156909Z[0m [31mERROR[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (unknown error type) [3minstance_id[0m[2m=[0mkv-limit [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mTooManyKeys [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-1-40ae [3mhistory_events[0m[2m=[0m154 [3merror_type[0m[2m=[0munknown [3merror[0m[2m=[0m"KV key count (151) exceeds limit (150)"
+test kv_deleted_with_instance ... ok
+[2m2026-12-08T02:11:08.195783Z[0m [31mERROR[0m [2mduroxide::runtime[0m[2m:[0m KV value exceeds size limit, failing orchestration [3minstance_id[0m[2m=[0mkv-big [3mexecution_id[0m[2m=[0m1 [3mkey[0m[2m=[0mbig [3mvalue_bytes[0m[2m=[0m65537 [3mmax_bytes[0m[2m=[0m65536
+[2m2026-12-08T02:11:08.195884Z[0m [31mERROR[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (unknown error type) [3minstance_id[0m[2m=[0mkv-big [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mBigValue [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-b2e9 [3mhistory_events[0m[2m=[0m4 [3merror_type[0m[2m=[0munknown [3merror[0m[2m=[0m"KV value for key 'big' (65537 bytes) exceeds limit (65536 bytes)"
+test kv_exceeding_value_size_limit_fails_orchestration ... ok
+test kv_exceeding_key_limit_fails_orchestration ... ok
+test kv_get_missing_key_returns_none ... ok
+test kv_get_value_from_instance ... ok
+test kv_get_value_from_instance_key_missing ... ok
+test kv_get_value_from_instance_after_source_update ... ok
+test kv_get_value_from_instance_self ... ok
+test kv_get_value_from_instance_replay_safe ... ok
+test kv_get_value_from_instance_unknown_instance ... ok
+test kv_get_value_reads_local_state ... ok
+test kv_get_value_typed_wrong_type ... ok
+test kv_in_fan_out_fan_in ... ok
+test kv_get_value_from_instance_typed_e2e ... ok
+test kv_json_value ... ok
+test kv_not_accessible_after_deletion ... ok
+test kv_interleaved_with_activities_and_timers ... ok
+test kv_overwrite_after_can ... ok
+test kv_parent_child_isolation ... ok
+test kv_overwrite_same_key ... ok
+test kv_prune_current_turn_keys_with_max_threshold ... ok
+test kv_prune_empty_returns_zero ... ok
+test kv_persists_across_turns ... ok
+test kv_prune_execution_removes_orphan_keys ... ok
+test kv_prune_old_values_by_timestamp ... ok
+test kv_prune_unpersisted_current_turn_key_with_wall_clock ... ok
+test kv_prune_with_zero_threshold_does_nothing ... ok
+test kv_prune_selective_by_age ... ok
+test kv_read_modify_write_across_turns ... ok
+test kv_read_modify_write_every_turn ... ok
+test kv_set_multiple_values_same_turn ... ok
+test kv_rmw_across_can_boundary ... ok
+test kv_set_value_visible_via_client ... ok
+test kv_single_thread_can_with_kv ... ok
+test kv_single_thread_basic ... ok
+test kv_stress_concurrent_writes ... ok
+test kv_stress_can_throughput ... ok
+test kv_stress_high_key_count ... ok
+test kv_survives_continue_as_new ... ok
+test kv_typed_round_trip ... ok
+test kv_update_across_turns ... ok
+test kv_stress_cross_instance_reads ... ok
+test kv_works_in_select_branch ... ok
+
+test result: ok. 65 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.40s
+

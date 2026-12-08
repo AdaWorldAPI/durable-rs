@@ -1,0 +1,23 @@
+
+running 18 tests
+test continue_as_new_versioned_typed_explicit ... ok
+test continue_as_new_upgrades_version_deterministically ... ok
+test duplicate_default_version_returns_error ... ok
+test duplicate_specific_version_returns_error ... ok
+test non_monotonic_registration_panics - should panic ... ok
+test detached_versioned_uses_policy_latest ... ok
+test policy_exact_pins_resolve_handler ... ok
+test parent_calls_child_upgrade_child_and_verify_latest_used ... ok
+test register_default_is_1_0_0_and_list_versions ... ok
+test register_multiple_versions_latest_is_highest ... ok
+test resolve_handler_exact_missing_returns_none ... ok
+test policy_exact_pins_start ... ok
+test runtime_start_versioned_typed_uses_explicit_version ... ok
+test serde_boundary_v2_events ... ok
+test start_uses_latest_version ... ok
+test runtime_start_versioned_string_uses_explicit_version ... ok
+test sub_orchestration_uses_latest_by_default_and_pinned_when_set ... ok
+test sub_orchestration_versioned_explicit_and_policy ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+

@@ -1,0 +1,25 @@
+
+running 18 tests
+test complex_multi_turn_persistent_and_positional_with_activities ... ok
+test continue_as_new_carries_the_oldest_100_unread_arrivals_across_names ... ok
+[2m2026-12-08T02:12:34.713903Z[0m [33m WARN[0m [2mduroxide::providers::sqlite[0m[2m:[0m Dropping orphan queue messages — events enqueued before orchestration started are not supported [3mtarget[0m[2m=[0m"duroxide::providers::sqlite" [3minstance[0m[2m=[0minst-orphan [3mmessage_count[0m[2m=[0m1
+test enqueue_event_typed_round_trip ... ok
+test immediate_0131_queue_race_replays_same_batch_after_restart ... ok
+test multi_queue_isolation_and_independent_fifo ... ok
+test multi_queue_staggered_delivery ... ok
+test persistent_and_positional_are_independent ... ok
+test events_enqueued_before_start_orchestration_are_dropped ... ok
+test persistent_cancelled_subscription_emits_breadcrumb ... ok
+test persistent_event_basic_delivery ... ok
+test persistent_event_arrives_before_subscription ... ok
+test persistent_event_fifo_ordering ... ok
+[2m2026-12-08T02:12:35.846998Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::orchestration[0m[2m:[0m Instance is terminal (completed/failed), acking batch without processing [3minstance[0m[2m=[0minst-pers-cancel-late
+test persistent_event_survives_select_cancellation_same_batch ... ok
+test persistent_event_survives_select_cancellation_late_extra_discarded ... ok
+test persistent_multiple_cancelled_subscriptions_only_active_receives ... ok
+test persistent_outstanding_subscription_cancelled_on_completion ... ok
+test select_then_join_persistent_and_positional ... ok
+test raise_event_typed_round_trip ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.20s
+

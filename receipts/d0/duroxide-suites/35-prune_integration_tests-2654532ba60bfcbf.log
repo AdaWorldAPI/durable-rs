@@ -1,0 +1,10 @@
+
+running 5 tests
+test test_prune_bulk_operations ... ok
+test test_prune_continue_as_new_chain ... ok
+test test_prune_bulk_includes_running_instances ... ok
+test test_prune_safety ... ok
+test test_prune_during_active_continue_as_new ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.31s
+

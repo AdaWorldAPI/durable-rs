@@ -1,0 +1,18 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running tests/postgres_provider_test.rs (target/debug/deps/postgres_provider_test-664ca5ef32190fd1)
+
+running 11 tests
+test instance_locking_tests::test_ack_only_affects_locked_messages ... ok
+test instance_locking_tests::test_concurrent_instance_fetching ... ok
+test instance_locking_tests::test_cross_instance_lock_isolation ... ok
+test instance_locking_tests::test_completions_arriving_during_lock_blocked ... ok
+test instance_locking_tests::test_invalid_lock_token_rejection ... ok
+test instance_locking_tests::test_lock_token_uniqueness ... ok
+test instance_locking_tests::test_message_tagging_during_lock ... ok
+test instance_locking_tests::test_multi_threaded_lock_contention ... ok
+test instance_locking_tests::test_exclusive_instance_lock ... ok
+test instance_locking_tests::test_multi_threaded_no_duplicate_processing ... ok
+test instance_locking_tests::test_multi_threaded_lock_expiration_recovery ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 223 filtered out; finished in 61.18s
+

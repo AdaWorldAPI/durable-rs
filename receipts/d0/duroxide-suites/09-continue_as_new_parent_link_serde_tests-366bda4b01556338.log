@@ -1,0 +1,10 @@
+
+running 5 tests
+test continue_as_new_none_parent_link_omitted_in_json ... ok
+test continue_as_new_missing_parent_link_deserializes_as_none ... ok
+test continue_as_new_wire_format_unchanged_without_parent_link ... ok
+test continue_as_new_with_parent_link_decodes_on_pre_upgrade_node ... ok
+test continue_as_new_with_parent_link_roundtrips ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

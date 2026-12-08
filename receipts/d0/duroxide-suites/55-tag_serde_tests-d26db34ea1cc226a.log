@@ -1,0 +1,26 @@
+
+running 18 tests
+test activity_scheduled_none_tag_omitted_in_json ... ok
+test activity_scheduled_missing_tag_deserializes_as_none ... ok
+test activity_scheduled_with_tag_roundtrips ... ok
+test e2e_activity_context_tag_visible_in_handler ... ok
+test e2e_activity_context_tag_none_for_untagged ... ok
+[2m2026-12-08T02:14:20.853477Z[0m [31mERROR[0m [2mduroxide::runtime[0m[2m:[0m Activity tag exceeds size limit, failing orchestration [3minstance_id[0m[2m=[0moversized-1 [3mexecution_id[0m[2m=[0m1 [3mactivity_name[0m[2m=[0mWork [3mtag_bytes[0m[2m=[0m257 [3mmax_bytes[0m[2m=[0m256
+[2m2026-12-08T02:14:20.853645Z[0m [31mERROR[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (unknown error type) [3minstance_id[0m[2m=[0moversized-1 [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mOversizedTagTest [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-5652 [3mhistory_events[0m[2m=[0m3 [3merror_type[0m[2m=[0munknown [3merror[0m[2m=[0m"Activity 'Work' tag size (257 bytes) exceeds limit (256 bytes)"
+test e2e_oversized_tag_fails_orchestration ... ok
+test e2e_tag_at_boundary_succeeds ... ok
+test e2e_tag_routing_survives_continue_as_new ... ok
+test e2e_tagged_activity_runs_on_matching_worker ... ok
+[2m2026-12-08T02:14:22.220358Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m3 [3mruntime_id[0m[2m=[0mf6ac [3mremaining_tasks[0m[2m=[0m3
+test e2e_dropped_tagged_future_triggers_cancellation ... ok
+test e2e_two_workers_different_tags_no_overlap ... ok
+test e2e_tagged_activity_starvation_times_out ... ok
+test kv_event_kinds_backward_compat ... ok
+test kv_event_kinds_roundtrip ... ok
+test work_item_activity_execute_missing_tag_deserializes_as_none ... ok
+test work_item_activity_execute_none_tag_omitted_in_json ... ok
+test work_item_activity_execute_with_tag_roundtrips ... ok
+test e2e_with_tag_persists_tag_in_event_history ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.13s
+

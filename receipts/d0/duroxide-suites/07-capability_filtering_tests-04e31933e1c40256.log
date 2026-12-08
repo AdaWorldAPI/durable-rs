@@ -1,0 +1,32 @@
+
+running 18 tests
+[2m2026-12-08T02:10:17.408695Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m completion from different execution [3minstance[0m[2m=[0mcan-25
+test activity_completion_after_continue_as_new_is_discarded ... ok
+test custom_supported_replay_versions_narrows_range ... ok
+test default_supported_range_includes_current_and_older_versions ... ok
+test execution_metadata_includes_pinned_version_on_new_orchestration ... ok
+test existing_executions_without_pinned_version_remain_fetchable ... ok
+test mixed_cluster_compatible_and_incompatible_items ... ok
+test overlapping_version_ranges_both_can_process ... ok
+test pinned_version_extracted_from_orchestration_started_event ... ok
+test default_supported_range_excludes_future_versions ... ok
+test runtime_abandon_uses_short_delay ... ok
+test runtime_abandon_reaches_max_attempts_and_poisons ... ok
+test runtime_logs_capability_declaration_at_startup ... ok
+test runtime_abandons_incompatible_execution ... ok
+test runtime_processes_compatible_execution_normally ... ok
+test sub_orchestration_gets_own_pinned_version ... ok
+test two_runtimes_different_version_ranges_route_correctly ... ok
+[2m2026-12-08T02:10:22.275770Z[0m [33m WARN[0m [2mduroxide::providers::sqlite[0m[2m:[0m History deserialization failed, returning item with history_error [3mtarget[0m[2m=[0m"duroxide::providers::sqlite" [3minstance[0m[2m=[0mdrain-29 [3merror[0m[2m=[0mFailed to deserialize history: encountered unexpected or invalid data: Failed to deserialize history event at position 0 for instance 'drain-29' execution 1: missing field `event_id` at line 1 column 46
+[2m2026-12-08T02:10:22.276007Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::orchestration[0m[2m:[0m History deserialization failed, abandoning with 1s backoff (1/3, 3 remaining) [3minstance[0m[2m=[0mdrain-29 [3merror[0m[2m=[0mFailed to deserialize history: encountered unexpected or invalid data: Failed to deserialize history event at position 0 for instance 'drain-29' execution 1: missing field `event_id` at line 1 column 46 [3mattempt[0m[2m=[0m1 [3mmax_attempts[0m[2m=[0m3
+[2m2026-12-08T02:10:23.282153Z[0m [33m WARN[0m [2mduroxide::providers::sqlite[0m[2m:[0m History deserialization failed, returning item with history_error [3mtarget[0m[2m=[0m"duroxide::providers::sqlite" [3minstance[0m[2m=[0mdrain-29 [3merror[0m[2m=[0mFailed to deserialize history: encountered unexpected or invalid data: Failed to deserialize history event at position 0 for instance 'drain-29' execution 1: missing field `event_id` at line 1 column 46
+[2m2026-12-08T02:10:23.282470Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::orchestration[0m[2m:[0m History deserialization failed, abandoning with 1s backoff (2/3, 2 remaining) [3minstance[0m[2m=[0mdrain-29 [3merror[0m[2m=[0mFailed to deserialize history: encountered unexpected or invalid data: Failed to deserialize history event at position 0 for instance 'drain-29' execution 1: missing field `event_id` at line 1 column 46 [3mattempt[0m[2m=[0m2 [3mmax_attempts[0m[2m=[0m3
+[2m2026-12-08T02:10:24.290709Z[0m [33m WARN[0m [2mduroxide::providers::sqlite[0m[2m:[0m History deserialization failed, returning item with history_error [3mtarget[0m[2m=[0m"duroxide::providers::sqlite" [3minstance[0m[2m=[0mdrain-29 [3merror[0m[2m=[0mFailed to deserialize history: encountered unexpected or invalid data: Failed to deserialize history event at position 0 for instance 'drain-29' execution 1: missing field `event_id` at line 1 column 46
+[2m2026-12-08T02:10:24.290966Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::orchestration[0m[2m:[0m History deserialization failed, abandoning with 1s backoff (3/3, 1 remaining) [3minstance[0m[2m=[0mdrain-29 [3merror[0m[2m=[0mFailed to deserialize history: encountered unexpected or invalid data: Failed to deserialize history event at position 0 for instance 'drain-29' execution 1: missing field `event_id` at line 1 column 46 [3mattempt[0m[2m=[0m3 [3mmax_attempts[0m[2m=[0m3
+test runtime_logs_warning_on_incompatible_abandon ... ok
+[2m2026-12-08T02:10:25.293153Z[0m [33m WARN[0m [2mduroxide::providers::sqlite[0m[2m:[0m History deserialization failed, returning item with history_error [3mtarget[0m[2m=[0m"duroxide::providers::sqlite" [3minstance[0m[2m=[0mdrain-29 [3merror[0m[2m=[0mFailed to deserialize history: encountered unexpected or invalid data: Failed to deserialize history event at position 0 for instance 'drain-29' execution 1: missing field `event_id` at line 1 column 46
+[2m2026-12-08T02:10:25.293544Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::orchestration[0m[2m:[0m Orchestration message exceeded max attempts, marking as poison [3minstance[0m[2m=[0mdrain-29 [3mattempt_count[0m[2m=[0m4 [3mmax_attempts[0m[2m=[0m3
+test wide_supported_range_drains_stuck_items_via_deserialization_error ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.98s
+

@@ -1,0 +1,38 @@
+
+running 22 tests
+[2m2026-12-08T02:13:28.070531Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m1 [3mruntime_id[0m[2m=[0m14fb [3mremaining_tasks[0m[2m=[0m6
+test concurrent_immediate_shutdown_can_end_an_existing_grace_period ... ok
+test concurrent_shutdown_calls_both_wait_for_active_work ... ok
+test graceful_shutdown_waits_for_activity_manager_cleanup ... ok
+[2m2026-12-08T02:13:30.173564Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m5 [3mruntime_id[0m[2m=[0m820a [3mremaining_tasks[0m[2m=[0m2
+test graceful_shutdown_waits_for_orchestration_renewal_cleanup ... ok
+test shutdown_after_orchestration_ack_preserves_the_commit ... ok
+[2m2026-12-08T02:13:30.218889Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m8 [3mruntime_id[0m[2m=[0m4493 [3mremaining_tasks[0m[2m=[0m2
+[2m2026-12-08T02:13:30.271379Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m7 [3mruntime_id[0m[2m=[0m5924 [3mremaining_tasks[0m[2m=[0m2
+test shutdown_after_work_ack_does_not_repeat_the_activity ... ok
+[2m2026-12-08T02:13:30.319119Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m11 [3mruntime_id[0m[2m=[0m928a [3mremaining_tasks[0m[2m=[0m2
+test shutdown_before_orchestration_ack_recovers_the_turn ... ok
+test shutdown_before_work_ack_redelivers_the_activity ... ok
+[2m2026-12-08T02:13:30.910392Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m13 [3mruntime_id[0m[2m=[0m8a63 [3mremaining_tasks[0m[2m=[0m6
+test shutdown_can_resume_after_its_caller_is_cancelled ... ok
+[2m2026-12-08T02:13:31.138179Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m14 [3mruntime_id[0m[2m=[0m5893 [3mremaining_tasks[0m[2m=[0m3
+test shutdown_during_orchestration_fetch_recovers_an_acquired_lock ... ok
+test shutdown_deadline_stops_activity_and_allows_redelivery ... ok
+test shutdown_is_idempotent ... ok
+test shutdown_during_work_fetch_recovers_an_acquired_lock ... ok
+test shutdown_renews_orchestration_lock_through_graceful_acknowledgement ... ok
+test shutdown_returns_as_soon_as_tasks_drain ... ok
+test shutdown_stops_pollers_parked_in_long_poll ... ok
+[2m2026-12-08T02:13:35.175952Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m25 [3mruntime_id[0m[2m=[0mc9e9 [3mremaining_tasks[0m[2m=[0m5
+test shutdown_waits_for_non_yielding_activity_to_exit ... ok
+test shutdown_works_in_single_threaded_runtime ... ok
+[2m2026-12-08T02:13:35.248417Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m27 [3mruntime_id[0m[2m=[0mea28 [3mremaining_tasks[0m[2m=[0m6
+test shutdown_zero_aborts_immediately ... ok
+test shutdown_renews_work_lock_through_graceful_acknowledgement ... ok
+[2m2026-12-08T02:13:35.363375Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m28 [3mruntime_id[0m[2m=[0m5be4 [3mremaining_tasks[0m[2m=[0m6
+[2m2026-12-08T02:13:35.521705Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m30 [3mruntime_id[0m[2m=[0m100e [3mremaining_tasks[0m[2m=[0m3
+test shutdown_zero_works_without_a_tokio_context ... ok
+test shutdown_zero_stops_activity_and_renewal_before_returning ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.99s
+

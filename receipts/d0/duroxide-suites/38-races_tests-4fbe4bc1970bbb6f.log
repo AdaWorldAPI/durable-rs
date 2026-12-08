@@ -1,0 +1,9 @@
+
+running 3 tests
+test race_event_vs_timer_event_wins_fs ... ok
+[2m2026-12-08T02:12:36.792401Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::orchestration[0m[2m:[0m Instance is terminal (completed/failed), acking batch without processing [3minstance[0m[2m=[0minst-race-order-1
+test race_external_vs_timer_ordering_fs ... ok
+test wait_external_completes_fs ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
