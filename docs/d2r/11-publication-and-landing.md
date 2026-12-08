@@ -316,15 +316,17 @@ Not part of it: append idempotency, the experimental composite assertions, merge
 
 **Scope.** This section covers where payload bytes go from the owner's lanes to the manifest create (§6). It covers who owns them at each step, and which copies a constraint actually requires. Resident execution (§8) and physical encoding and I/O are measured separately. No snapshot isolation is assumed: there is no MVCC, copy-on-write or frozen image. The one owner mutates in place and never waits for a write.
 
+**The measured path is not the designed one.** Every stage below runs through `lance-graph-dt64-lance` `MapLog` → `CycleWriter` → `LanceCycleWriter`. `MapLog` mints its own `SweepSlot`s with owned `Vec<u8>` payloads and calls `CycleWriterHandle::try_submit` directly; it does not go through `BatchWriter` (`dt64-lance/src/lib.rs:615-700`). The designed path is `MailboxSoA::cast_on_behalf` → `BatchWriter<P>`, with `P` a descriptor read at flush (§10.3). Neither path has a production caller at the pin (lance-graph #2333 §5): `MapLog` is built only in tests, and `cast_on_behalf`, `collect_casts` and `seal_cycle` are reached only from tests.
+
 ### 10.1 The byte ledger (OBSERVED, `transport_ledger.rs`)
 
 The probe uses a counting global allocator, switched on per stage on the measuring thread. The cycle is N tiles of W256 `u32` (1 KiB of lane values each) plus their presence parts, and it is measured at 64, 1,024 and 4,096 tiles. **The ledger measures allocation, not bytes copied, storage size or throughput** (regraded in §10.5; this sentence first read "bytes allocated bound the bytes copied"). Every payload-sized buffer below is in fact filled by a copy, but a copy into an existing buffer is not counted, and a moving `realloc` copies more than its counted growth.
 
 | id | stage | code | bytes allocated ÷ lane bytes | allocations |
 |---|---|---|---|---|
-| A | `MapLog::advance_lanes` to submit: `LaneValues::payloads`, casts, marker (R0) | production | **2.85×** | per tile |
+| A | `MapLog::advance_lanes` to submit: `LaneValues::payloads`, casts, marker (R0) | library code (`MapLog`, no production caller) | **2.85×** | per tile |
 | B | `Vec<SweepSlot>::clone`, `seal_cycle`'s retry cache (R1, `cycle_driver.rs:459`) | the same operation | **1.70×** | per slot |
-| C | `DetachedCycleBatch::freeze`: image clone into a `BTreeMap`, plus the hash (R2) | production | **1.88×** | per slot |
+| C | `DetachedCycleBatch::freeze`: image clone into a `BTreeMap`, plus the hash (R2) | library code (`persist_sink`) | **1.88×** | per slot |
 | D | payload column through `FixedSizeBinaryBuilder::append_value`, as `build_batch` does (R3) | reproduced: `build_batch` is private | **3.03×** | builder growth |
 
 The ratios hold to two digits at all three sizes (1,024 tiles: A 2.84, B 1.69, C 1.87, D 3.00; 4,096 tiles: the same). The receipt lists them per size, together with timings.

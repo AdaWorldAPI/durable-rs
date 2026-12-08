@@ -52,7 +52,7 @@ The review's framing (`e8f8f430`) is the hypothesis under test. It is not taken 
 
 The lane holds `value(map[i])` at position *i*, so it is laid out by whichever map is in force.
 
-**Three arms**, one dataset each. Every arm uses the production `MapLog::advance` / `advance_lanes` through a real `CycleWriter` and `LanceCycleWriter`, then reopens the store and runs `restore`. Only the moment at which the probe reads the owner's lane differs:
+**Three arms**, one dataset each. Every arm uses `MapLog::advance` / `advance_lanes` through a real `CycleWriter` and `LanceCycleWriter`, then reopens the store and runs `restore`. `MapLog` is library code with no production caller, and it submits its own casts without `BatchWriter` (D2-R11 §10). Only the moment at which the probe reads the owner's lane differs:
 
 | arm | what *v*1 publishes | what *v*2 publishes |
 |---|---|---|
