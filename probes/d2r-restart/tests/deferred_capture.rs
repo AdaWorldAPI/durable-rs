@@ -94,7 +94,9 @@ async fn land(arm: Arm, path: &str) -> u16 {
     let p = [u64::MAX];
     let (_exit, ()) = tokio::join!(writer.run(), async {
         let mut log = MapLog::create(handle, OWNER, 1, 1, VersionClock::new()).unwrap();
-        assert!(matches!(log.settle_next().await, Some(Settled::Applied(_))));
+        // Genesis carries no advance: it seals and settles to `None`; a failed
+        // seal would settle to `Some(NotDurable | OutcomeUnknown)`.
+        assert!(log.settle_next().await.is_none(), "genesis sealed");
 
         // The owner's lane after v1's change, and after v2's.
         let at_v1 = layout(&m1());
