@@ -1,0 +1,17 @@
+   Compiling duroxide-pg v0.2.0 (/home/kimi/src/duroxide-pg)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.89s
+     Running tests/basic_tests.rs (target/debug/deps/basic_tests-f6557811d0f374de)
+
+running 9 tests
+test test_enqueue_and_dequeue_worker ... ok
+test test_enqueue_for_orchestrator ... ok
+test test_fetch_orchestration_item_empty_queue ... ok
+test test_list_instances_and_executions ... ok
+test test_management_capability ... ok
+test test_provider_creation ... ok
+test test_provider_creation_default_schema ... ok
+test test_read_empty_instance ... ok
+test test_schema_initialization ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+

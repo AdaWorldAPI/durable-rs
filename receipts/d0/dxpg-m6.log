@@ -1,0 +1,48 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running tests/postgres_provider_test.rs (target/debug/deps/postgres_provider_test-664ca5ef32190fd1)
+
+running 41 tests
+test capability_filtering_tests::test_ack_appends_event_to_corrupted_history ... ok
+test capability_filtering_tests::test_ack_stores_pinned_version_via_metadata_update ... ok
+test capability_filtering_tests::test_continue_as_new_execution_gets_own_pinned_version ... ok
+test capability_filtering_tests::test_concurrent_filtered_fetch_no_double_lock ... ok
+test capability_filtering_tests::test_fetch_corrupted_history_filtered_vs_unfiltered ... ok
+test capability_filtering_tests::test_fetch_deserialization_error_increments_attempt_count ... ok
+test capability_filtering_tests::test_fetch_filter_applied_before_history_deserialization ... ok
+test capability_filtering_tests::test_fetch_deserialization_error_eventually_reaches_poison ... ok
+test capability_filtering_tests::test_fetch_filter_does_not_lock_skipped_instances ... ok
+test capability_filtering_tests::test_fetch_filter_boundary_versions ... ok
+test capability_filtering_tests::test_fetch_filter_null_pinned_version_always_compatible ... ok
+test capability_filtering_tests::test_fetch_filter_skips_incompatible_selects_compatible ... ok
+test capability_filtering_tests::test_fetch_single_range_only_uses_first_range ... ok
+test capability_filtering_tests::test_fetch_with_compatible_filter_returns_item ... ok
+test capability_filtering_tests::test_fetch_with_filter_none_returns_any_item ... ok
+test capability_filtering_tests::test_fetch_with_incompatible_filter_skips_item ... ok
+test capability_filtering_tests::test_filter_with_empty_supported_versions_returns_nothing ... ok
+test capability_filtering_tests::test_pinned_version_immutable_across_ack_cycles ... ok
+test capability_filtering_tests::test_pinned_version_stored_via_ack_metadata ... ok
+test capability_filtering_tests::test_provider_updates_pinned_version_when_told ... ok
+test custom_status_tests::test_custom_status_default_on_new_instance ... ok
+test custom_status_tests::test_custom_status_clear ... ok
+test custom_status_tests::test_custom_status_nonexistent_instance ... ok
+test custom_status_tests::test_custom_status_none_preserves ... ok
+test custom_status_tests::test_custom_status_polling_no_change ... ok
+test custom_status_tests::test_custom_status_set ... ok
+test custom_status_tests::test_custom_status_version_increments ... ok
+test session_tests::test_cleanup_keeps_active_sessions ... ok
+test session_tests::test_different_sessions_different_workers ... ok
+test session_tests::test_cleanup_keeps_sessions_with_pending_items ... ok
+test session_tests::test_renew_session_lock_no_sessions ... ok
+test tag_filtering_tests::test_any_filter_fetches_everything ... ok
+test tag_filtering_tests::test_default_and_fetches_untagged_and_matching ... ok
+test tag_filtering_tests::test_default_only_fetches_untagged ... ok
+test tag_filtering_tests::test_multi_runtime_tag_isolation ... ok
+test tag_filtering_tests::test_multi_tag_filter ... ok
+test tag_filtering_tests::test_none_filter_returns_nothing ... ok
+test tag_filtering_tests::test_tag_preserved_through_ack_orchestration_item ... ok
+test tag_filtering_tests::test_tag_round_trip_preservation ... ok
+test tag_filtering_tests::test_tag_survives_abandon_and_refetch ... ok
+test tag_filtering_tests::test_tags_fetches_only_matching ... ok
+
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 193 filtered out; finished in 3.84s
+

@@ -1,0 +1,14 @@
+
+running 9 tests
+test orchestration_started_missing_parent_execution_id_deserializes_as_none ... ok
+test full_event_envelope_roundtrips_parent_execution_id ... ok
+test orchestration_started_none_parent_execution_id_omitted_in_json ... ok
+test orchestration_started_with_parent_execution_id_decodes_on_pre_upgrade_node ... ok
+test orchestration_started_with_parent_execution_id_roundtrips ... ok
+test work_item_start_orchestration_missing_parent_execution_id_deserializes_as_none ... ok
+test work_item_start_orchestration_none_parent_execution_id_omitted_in_json ... ok
+test work_item_start_orchestration_with_parent_execution_id_decodes_on_pre_upgrade_node ... ok
+test work_item_start_orchestration_with_parent_execution_id_roundtrips ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,20 @@
+
+running 8 tests
+test test_status_after_continue_as_new ... ok
+[2m2026-12-08T02:11:50.953277Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mtest-cancelled [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mCancellableOrch [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-1-371d [3mhistory_events[0m[2m=[0m4 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"canceled: test requested cancellation"
+test test_status_completed ... ok
+[2m2026-12-08T02:11:51.211090Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Activity failed (application error) [3minstance_id[0m[2m=[0mtest-failed [3mexecution_id[0m[2m=[0m1 [3mactivity_name[0m[2m=[0mFailActivity [3mactivity_id[0m[2m=[0m2 [3mworker_id[0m[2m=[0mwork-0-ad09 [3mactivity_tag[0m[2m=[0mNone [3moutcome[0m[2m=[0m"app_error" [3mduration_ms[0m[2m=[0m0 [3merror[0m[2m=[0mintentional failure
+[2m2026-12-08T02:11:51.310956Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mtest-failed [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mFailedOrch [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-ad09 [3mhistory_events[0m[2m=[0m4 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"intentional failure"
+test test_status_failed ... ok
+[2m2026-12-08T02:11:51.493956Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Activity failed (application error) [3minstance_id[0m[2m=[0minst-fail [3mexecution_id[0m[2m=[0m1 [3mactivity_name[0m[2m=[0mFailTask [3mactivity_id[0m[2m=[0m2 [3mworker_id[0m[2m=[0mwork-0-0833 [3mactivity_tag[0m[2m=[0mNone [3moutcome[0m[2m=[0m"app_error" [3mduration_ms[0m[2m=[0m0 [3merror[0m[2m=[0mfailed
+[2m2026-12-08T02:11:51.500304Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0minst-fail [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mFailOrch [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-1-0833 [3mhistory_events[0m[2m=[0m4 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"failed"
+test test_status_independence ... ok
+test test_status_lifecycle_transitions ... ok
+test test_status_not_found ... ok
+[2m2026-12-08T02:11:52.021919Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m2 [3mruntime_id[0m[2m=[0m371d [3mremaining_tasks[0m[2m=[0m3
+test test_status_cancelled ... ok
+[2m2026-12-08T02:11:53.408306Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m7 [3mruntime_id[0m[2m=[0me9d2 [3mremaining_tasks[0m[2m=[0m3
+test test_status_running ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.69s
+

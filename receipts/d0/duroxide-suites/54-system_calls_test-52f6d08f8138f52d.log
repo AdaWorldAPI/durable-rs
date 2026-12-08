@@ -1,0 +1,17 @@
+
+running 11 tests
+[2m2026-12-08T02:14:18.377036Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mtest-cancel-syscall [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mCancelSyscall [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-894a [3mhistory_events[0m[2m=[0m7 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"canceled: test cancellation"
+test test_cancellation_with_pending_syscall ... ok
+test test_activity_then_syscall_ordering ... ok
+test test_new_guid ... ok
+test test_multiple_syscalls_same_type ... ok
+test test_new_guid_as_activity_input_replays_correctly ... ok
+test test_system_calls_deterministic_replay ... ok
+test test_syscalls_work_in_single_thread_mode ... ok
+test test_system_calls_join_with_activities ... ok
+test test_system_calls_with_select ... ok
+test test_utc_now_ms ... ok
+test test_utc_now_as_activity_input_replays_correctly ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.46s
+

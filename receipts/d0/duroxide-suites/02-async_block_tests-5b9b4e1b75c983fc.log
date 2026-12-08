@@ -1,0 +1,27 @@
+
+running 12 tests
+test async_block_join_many ... ok
+test async_block_multiple_suborchestrations_joined ... ok
+test async_block_join_with_control_flow ... ok
+test async_block_nested_suborchestration_chain ... ok
+test async_block_nested_join_in_select ... ok
+test async_block_select3_with_timers ... ok
+test async_block_select_racing ... ok
+[2m2026-12-08T02:06:59.467619Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0msuborchestration-loses-1::sub::2 [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mSlowChild [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-1-e7b3 [3mhistory_events[0m[2m=[0m4 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"canceled: parent dropped sub-orchestration future"
+[2m2026-12-08T02:06:59.469429Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::orchestration[0m[2m:[0m Instance is terminal (completed/failed), acking batch without processing [3minstance[0m[2m=[0msuborchestration-loses-1
+test async_block_sequential ... ok
+[2m2026-12-08T02:06:59.771583Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::worker[0m[2m:[0m worker: activity acknowledgment or deferral failed, abandoning work item [3minstance[0m[2m=[0msuborchestration-loses-1::sub::2 [3mexecution_id[0m[2m=[0m1 [3mactivity_id[0m[2m=[0m2 [3mworker_id[0m[2m=[0mwork-1-e7b3 [3merror[0m[2m=[0mack_work_item: Activity was cancelled or lock expired (worker queue row not found or lock invalid) [3moutcome[0m[2m=[0mSuccess
+[2m2026-12-08T02:06:59.771907Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::worker[0m[2m:[0m Failed to abandon activity work item; waiting for lock expiry [3minstance[0m[2m=[0msuborchestration-loses-1::sub::2 [3mactivity_id[0m[2m=[0m2 [3merror[0m[2m=[0mabandon_work_item: Invalid lock token or already acked
+test async_block_suborchestration_loses_race ... ok
+[2m2026-12-08T02:06:59.870086Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mtimeout-race-1::sub::3 [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mSlowChild [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-2-984b [3mhistory_events[0m[2m=[0m4 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"canceled: parent dropped sub-orchestration future"
+[2m2026-12-08T02:06:59.874695Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::orchestration[0m[2m:[0m Instance is terminal (completed/failed), acking batch without processing [3minstance[0m[2m=[0mtimeout-race-1
+[2m2026-12-08T02:07:00.087108Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::worker[0m[2m:[0m worker: activity acknowledgment or deferral failed, abandoning work item [3minstance[0m[2m=[0mtimeout-race-1::sub::3 [3mexecution_id[0m[2m=[0m1 [3mactivity_id[0m[2m=[0m2 [3mworker_id[0m[2m=[0mwork-1-984b [3merror[0m[2m=[0mack_work_item: Activity was cancelled or lock expired (worker queue row not found or lock invalid) [3moutcome[0m[2m=[0mSuccess
+[2m2026-12-08T02:07:00.087464Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::worker[0m[2m:[0m Failed to abandon activity work item; waiting for lock expiry [3minstance[0m[2m=[0mtimeout-race-1::sub::3 [3mactivity_id[0m[2m=[0m2 [3merror[0m[2m=[0mabandon_work_item: Invalid lock token or already acked
+test async_block_suborchestration_racing_timeout ... ok
+[2m2026-12-08T02:07:00.390196Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::worker[0m[2m:[0m worker: activity acknowledgment or deferral failed, abandoning work item [3minstance[0m[2m=[0msuborchestration-wins-1 [3mexecution_id[0m[2m=[0m1 [3mactivity_id[0m[2m=[0m3 [3mworker_id[0m[2m=[0mwork-1-a9ac [3merror[0m[2m=[0mack_work_item: Activity was cancelled or lock expired (worker queue row not found or lock invalid) [3moutcome[0m[2m=[0mSuccess
+[2m2026-12-08T02:07:00.390541Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::worker[0m[2m:[0m Failed to abandon activity work item; waiting for lock expiry [3minstance[0m[2m=[0msuborchestration-wins-1 [3mactivity_id[0m[2m=[0m3 [3merror[0m[2m=[0mabandon_work_item: Invalid lock token or already acked
+test async_block_suborchestration_wins_race ... ok
+test async_block_vs_durable_future ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.40s
+

@@ -1,0 +1,15 @@
+
+running 7 tests
+test contained_activity_reporting_failure_remains_runtime_fatal ... ok
+test user_cleanup_admission_preserves_returned_success_and_failure ... ok
+test user_cleanup_activity_payload_is_bounded_and_original_worker_continues ... ok
+test user_cleanup_driver_preserves_finalized_turns_and_original_slot ... ok
+[2m2026-12-08T02:14:28.391049Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Activity failed (application error) [3minstance_id[0m[2m=[0minner [3mexecution_id[0m[2m=[0m1 [3mactivity_name[0m[2m=[0mwork [3mactivity_id[0m[2m=[0m2 [3mworker_id[0m[2m=[0mwork-0-0627 [3mactivity_tag[0m[2m=[0mNone [3moutcome[0m[2m=[0m"app_error" [3mduration_ms[0m[2m=[0m0 [3merror[0m[2m=[0mtask 1060 panicked with message "private-cleanup-sentinel"
+[2m2026-12-08T02:14:28.392408Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0minner [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mflow [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-0627 [3mhistory_events[0m[2m=[0m4 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"task 1060 panicked with message \"private-cleanup-sentinel\""
+[2m2026-12-08T02:14:28.433379Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0minner [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0minner [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-8dd3 [3mhistory_events[0m[2m=[0m2 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"orchestration panicked: private-cleanup-sentinel"
+test user_cleanup_inner_ready_does_not_invent_an_outer_result ... ok
+test user_cleanup_orchestration_payload_is_bounded_and_original_slot_continues ... ok
+test user_cleanup_cancellation_preserves_original_worker_and_single_ack ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.28s
+

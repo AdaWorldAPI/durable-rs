@@ -1,0 +1,9 @@
+
+running 4 tests
+test test_dispatcher_uses_long_polling ... ok
+test test_long_poll_returns_early_on_work ... ok
+test test_long_poll_waits_for_timeout ... ok
+test lock_expiration_validation_waits_for_the_first_claim ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.42s
+

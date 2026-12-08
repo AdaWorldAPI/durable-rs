@@ -1,0 +1,13 @@
+
+running 5 tests
+[2m2026-12-08T02:12:42.497052Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m dropping duplicate completion in current run [3minstance[0m[2m=[0minst-crash-after-append
+test crash_after_append_before_ack_timer ... ok
+[2m2026-12-08T02:12:42.515639Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m dropping duplicate completion in current run [3minstance[0m[2m=[0minst-act-dup
+test activity_duplicate_completion_workitems_dedup ... ok
+test crash_after_dequeue_before_append_completion ... ok
+test external_duplicate_workitems_dedup ... ok
+[2m2026-12-08T02:12:42.863836Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m dropping duplicate completion in current run [3minstance[0m[2m=[0minst-timer-dup
+test timer_duplicate_workitems_dedup ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+

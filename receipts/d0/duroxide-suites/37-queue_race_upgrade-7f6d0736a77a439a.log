@@ -1,0 +1,10 @@
+
+running 5 tests
+test new_engine_executions_use_immediate_queue_cancellation ... ok
+test legacy_independent_cancellation_permutations_replay_identically ... ok
+test old_engine_executions_resume_identically_after_upgrade ... ok
+test record_old_engine_queue_histories ... ignored, fixture recorder: run only against the pinned unmodified 0.1.30 engine
+test old_engine_recorded_queue_histories_replay_identically ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

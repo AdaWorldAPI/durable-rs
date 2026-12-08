@@ -1,0 +1,22 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s
+     Running tests/postgres_provider_test.rs (target/debug/deps/postgres_provider_test-664ca5ef32190fd1)
+
+running 15 tests
+test error_handling_tests::test_lock_expiration_during_ack ... ok
+test instance_locking_tests::test_multi_threaded_lock_expiration_recovery ... ok
+test lock_expiration_tests::test_abandon_releases_lock_immediately ... ok
+test lock_expiration_tests::test_abandon_work_item_releases_lock ... ok
+test lock_expiration_tests::test_abandon_work_item_with_delay ... ok
+test lock_expiration_tests::test_concurrent_lock_attempts_respect_expiration ... ok
+test lock_expiration_tests::test_lock_renewal_on_ack ... ok
+test lock_expiration_tests::test_lock_expires_after_timeout ... ok
+test lock_expiration_tests::test_worker_ack_fails_after_lock_expiry ... ok
+test lock_expiration_tests::test_worker_lock_renewal_after_ack ... ok
+test lock_expiration_tests::test_orchestration_lock_renewal_after_expiration ... ok
+test lock_expiration_tests::test_worker_lock_renewal_after_expiration ... ok
+test lock_expiration_tests::test_worker_lock_renewal_invalid_token ... ok
+test lock_expiration_tests::test_worker_lock_renewal_success ... ok
+test lock_expiration_tests::test_worker_lock_renewal_extends_timeout ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 219 filtered out; finished in 121.45s
+

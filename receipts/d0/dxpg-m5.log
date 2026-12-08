@@ -1,0 +1,42 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running tests/postgres_provider_test.rs (target/debug/deps/postgres_provider_test-664ca5ef32190fd1)
+
+running 35 tests
+test kv_store_tests::test_kv_clear_isolation ... ok
+test kv_store_tests::test_kv_clear_all ... ok
+test kv_store_tests::test_kv_clear_nonexistent_key ... ok
+test kv_store_tests::test_kv_clear_single ... ok
+test kv_store_tests::test_kv_cross_execution_overwrite ... ok
+test kv_store_tests::test_kv_cross_execution_remove_readd ... ok
+test kv_store_tests::test_kv_delete_instance_cascades ... ok
+test kv_store_tests::test_kv_delete_instance_with_children ... ok
+test kv_store_tests::test_kv_delta_client_reads_merged ... ok
+test kv_store_tests::test_kv_delta_clear_all_tombstones_store ... ok
+test kv_store_tests::test_kv_delta_delete_instance_cascades ... ok
+test kv_store_tests::test_kv_delta_merged_on_can ... ok
+test kv_store_tests::test_kv_delta_merged_on_completion ... ok
+test kv_store_tests::test_kv_delta_prune_untouched_key_survives ... ok
+test kv_store_tests::test_kv_delta_snapshot_excludes_current_execution ... ok
+test kv_store_tests::test_kv_delta_snapshot_includes_completed_execution ... ok
+test kv_store_tests::test_kv_delta_tombstone_overrides_store ... ok
+test kv_store_tests::test_kv_empty_value ... ok
+test kv_store_tests::test_kv_get_nonexistent ... ok
+test kv_store_tests::test_kv_execution_id_tracking ... ok
+test kv_store_tests::test_kv_get_unknown_instance ... ok
+test kv_store_tests::test_kv_instance_isolation ... ok
+test kv_store_tests::test_kv_large_value ... ok
+test kv_store_tests::test_kv_overwrite ... ok
+test kv_store_tests::test_kv_prune_current_execution_protected ... ok
+test kv_store_tests::test_kv_prune_preserves_all_keys ... ok
+test kv_store_tests::test_kv_prune_preserves_overwritten ... ok
+test kv_store_tests::test_kv_set_after_clear ... ok
+test kv_store_tests::test_kv_set_and_get ... ok
+test kv_store_tests::test_kv_snapshot_after_clear_all ... ok
+test kv_store_tests::test_kv_snapshot_after_clear_single ... ok
+test kv_store_tests::test_kv_snapshot_cross_execution ... ok
+test kv_store_tests::test_kv_snapshot_empty ... ok
+test kv_store_tests::test_kv_snapshot_in_fetch ... ok
+test kv_store_tests::test_kv_special_chars_in_key ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 199 filtered out; finished in 3.46s
+

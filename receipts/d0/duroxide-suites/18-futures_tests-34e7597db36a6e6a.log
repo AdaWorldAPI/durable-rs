@@ -1,0 +1,15 @@
+
+running 6 tests
+test select2_two_externals_first_delivery_wins ... ok
+[2m2026-12-08T02:11:03.561166Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m4 [3mruntime_id[0m[2m=[0m05c6 [3mremaining_tasks[0m[2m=[0m6
+test select3_mixed_branch_order_winner ... ok
+test join_returns_schedule_order ... ok
+[2m2026-12-08T02:11:03.706365Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Activity failed (application error) [3minstance_id[0m[2m=[0mselect-loser-1 [3mexecution_id[0m[2m=[0m1 [3mactivity_name[0m[2m=[0mFastFailActivity [3mactivity_id[0m[2m=[0m3 [3mworker_id[0m[2m=[0mwork-1-ee0d [3mactivity_tag[0m[2m=[0mNone [3moutcome[0m[2m=[0m"app_error" [3mduration_ms[0m[2m=[0m0 [3merror[0m[2m=[0mfast failure on attempt 1
+[2m2026-12-08T02:11:03.807122Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Activity failed (application error) [3minstance_id[0m[2m=[0mselect-loser-1 [3mexecution_id[0m[2m=[0m1 [3mactivity_name[0m[2m=[0mFastFailActivity [3mactivity_id[0m[2m=[0m5 [3mworker_id[0m[2m=[0mwork-0-ee0d [3mactivity_tag[0m[2m=[0mNone [3moutcome[0m[2m=[0m"app_error" [3mduration_ms[0m[2m=[0m0 [3merror[0m[2m=[0mfast failure on attempt 2
+test simplified_futures_unawaited_completion_does_not_block ... ok
+[2m2026-12-08T02:11:04.113059Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::orchestration[0m[2m:[0m Instance is terminal (completed/failed), acking batch without processing [3minstance[0m[2m=[0mselect-loser-1
+test test_select2_schedule_after_winner_returns ... ok
+test test_select2_loser_event_consumed_during_replay ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.17s
+

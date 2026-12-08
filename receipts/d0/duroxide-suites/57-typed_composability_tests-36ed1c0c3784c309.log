@@ -1,0 +1,16 @@
+
+running 7 tests
+test durable_future_map_transforms_result ... ok
+test typed_activity_join2_heterogeneous ... ok
+test typed_activity_join_fan_out ... ok
+[2m2026-12-08T02:14:26.664618Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::worker[0m[2m:[0m worker: activity acknowledgment or deferral failed, abandoning work item [3minstance[0m[2m=[0mts2-1 [3mexecution_id[0m[2m=[0m1 [3mactivity_id[0m[2m=[0m2 [3mworker_id[0m[2m=[0mwork-0-4abe [3merror[0m[2m=[0mack_work_item: Activity was cancelled or lock expired (worker queue row not found or lock invalid) [3moutcome[0m[2m=[0mSuccess
+[2m2026-12-08T02:14:26.664987Z[0m [33m WARN[0m [2mduroxide::runtime::dispatchers::worker[0m[2m:[0m Failed to abandon activity work item; waiting for lock expiry [3minstance[0m[2m=[0mts2-1 [3mactivity_id[0m[2m=[0m2 [3merror[0m[2m=[0mabandon_work_item: Invalid lock token or already acked
+test typed_activity_select2_timeout ... ok
+[2m2026-12-08T02:14:26.782862Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Activity failed (application error) [3minstance_id[0m[2m=[0mtej-1 [3mexecution_id[0m[2m=[0m1 [3mactivity_name[0m[2m=[0mFailDiv [3mactivity_id[0m[2m=[0m3 [3mworker_id[0m[2m=[0mwork-1-ad27 [3mactivity_tag[0m[2m=[0mNone [3moutcome[0m[2m=[0m"app_error" [3mduration_ms[0m[2m=[0m0 [3merror[0m[2m=[0mdivision by zero
+test typed_error_propagation_through_join ... ok
+[2m2026-12-08T02:14:26.992681Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m2 [3mruntime_id[0m[2m=[0m6cb2 [3mremaining_tasks[0m[2m=[0m3
+test map_preserves_cancellation_on_drop ... ok
+test typed_map_then_join ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s
+

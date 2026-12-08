@@ -1,0 +1,15 @@
+
+running 8 tests
+test client_is_cloneable_and_thread_safe ... ok
+test orchestration_context_metadata_accessors ... ok
+test orchestration_descriptor_root_and_child ... ok
+test deterministic_replay_activity_only ... ok
+test providers_fs_multi_execution_persistence_and_latest_read ... ok
+test providers_inmem_multi_execution_persistence_and_latest_read ... ok
+[2m2026-12-08T02:14:27.459362Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0minst-status-fail [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mAlwaysFails [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-1-e29a [3mhistory_events[0m[2m=[0m2 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"boom"
+[2m2026-12-08T02:14:27.461717Z[0m [33m WARN[0m [2mduroxide::runtime::state_helpers[0m[2m:[0m Duplicate Start/ContinueAsNew in batch - ignoring duplicate [3minstance[0m[2m=[0m"dup-orch"
+test orchestration_status_apis ... ok
+test runtime_duplicate_orchestration_deduped_single_execution ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+

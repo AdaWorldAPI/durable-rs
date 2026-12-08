@@ -1,0 +1,68 @@
+duroxide 0.2.1 @93f5223 — full integration corpus, features sqlite,provider-test,test-hooks
+host: 2 vCPU sandbox, --test-threads=2, debug profile
+
+00-activity_admission_tests-71c4a7939ec58f20.log: test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.67s
+01-activity_routing_tests-56fd461c3e200a36.log: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.32s
+02-async_block_tests-5b9b4e1b75c983fc.log: test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.40s
+03-bulk_deletion_integration_tests-30767a105ba9f136.log: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+04-can_abandon_failure-8d1cce41985fe9b8.log: test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.85s
+05c-cancellation_corner_cases-skip-exhaustive.log: test result: ok. 48 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.49s
+06-cancellation_tests-95355148ef0aabec.log: test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.00s
+07-capability_filtering_tests-04e31933e1c40256.log: test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.98s
+08-concurrency_tests-016ddbf233995ca7.log: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+09-continue_as_new_parent_link_serde_tests-366bda4b01556338.log: test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+10-continue_as_new_tests-bf8669715c561586.log: test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.09s
+11-custom_status_tests-3cb3e47414c0e02c.log: test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s
+12-deletion_integration_tests-b8cf44d9e31d8179.log: test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
+13-dispatcher_queues_fs-835584fd1d7559f8.log: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+14-duroxide-b19705c828bb838d.log: test result: ok. 116 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.02s
+15-e2e_samples-9aad531d3630261a.log: test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.65s
+16-errors_tests-98ad221a8709d134.log: test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.30s
+17-foreign_retirement_metrics_tests-ca599ecfa927d4c0.log: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+18-futures_tests-34e7597db36a6e6a.log: test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.17s
+19-instance_id_validation_tests-52ac213cc3aa9088.log: test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+20-invocation_cleanup_tests-7687f7830ecd5f70.log: test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.47s
+21-kv_store_tests-ba9dbbc1c56b762d.log: test result: ok. 65 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.40s
+22-lifecycle_production_tests-de7b2cdf13de9451.log: test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+23-lock_timeout_tests-d63327d836cb22e6.log: test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.82s
+24-long_poll_tests-c90835eaaa32da23.log: test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.42s
+25-management_interface_test-b2ff0c8d04e8c8aa.log: test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.98s
+26-nondeterminism_tests-0b754a9d6ed38ca4.log: test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.42s
+27-observability_tests-a22c69da5386f5af.log: test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.52s
+28-orchestration_status_tests-f4ad276b4a10608e.log: test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.69s
+29-parent_execution_id_serde_tests-5a35ce8cdd87aaea.log: test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+30-poison_disposition_tests-2f47a66c3286db2e.log: test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.11s
+31-poison_message_tests-f43e41d742cade56.log: test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.19s
+32-property_tests-6efbe00d58971ee4.log: test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.63s
+34-provider_stress_test_validation-a1a34eeff9dcd684.log: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.84s
+35-prune_integration_tests-2654532ba60bfcbf.log: test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.31s
+36-queue_event_tests-e2e9b2dd2f5096da.log: test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.20s
+37-queue_race_upgrade-7f6d0736a77a439a.log: test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+38-races_tests-4fbe4bc1970bbb6f.log: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+39-recovery_tests-541c741daeec1099.log: test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s
+40-registry_tests-1563e7e6a6d07b3d.log: test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+41-reliability_tests-0e337331e14c7a5d.log: test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+42-replay_engine_tests-d61c932c6a7773cd.log: test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+43-runtime_lifecycle_tests-c907e4858131f6ad.log: test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.20s
+44-runtime_options_test-6fe339c06ca3e356.log: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+45-runtime_polling_tests-6c47f16cbac77353.log: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.02s
+46-runtime_task_tree_tests-43b415dd1526d145.log: test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.18s
+47-runtime_version_warnings-2c8870a3d81e0a7c.log: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+48-scenarios-1ae1203aa4e77f33.log: test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.23s
+49-schedule_with_retry_tests-ab6f9444f241b606.log: test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.23s
+50-session_e2e_tests-8e17d041dd31bf9b.log: test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.34s
+51-shutdown_tests-231c3b6c16c4f473.log: test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.99s
+52-sqlite_provider_validations-8fe2b799858bf19d.log: test result: ok. 234 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 35.42s
+53-sqlite_tests-6faa9eebf2ed1037.log: test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.13s
+54-system_calls_test-52f6d08f8138f52d.log: test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.46s
+55-tag_serde_tests-d26db34ea1cc226a.log: test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.13s
+56-timer_tests-118763f9db8e9c08.log: test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.94s
+57-typed_composability_tests-36ed1c0c3784c309.log: test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s
+58-unit_tests-d3c93cb6b6d98b0b.log: test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+59-unregistered_backoff_tests-5e282e4330aee79a.log: test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+60-user_cleanup_tests-0a4fa634866cac98.log: test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.28s
+61-versioning_tests-7fda6dafbd8132aa.log: test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+62-worker_reliability_test-430f01f30436cce2.log: test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.86s
+
+-- aggregating passed/failed --
+TOTAL passed: 0  failed: 0  filtered(out): 0

@@ -1,0 +1,60 @@
+# upstream.lock — D-DUR-0/1 pinned upstream baseline
+# Tracking: EXO-549 (https://linear.app/exo-red/issue/EXO-549)
+# Generated 2026-12-08 by Kimi Code. Every entry is OBSERVED unless marked otherwise.
+
+lock_version = 1
+
+[revisions]
+# Fork default branches resolve to the identical SHA as the corresponding
+# microsoft/* upstream HEAD (verified via `git ls-remote https://github.com/microsoft/<repo>.git HEAD`).
+pg_durable.fork_sha    = "52adbdf3b75d2c66bb826b4d11f0dfdea6eaab6f"  # commit "Pin native PostgreSQL CI builds to Ubuntu 24.04 (#440)", 2026-12-03
+pg_durable.upstream    = "microsoft/pg_durable@52adbdf3b75d2c66bb826b4d11f0dfdea6eaab6f"
+pg_durable.version     = "0.2.10"
+duroxide.fork_sha      = "93f522348dfe996d48293c735cae832c6968fabe"  # commit "chore(release): duroxide 0.2.1 (#82)", 2026-11-25
+duroxide.upstream      = "microsoft/duroxide@93f522348dfe996d48293c735cae832c6968fabe"
+duroxide.version       = "0.2.1"
+duroxide_pg.fork_sha   = "e54e7cdf62a38a0740c62e336207702777783635"  # commit "chore: prepare release 0.2.0 (#53)", 2026-11-20
+duroxide_pg.upstream   = "microsoft/duroxide-pg@e54e7cdf62a38a0740c62e336207702777783635"
+duroxide_pg.version    = "0.2.0"
+durable_rs.base_sha    = "564acc3ec8f58dd41ef129cadbb50f0711a2e210"  # durable-rs main ("Initial commit")
+durable_rs.pr1_head    = "a300aea119dbe657a27fd9cdcdf8a25c282058e8"  # PR #1 docs/D-DUR-0.md
+
+[dependency_resolution]
+# OBSERVED from pg_durable/Cargo.lock @52adbdf:
+pg_durable.duroxide.pin        = "0.1.30 (crates.io, checksum 92b17ebe10f702644ad65a9c624b4060023955b4cd145c23ed4c6942b17fdac9)"
+pg_durable.duroxide_pg.pin     = "0.1.34 (crates.io, checksum bbd3d51000bd6b0433be07bc2f4ba5dd7d8fc4336fc90ff2321f527cd51a3eac)"
+pg_durable.pgrx.pin            = "=0.16.1"
+# => MATERIAL FINDING: pg_durable 0.2.10 builds against duroxide 0.1.30 / duroxide-pg 0.1.34
+#    from crates.io, NOT against the 0.2.x fork revisions. The three pinned forks are
+#    therefore NOT a mutually compatible build set. Lanes:
+#      Lane A  (pg_durable):     duroxide 0.1.30 + duroxide-pg 0.1.34 (crates.io, per pg_durable Cargo.lock)
+#      Lane A2 (duroxide):       duroxide 0.2.1 standalone, SQLite provider (fork SHA above)
+#      Lane A2b(duroxide-pg):    duroxide-pg 0.2.0 + duroxide ^0.2.0 (fork SHAs above; resolves to 0.2.1)
+# duroxide-pg/Cargo.toml declares `duroxide = { version = "0.2.0", features = ["provider-test"] }`.
+# duroxide-pg ships NO Cargo.lock (library crate) — INFERRED: lock generated at build time; recorded in receipts.
+
+[toolchain]
+pg_durable.rust        = "1.97.1 (rust-toolchain.toml, channel pinned)"
+duroxide_pg.rust       = "1.97.1 (rust-toolchain.toml, channel pinned)"
+duroxide.rust          = "no rust-toolchain.toml; edition 2024 implies rustc >= 1.85; built with 1.97.1 (8bab26f4f 2026-07-14)"
+pg_durable.postgres    = "PostgreSQL 17 default feature (pg17); features pg13..pg18 declared in Cargo.toml"
+duroxide_pg.postgres   = "README documents PostgreSQL usage without a pinned major in manifests; embedded lab used PostgreSQL 16.2"
+cargo_pgrx.pin         = "0.16.1 (per pg_durable/Dockerfile: `cargo install cargo-pgrx --version 0.16.1 --locked`)"
+
+[licenses]
+pg_durable.license     = "PostgreSQL License (LICENSE.txt, Copyright (c) 2025 Microsoft Corporation)"
+duroxide.license       = "MIT (LICENSE, Copyright (c) Microsoft Corporation, All Rights Reserved + MIT grant)"
+duroxide_pg.license    = "MIT (LICENSE, same text as duroxide)"
+
+[container_images]
+# OBSERVED from pg_durable/Dockerfile (multi-stage):
+pg_durable.image.builder_base  = "rust:bookworm (floating tag, no digest pinned upstream)"
+pg_durable.image.runtime_base  = "postgres:17-bookworm (floating tag, no digest pinned upstream)"
+pg_durable.image.name          = "pg_durable_postgres:latest (docker-compose.yml, locally built tag)"
+pg_durable.image.digest        = "UNVERIFIED — no registry digest exists; image is built locally from the Dockerfile above. Lab has no docker daemon; image build not executed (see receipts/d0/env-limits.txt)"
+
+[lab_environment]
+host                   = "sandbox container: Debian 12 (bookworm), 2 vCPU, 3 GB RAM, uid 999 (no sudo, no docker daemon)"
+rust                   = "rustup 1.97.1 minimal profile"
+postgres_embedded      = "pgserver pip wheel, embedded PostgreSQL 16.2 (used for duroxide-pg lane; PG17 unavailable without root/docker)"
+mount_note             = "/mnt/agents is fuse.portal without exec bits; builds executed under $HOME, artifacts copied to /mnt/agents/output"

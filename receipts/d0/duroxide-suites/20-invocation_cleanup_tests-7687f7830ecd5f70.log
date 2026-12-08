@@ -1,0 +1,46 @@
+
+running 22 tests
+test contained_driver_incident_precedes_a_held_legacy_parent_read ... ok
+[2m2026-12-08T02:11:05.334960Z[0m [31mERROR[0m [2mduroxide::runtime::cleanup[0m[2m:[0m User cleanup failed; application state is not repaired [3mcategory[0m[2m=[0m"contained_user_cleanup" [3minstance[0m[2m=[0mdrop-fault [3mexecution_id[0m[2m=[0m1 [3moperation[0m[2m=[0mflow [3mactivity_id[0m[2m=[0mNone [3mtask_id[0m[2m=[0mSome(Id(119)) [3mstage[0m[2m=[0m"orchestration-driver" [3mdisposition[0m[2m=[0m"operation-local" [3mpayload_fate[0m[2m=[0m"disposed" [3mpayload_disposal_failures[0m[2m=[0m0 [3mpayload_cleanup_skipped[0m[2m=[0mfalse
+[2m2026-12-08T02:11:05.335391Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m3 [3mruntime_id[0m[2m=[0m5fc0 [3mremaining_tasks[0m[2m=[0m5
+test driver_destruction_failure_does_not_drop_its_retained_foreign_cleanup ... ok
+[2m2026-12-08T02:11:05.448987Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime execution failed; tracked cleanup remains owned [3mcategory[0m[2m=[0m"owned_execution_failed" [3mlifecycle_id[0m[2m=[0m4 [3mruntime_id[0m[2m=[0m5cc9 [3mtask[0m[2m=[0m"invocation-cleanup-hook" [3mkind[0m[2m=[0mPollPanicked
+[2m2026-12-08T02:11:05.449171Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m4 [3mruntime_id[0m[2m=[0m5cc9 [3mremaining_tasks[0m[2m=[0m3
+[2m2026-12-08T02:11:05.449331Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m4 [3mruntime_id[0m[2m=[0m5cc9 [3mremaining_tasks[0m[2m=[0m1
+[2m2026-12-08T02:11:05.550765Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime execution failed; tracked cleanup remains owned [3mcategory[0m[2m=[0m"owned_execution_failed" [3mlifecycle_id[0m[2m=[0m4 [3mruntime_id[0m[2m=[0m5cc9 [3mtask[0m[2m=[0m"invocation-cleanup-hook" [3mkind[0m[2m=[0mPollPanicked
+[2m2026-12-08T02:11:05.551000Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime rollback reported an execution failure [3mcategory[0m[2m=[0m"rollback_failed" [3mlifecycle_id[0m[2m=[0m4 [3merror[0m[2m=[0mruntime execution failed; owned cleanup completed and is quiescent
+test fault_in_foreign_retirement_hook_does_not_discard_registered_completion ... ok
+test finalization_admits_scheduling_and_continue_as_new_to_the_first_snapshot ... ok
+[2m2026-12-08T02:11:05.595464Z[0m [31mERROR[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed [3minstance_id[0m[2m=[0mtwo-turns [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mflow [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-07f7 [3mhistory_events[0m[2m=[0m8 [3merror_type[0m[2m=[0mconfiguration [3merror[0m[2m=[0m"nondeterministic: history schedule but no emitted action"
+test finalizer_only_activity_fails_normal_replay_locally ... ok
+[2m2026-12-08T02:11:05.656188Z[0m [31mERROR[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed [3minstance_id[0m[2m=[0mtwo-turns [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mflow [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-237e [3mhistory_events[0m[2m=[0m9 [3merror_type[0m[2m=[0mconfiguration [3merror[0m[2m=[0m"nondeterministic: history OrchestrationChained but no emitted action"
+test finalizer_only_detached_start_fails_normal_replay_locally ... ok
+[2m2026-12-08T02:11:05.701267Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime execution failed; tracked cleanup remains owned [3mcategory[0m[2m=[0m"owned_execution_failed" [3mlifecycle_id[0m[2m=[0m9 [3mruntime_id[0m[2m=[0m25b6 [3mtask[0m[2m=[0m"invocation-cleanup" [3mkind[0m[2m=[0mOperation
+[2m2026-12-08T02:11:05.701455Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m9 [3mruntime_id[0m[2m=[0m25b6 [3mremaining_tasks[0m[2m=[0m2
+[2m2026-12-08T02:11:05.701711Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime rollback reported an execution failure [3mcategory[0m[2m=[0m"rollback_failed" [3mlifecycle_id[0m[2m=[0m9 [3merror[0m[2m=[0mruntime execution failed; owned cleanup completed and is quiescent
+test foreign_cleanup_error_is_an_operational_failure_not_success_or_raw_error_text ... ok
+test foreign_retirement_count_tracks_independent_tails_until_success_or_error ... ok
+test legacy_parent_routing_without_a_fault_keeps_the_runtime_running ... ok
+test normal_replay_completes_two_turns_with_independently_retained_cleanup ... ok
+test normal_replay_reproduces_the_batch_admitted_by_first_turn_finalization ... ok
+test outer_engine_decision_panic_finalizes_and_destroys_before_propagation_with_foreign_work_retained ... ok
+test panicking_fault_diagnostics_preserve_the_decision_and_retained_cleanup ... ok
+test panicking_foreign_completion_cannot_certify_quiescence_or_release_the_runtime ... ok
+[2m2026-12-08T02:11:06.208134Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime execution failed; tracked cleanup remains owned [3mcategory[0m[2m=[0m"owned_execution_failed" [3mlifecycle_id[0m[2m=[0m18 [3mruntime_id[0m[2m=[0md02c [3mtask[0m[2m=[0m"invocation-cleanup" [3mkind[0m[2m=[0mOperation
+[2m2026-12-08T02:11:06.208322Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m18 [3mruntime_id[0m[2m=[0md02c [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:11:06.208429Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m18 [3mruntime_id[0m[2m=[0md02c [3mremaining_tasks[0m[2m=[0m2
+[2m2026-12-08T02:11:06.208619Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime rollback reported an execution failure [3mcategory[0m[2m=[0m"rollback_failed" [3mlifecycle_id[0m[2m=[0m18 [3merror[0m[2m=[0mruntime execution failed; owned cleanup completed and is quiescent
+test post_decision_cleanup_failure_cannot_undo_an_acknowledged_turn ... ok
+test admitted_orchestration_and_foreign_retirement_finish_within_grace_and_keep_renewal ... ok
+[2m2026-12-08T02:11:06.340886Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mturn [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mflow [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-995c [3mhistory_events[0m[2m=[0m6 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"application failure"
+[2m2026-12-08T02:11:06.359961Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mturn [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mflow [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-3d6f [3mhistory_events[0m[2m=[0m6 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"application failure"
+[2m2026-12-08T02:11:06.514621Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m30 [3mruntime_id[0m[2m=[0maa00 [3mremaining_tasks[0m[2m=[0m1
+test pre_snapshot_finalization_faults_reject_new_effects_and_preserve_committed_history ... ok
+test stamped_parent_routes_without_waiting_for_a_legacy_read ... ok
+test synchronous_replay_contains_user_payload_cleanup_but_not_reporting_failure ... ok
+test synchronous_replay_does_not_contain_an_unowned_driver_drop ... ok
+test synchronous_replay_rejects_cleanup_before_foreign_activation ... ok
+test replay_histories_preserve_continue_can_error_and_forced_retirement_semantics ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.47s
+

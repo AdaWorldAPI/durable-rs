@@ -1,0 +1,16 @@
+
+running 11 tests
+test custom_lock_timeout_configuration ... ok
+test concurrent_activities_with_renewal ... ok
+test default_lock_timeouts ... ok
+test custom_renewal_buffer ... ok
+test lock_renewal_short_timeout ... ok
+test long_running_activity_with_lock_renewal ... ok
+test orchestration_with_custom_timeout_completes ... ok
+test orchestrator_lock_renewal_buffer_defaults ... ok
+test short_activity_no_renewal_needed ... ok
+test very_short_lock_timeout_works ... ok
+test orchestration_lock_renewal_prevents_expiration ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.82s
+

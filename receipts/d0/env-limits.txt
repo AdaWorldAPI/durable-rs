@@ -1,0 +1,14 @@
+# Environment & receipt-capture notes — D-DUR-0/1
+
+OBSERVED environment constraints of the disposable lab (2026-12-08):
+
+- Debian 12 (bookworm), 2 vCPU, 3 GB RAM, uid 999, no sudo, no Docker daemon.
+- `/mnt/agents` is a fuse.portal mount without exec-bit support: all compilations run
+  under `$HOME` (~/src), final artifacts copied to /mnt/agents/output.
+- Rust installed via rustup: 1.97.1 (matches rust-toolchain.toml of pg_durable and duroxide-pg).
+- PostgreSQL available only as the pip `pgserver` wheel (embedded PostgreSQL 16.2).
+  PostgreSQL 17 (pg_durable default) could not be installed: no root, no docker,
+  apt download without root yields no postgresql server candidate.
+- Receipts: every executed command, its exit code, and full stdout/stderr tails are
+  stored under receipts/d0/ and receipts/d1/. No result in this corpus was
+  produced by editing upstream code; all upstream forks are untouched.

@@ -1,0 +1,247 @@
+
+running 116 tests
+test provider_stress_test::large_payload::tests::test_generate_payload_sizes ... ok
+test providers::error::tests::test_provider_error_classification ... ok
+test providers::error::tests::test_provider_error_equality ... ok
+test providers::error::tests::test_provider_error_from_string ... ok
+test providers::error::tests::test_provider_error_to_infrastructure ... ok
+test providers::sqlite::tests::test_abandon_ignore_attempt_never_goes_below_zero ... ok
+test providers::sqlite::tests::test_abandon_orchestration_item ... ok
+test providers::sqlite::tests::test_abandon_orchestration_item_ignore_attempt ... ok
+test providers::sqlite::tests::test_abandon_work_item ... ok
+test providers::sqlite::tests::test_abandon_work_item_ignore_attempt ... ok
+test providers::sqlite::tests::test_abandon_work_item_invalid_token ... ok
+test providers::sqlite::tests::test_abandon_work_item_with_oversized_delay ... ok
+test providers::sqlite::tests::test_basic_enqueue_dequeue ... ok
+test providers::sqlite::tests::test_abandon_with_delay ... ok
+test providers::sqlite::tests::test_list_instances ... ok
+test providers::sqlite::tests::test_lock_expiration ... ok
+test providers::sqlite::tests::test_multi_execution_support ... ok
+test providers::sqlite::tests::test_renew_orchestration_item_lock ... ok
+test providers::sqlite::tests::test_renew_orchestration_item_lock_invalid_token ... ok
+test providers::sqlite::tests::test_timer_queue_operations ... ok
+test providers::sqlite::tests::test_transactional_atomicity ... ok
+test providers::sqlite::tests::test_unowned_write_transaction_is_rolled_back_before_connection_reuse ... ok
+test providers::sqlite::tests::test_delayed_visibility ... ok
+test providers::tests::any_matches_everything ... ok
+test providers::tests::default_and_matches_both ... ok
+test providers::tests::default_impl_is_default_only ... ok
+test providers::tests::default_only_matches_none_rejects_tag ... ok
+test providers::tests::none_matches_nothing ... ok
+test providers::tests::panics_on_empty_default_and - should panic ... ok
+test providers::tests::panics_on_empty_tags - should panic ... ok
+test providers::tests::panics_over_max_tags - should panic ... ok
+test providers::tests::tags_matches_member_rejects_others ... ok
+test queue_cancellation_tests::context_defaults_to_legacy_until_the_engine_pins_a_policy ... ok
+test providers::sqlite::tests::test_worker_queue_operations ... ok
+test queue_cancellation_tests::context_fifo_reads_characterize_delayed_and_immediate_cancellation ... ok
+test queue_cancellation_tests::current_build_covers_the_queue_cancellation_semantic_threshold ... ok
+test queue_cancellation_tests::dropping_a_bound_wait_lets_the_next_bound_wait_take_a_later_signal ... ok
+test queue_cancellation_tests::dropping_already_resolved_dequeue_never_cancels_its_consumed_slot ... ok
+test queue_cancellation_tests::dropping_already_resolved_wait_never_cancels_its_slot ... ok
+test queue_cancellation_tests::dropping_an_unresolved_middle_wait_discards_only_its_own_value ... ok
+test runtime::dispatchers::worker::tests::attempts_until_poison_counts_the_poisoning_fetch ... ok
+test runtime::dispatchers::worker::tests::different_sessions_counted_separately ... ok
+test runtime::dispatchers::worker::tests::drop_all_removes_session ... ok
+test runtime::dispatchers::worker::tests::drop_one_of_two_same_session_keeps_session ... ok
+test runtime::dispatchers::worker::tests::guard_increments_and_decrements ... ok
+test runtime::dispatchers::worker::tests::mixed_acquire_release_sequence ... ok
+[2m2026-12-08T02:10:39.258094Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m2 [3mruntime_id[0m[2m=[0me5f6 [3mremaining_tasks[0m[2m=[0m5
+test runtime::dispatchers::worker::tests::panic_compatibility::activity_panics_match_real_tokio_errors_without_poisoning_runtime ... ok
+[2m2026-12-08T02:10:39.262379Z[0m [31mERROR[0m [2mduroxide::runtime::cleanup[0m[2m:[0m User cleanup failed; application state is not repaired [3mcategory[0m[2m=[0m"contained_user_cleanup" [3minstance[0m[2m=[0mprototype [3mexecution_id[0m[2m=[0m1 [3moperation[0m[2m=[0mwork [3mactivity_id[0m[2m=[0mSome(1) [3mtask_id[0m[2m=[0mSome(Id(698)) [3mstage[0m[2m=[0m"activity-invocation" [3mdisposition[0m[2m=[0m"operation-local" [3mpayload_fate[0m[2m=[0m"disposed" [3mpayload_disposal_failures[0m[2m=[0m0 [3mpayload_cleanup_skipped[0m[2m=[0mfalse
+[2m2026-12-08T02:10:39.262546Z[0m [31mERROR[0m [2mduroxide::runtime::cleanup[0m[2m:[0m User cleanup failed; application state is not repaired [3mcategory[0m[2m=[0m"contained_user_cleanup" [3minstance[0m[2m=[0mprototype [3mexecution_id[0m[2m=[0m1 [3moperation[0m[2m=[0mwork [3mactivity_id[0m[2m=[0mSome(1) [3mtask_id[0m[2m=[0mSome(Id(699)) [3mstage[0m[2m=[0m"activity-invocation" [3mdisposition[0m[2m=[0m"operation-local" [3mpayload_fate[0m[2m=[0m"disposed" [3mpayload_disposal_failures[0m[2m=[0m0 [3mpayload_cleanup_skipped[0m[2m=[0mfalse
+[2m2026-12-08T02:10:39.262626Z[0m [31mERROR[0m [2mduroxide::runtime::cleanup[0m[2m:[0m User cleanup failed; application state is not repaired [3mcategory[0m[2m=[0m"contained_user_cleanup" [3minstance[0m[2m=[0mprototype [3mexecution_id[0m[2m=[0m1 [3moperation[0m[2m=[0mwork [3mactivity_id[0m[2m=[0mSome(1) [3mtask_id[0m[2m=[0mSome(Id(700)) [3mstage[0m[2m=[0m"activity-invocation" [3mdisposition[0m[2m=[0m"operation-local" [3mpayload_fate[0m[2m=[0m"disposed" [3mpayload_disposal_failures[0m[2m=[0m0 [3mpayload_cleanup_skipped[0m[2m=[0mfalse
+[2m2026-12-08T02:10:39.262702Z[0m [31mERROR[0m [2mduroxide::runtime::cleanup[0m[2m:[0m User cleanup failed; application state is not repaired [3mcategory[0m[2m=[0m"contained_user_cleanup" [3minstance[0m[2m=[0mprototype [3mexecution_id[0m[2m=[0m1 [3moperation[0m[2m=[0mwork [3mactivity_id[0m[2m=[0mSome(1) [3mtask_id[0m[2m=[0mSome(Id(701)) [3mstage[0m[2m=[0m"activity-invocation" [3mdisposition[0m[2m=[0m"operation-local" [3mpayload_fate[0m[2m=[0m"disposed" [3mpayload_disposal_failures[0m[2m=[0m0 [3mpayload_cleanup_skipped[0m[2m=[0mfalse
+test runtime::dispatchers::worker::tests::panic_compatibility::user_cleanup_actual_activity_returns_survive_future_destruction ... ok
+[2m2026-12-08T02:10:39.267372Z[0m [31mERROR[0m [2mduroxide::runtime::cleanup[0m[2m:[0m User cleanup failed; application state is not repaired [3mcategory[0m[2m=[0m"contained_user_cleanup" [3minstance[0m[2m=[0mprototype [3mexecution_id[0m[2m=[0m1 [3moperation[0m[2m=[0mwork [3mactivity_id[0m[2m=[0mSome(1) [3mtask_id[0m[2m=[0mSome(Id(735)) [3mstage[0m[2m=[0m"activity-panic-payload" [3mdisposition[0m[2m=[0m"operation-local" [3mpayload_fate[0m[2m=[0m"secondary-disposed" [3mpayload_disposal_failures[0m[2m=[0m1 [3mpayload_cleanup_skipped[0m[2m=[0mfalse
+test runtime::dispatchers::worker::tests::panic_compatibility::user_cleanup_payload_failure_preserves_tokio_error ... ok
+test runtime::dispatchers::worker::tests::same_session_counts_as_one ... ok
+test runtime::dispatchers::worker::tests::tracker_starts_empty ... ok
+test runtime::execution::tests::arrivals_only_all_unmatched ... ok
+test runtime::execution::tests::cancel_without_matching_sub_is_harmless ... ok
+test runtime::execution::tests::cancelled_sub_does_not_consume ... ok
+test runtime::execution::tests::cancelled_sub_with_multiple_names ... ok
+test runtime::execution::tests::collect_returns_all_unmatched_without_cap ... ok
+test runtime::execution::tests::empty_history_no_subs_no_arrivals ... ok
+test runtime::execution::tests::fifo_order_preserved_across_names ... ok
+test runtime::execution::tests::fifo_order_with_partial_consumption ... ok
+test runtime::execution::tests::max_carry_forward_constant_is_100 ... ok
+test runtime::execution::tests::more_subs_than_arrivals_returns_empty ... ok
+test runtime::execution::tests::no_events_returns_empty ... ok
+test runtime::execution::tests::outstanding_all_cancelled ... ok
+test runtime::execution::tests::outstanding_all_resolved ... ok
+test runtime::execution::tests::outstanding_empty_history ... ok
+test runtime::execution::tests::outstanding_mixed_resolved_and_outstanding ... ok
+test runtime::execution::tests::outstanding_persistent_cancelled_sub_not_counted_as_consumer ... ok
+test runtime::execution::tests::outstanding_persistent_fifo_partial ... ok
+test runtime::execution::tests::outstanding_persistent_more_arrivals_than_subs ... ok
+test runtime::execution::tests::per_name_isolation ... ok
+test runtime::execution::tests::subs_consume_arrivals_per_name ... ok
+test runtime::execution::tests::unrelated_events_are_ignored ... ok
+test runtime::invocation_scope::tests::attachment_and_close_have_one_serialized_boundary ... ok
+test runtime::invocation_scope::tests::attachment_is_single_use_and_closed_before_cleanup_completes ... ok
+[2m2026-12-08T02:10:39.277710Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m5 [3mruntime_id[0m[2m=[0m8403 [3mremaining_tasks[0m[2m=[0m3
+[2m2026-12-08T02:10:39.277788Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m5 [3mruntime_id[0m[2m=[0m8403 [3mremaining_tasks[0m[2m=[0m3
+test runtime::invocation_scope::tests::cancellation_of_invocation_body_cannot_drop_its_attachment ... ok
+test runtime::invocation_scope::tests::cleanup_failure_remains_an_error ... ok
+test runtime::invocation_scope::tests::finalization_is_once_outside_the_scope_lock_and_does_not_replace_completion ... ok
+test runtime::invocation_scope::tests::finalization_poll_and_capture_destruction_faults_are_separately_retained ... ok
+test runtime::invocation_scope::tests::finalization_precedes_snapshot_and_driver_drop_without_capturing_drop_mutations ... ok
+test runtime::invocation_scope::tests::invalid_driver_and_panicking_containment_diagnostics_remain_faults ... ok
+test runtime::invocation_scope::tests::no_attachment_completes_and_cannot_reopen ... ok
+[2m2026-12-08T02:10:39.279777Z[0m [31mERROR[0m [2mduroxide::runtime::cleanup[0m[2m:[0m User cleanup failed; application state is not repaired [3mcategory[0m[2m=[0m"contained_user_cleanup" [3minstance[0m[2m=[0mfenced [3mexecution_id[0m[2m=[0m1 [3moperation[0m[2m=[0mflow [3mactivity_id[0m[2m=[0mNone [3mtask_id[0m[2m=[0mNone [3mstage[0m[2m=[0m"orchestration-driver" [3mdisposition[0m[2m=[0m"operation-local" [3mpayload_fate[0m[2m=[0m"disposed" [3mpayload_disposal_failures[0m[2m=[0m0 [3mpayload_cleanup_skipped[0m[2m=[0mfalse
+test runtime::invocation_scope::tests::post_decision_driver_destruction_failure_preserves_the_valid_decision ... ok
+[2m2026-12-08T02:10:39.286749Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m6 [3mruntime_id[0m[2m=[0m45d0 [3mremaining_tasks[0m[2m=[0m3
+[2m2026-12-08T02:10:39.287136Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime execution failed; tracked cleanup remains owned [3mcategory[0m[2m=[0m"owned_execution_failed" [3mlifecycle_id[0m[2m=[0m6 [3mruntime_id[0m[2m=[0m45d0 [3mtask[0m[2m=[0m"invocation-cleanup" [3mkind[0m[2m=[0mOperation
+[2m2026-12-08T02:10:39.287229Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime execution failed; tracked cleanup remains owned [3mcategory[0m[2m=[0m"owned_execution_failed" [3mlifecycle_id[0m[2m=[0m6 [3mruntime_id[0m[2m=[0m45d0 [3mtask[0m[2m=[0m"invocation-cleanup" [3mkind[0m[2m=[0mDestructionPanicked
+[2m2026-12-08T02:10:39.287373Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime rollback reported an execution failure [3mcategory[0m[2m=[0m"rollback_failed" [3mlifecycle_id[0m[2m=[0m6 [3merror[0m[2m=[0mruntime execution failed; owned cleanup completed and is quiescent
+test runtime::invocation_scope::tests::registered_cleanup_error_survives_observer_destruction_failure ... ok
+[2m2026-12-08T02:10:39.288521Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m7 [3mruntime_id[0m[2m=[0m278a [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.291951Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m8 [3mruntime_id[0m[2m=[0m76ec [3mremaining_tasks[0m[2m=[0m3
+[2m2026-12-08T02:10:39.292066Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime execution failed; tracked cleanup remains owned [3mcategory[0m[2m=[0m"owned_execution_failed" [3mlifecycle_id[0m[2m=[0m8 [3mruntime_id[0m[2m=[0m76ec [3mtask[0m[2m=[0m"invocation-cleanup" [3mkind[0m[2m=[0mOperation
+[2m2026-12-08T02:10:39.292148Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime execution failed; tracked cleanup remains owned [3mcategory[0m[2m=[0m"owned_execution_failed" [3mlifecycle_id[0m[2m=[0m8 [3mruntime_id[0m[2m=[0m76ec [3mtask[0m[2m=[0m"invocation-cleanup" [3mkind[0m[2m=[0mDestructionPanicked
+[2m2026-12-08T02:10:39.292219Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime rollback reported an execution failure [3mcategory[0m[2m=[0m"rollback_failed" [3mlifecycle_id[0m[2m=[0m8 [3merror[0m[2m=[0mruntime execution failed; owned cleanup completed and is quiescent
+test runtime::invocation_scope::tests::registered_cleanup_finalized_error_survives_observer_destruction_failure ... ok
+[2m2026-12-08T02:10:39.295457Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m9 [3mruntime_id[0m[2m=[0m0e0e [3mremaining_tasks[0m[2m=[0m3
+[2m2026-12-08T02:10:39.295560Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime execution failed; tracked cleanup remains owned [3mcategory[0m[2m=[0m"owned_execution_failed" [3mlifecycle_id[0m[2m=[0m9 [3mruntime_id[0m[2m=[0m0e0e [3mtask[0m[2m=[0m"invocation-cleanup" [3mkind[0m[2m=[0mDestructionPanicked
+[2m2026-12-08T02:10:39.295631Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime rollback reported an execution failure [3mcategory[0m[2m=[0m"rollback_failed" [3mlifecycle_id[0m[2m=[0m9 [3merror[0m[2m=[0mruntime execution failed; owned cleanup completed and is quiescent
+test runtime::invocation_scope::tests::registered_cleanup_finalized_success_survives_observer_destruction_failure ... ok
+test runtime::invocation_scope::tests::registered_cleanup_nested_ready_does_not_certify_the_outer_observer ... ok
+test runtime::invocation_scope::tests::registered_cleanup_poll_failure_retains_the_observer_without_repoll ... ok
+[2m2026-12-08T02:10:39.299254Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m10 [3mruntime_id[0m[2m=[0m6a98 [3mremaining_tasks[0m[2m=[0m3
+[2m2026-12-08T02:10:39.299353Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime execution failed; tracked cleanup remains owned [3mcategory[0m[2m=[0m"owned_execution_failed" [3mlifecycle_id[0m[2m=[0m10 [3mruntime_id[0m[2m=[0m6a98 [3mtask[0m[2m=[0m"invocation-cleanup" [3mkind[0m[2m=[0mDestructionPanicked
+[2m2026-12-08T02:10:39.299463Z[0m [31mERROR[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Runtime rollback reported an execution failure [3mcategory[0m[2m=[0m"rollback_failed" [3mlifecycle_id[0m[2m=[0m10 [3merror[0m[2m=[0mruntime execution failed; owned cleanup completed and is quiescent
+test runtime::invocation_scope::tests::registered_cleanup_success_survives_observer_destruction_failure ... ok
+test runtime::invocation_scope::tests::taking_turn_failures_preserves_finalization_and_pending_completion ... ok
+test runtime::replay_engine::tests::test_engine_creation ... ok
+[2m2026-12-08T02:10:39.300354Z[0m [33m WARN[0m [2mduroxide::runtime::state_helpers[0m[2m:[0m Ignoring duplicate StartOrchestration for an existing instance [3minstance[0m[2m=[0m"instance"
+[2m2026-12-08T02:10:39.300412Z[0m [33m WARN[0m [2mduroxide::runtime::state_helpers[0m[2m:[0m Ignoring duplicate StartOrchestration for an existing instance [3minstance[0m[2m=[0m"instance"
+test runtime::state_helpers::tests::can_start_precedes_duplicate_client_start_selection ... ok
+[2m2026-12-08T02:10:39.300561Z[0m [33m WARN[0m [2mduroxide::runtime::state_helpers[0m[2m:[0m Ignoring duplicate StartOrchestration for an existing instance [3minstance[0m[2m=[0m"instance"
+test runtime::state_helpers::tests::duplicate_client_start_does_not_replace_pinned_running_handler ... ok
+test runtime::state_helpers::tests::terminal_activity_cancellations_are_ordered ... ok
+test runtime::state_helpers::tests::test_full_history_iter ... ok
+test runtime::state_helpers::tests::test_full_history_len ... ok
+test runtime::state_helpers::tests::test_history_reader_completed ... ok
+test runtime::state_helpers::tests::test_history_reader_continued_as_new ... ok
+test runtime::state_helpers::tests::test_history_reader_failed ... ok
+test runtime::state_helpers::tests::test_history_reader_from_empty_history ... ok
+test runtime::state_helpers::tests::test_history_reader_from_started_only ... ok
+test runtime::state_helpers::tests::test_history_reader_with_parent ... ok
+test runtime::state_helpers::tests::test_is_full_history_empty ... ok
+test runtime::state_helpers::tests::test_workitem_reader_can_carry_forward_prepended ... ok
+test runtime::state_helpers::tests::test_workitem_reader_can_preserves_parent_link_from_work_item ... ok
+test runtime::state_helpers::tests::test_workitem_reader_can_without_parent_link_does_not_infer_from_history ... ok
+test runtime::state_helpers::tests::test_workitem_reader_completion_only ... ok
+[2m2026-12-08T02:10:39.302445Z[0m [33m WARN[0m [2mduroxide::runtime::state_helpers[0m[2m:[0m Duplicate Start/ContinueAsNew in batch - ignoring duplicate [3minstance[0m[2m=[0m"test-inst"
+test runtime::state_helpers::tests::test_workitem_reader_duplicate_start ... ok
+test runtime::state_helpers::tests::test_workitem_reader_empty_messages ... ok
+test runtime::state_helpers::tests::test_workitem_reader_with_can ... ok
+test runtime::state_helpers::tests::test_workitem_reader_with_start ... ok
+test runtime::test_hooks::lifecycle_tests::lifecycle_fault_is_one_shot_and_does_not_poison_hook_state ... ok
+test runtime::test_hooks::lifecycle_tests::lifecycle_gates_reject_replacement_and_reset_releases_waiters ... ok
+test runtime::test_hooks::lifecycle_tests::lifecycle_hooks_are_scoped_and_retirement_counts_all_roles ... ok
+test system_stats_tests::system_stats_json_format ... ok
+test system_stats_tests::system_stats_serialization_roundtrip ... ok
+[2m2026-12-08T02:10:39.314725Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m11 [3mruntime_id[0m[2m=[0mba71 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.340282Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m12 [3mruntime_id[0m[2m=[0me63f [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.366080Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m13 [3mruntime_id[0m[2m=[0m3481 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.395877Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m14 [3mruntime_id[0m[2m=[0m5702 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.423864Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m15 [3mruntime_id[0m[2m=[0m6232 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.450061Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m16 [3mruntime_id[0m[2m=[0mf47f [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.478179Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m17 [3mruntime_id[0m[2m=[0ma561 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.507910Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m18 [3mruntime_id[0m[2m=[0md1c7 [3mremaining_tasks[0m[2m=[0m3
+[2m2026-12-08T02:10:39.534156Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m19 [3mruntime_id[0m[2m=[0ma1d2 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.560402Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m20 [3mruntime_id[0m[2m=[0m3164 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.587882Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m21 [3mruntime_id[0m[2m=[0mfb33 [3mremaining_tasks[0m[2m=[0m4
+[2m2026-12-08T02:10:39.616213Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m22 [3mruntime_id[0m[2m=[0m4ed5 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.642401Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m23 [3mruntime_id[0m[2m=[0mb439 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.668038Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m24 [3mruntime_id[0m[2m=[0m12ae [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.694437Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m25 [3mruntime_id[0m[2m=[0m26f8 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.719249Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m26 [3mruntime_id[0m[2m=[0m7ec8 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.747887Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m27 [3mruntime_id[0m[2m=[0m5901 [3mremaining_tasks[0m[2m=[0m4
+[2m2026-12-08T02:10:39.773763Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m28 [3mruntime_id[0m[2m=[0m07fd [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.805096Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m29 [3mruntime_id[0m[2m=[0m106e [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.831123Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m30 [3mruntime_id[0m[2m=[0m3c74 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.857065Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m31 [3mruntime_id[0m[2m=[0mcc36 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.883255Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m32 [3mruntime_id[0m[2m=[0m93ad [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.911889Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m33 [3mruntime_id[0m[2m=[0mce2b [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.941805Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m34 [3mruntime_id[0m[2m=[0m6fd5 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.967666Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m35 [3mruntime_id[0m[2m=[0mfa68 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:39.993637Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m36 [3mruntime_id[0m[2m=[0mcf84 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.021606Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m37 [3mruntime_id[0m[2m=[0m61a1 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.049773Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m38 [3mruntime_id[0m[2m=[0maa8b [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.075285Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m39 [3mruntime_id[0m[2m=[0me93d [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.101628Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m40 [3mruntime_id[0m[2m=[0m106e [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.127758Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m41 [3mruntime_id[0m[2m=[0mad0e [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.157609Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m42 [3mruntime_id[0m[2m=[0mf990 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.184414Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m43 [3mruntime_id[0m[2m=[0m8cd3 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.210527Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m44 [3mruntime_id[0m[2m=[0m05c3 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.238882Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m45 [3mruntime_id[0m[2m=[0m4efd [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.264839Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m46 [3mruntime_id[0m[2m=[0m9e94 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.291081Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m47 [3mruntime_id[0m[2m=[0mc5f1 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.317361Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m48 [3mruntime_id[0m[2m=[0m722d [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.347894Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m49 [3mruntime_id[0m[2m=[0m390d [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.374140Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m50 [3mruntime_id[0m[2m=[0m95a5 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.411890Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m51 [3mruntime_id[0m[2m=[0m4f67 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.439855Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m52 [3mruntime_id[0m[2m=[0m1715 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.465828Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m53 [3mruntime_id[0m[2m=[0m6d86 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.492475Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m54 [3mruntime_id[0m[2m=[0mb0d1 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.519486Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m55 [3mruntime_id[0m[2m=[0mdcfb [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.546388Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m56 [3mruntime_id[0m[2m=[0md08f [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.572382Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m57 [3mruntime_id[0m[2m=[0md8fe [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.598304Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m58 [3mruntime_id[0m[2m=[0m48fe [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.624385Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m59 [3mruntime_id[0m[2m=[0m68de [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.653546Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m60 [3mruntime_id[0m[2m=[0m54f1 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.678243Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m61 [3mruntime_id[0m[2m=[0m8e01 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.705595Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m62 [3mruntime_id[0m[2m=[0mc40a [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.730987Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m63 [3mruntime_id[0m[2m=[0m62c0 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.758417Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m64 [3mruntime_id[0m[2m=[0m381a [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.784986Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m65 [3mruntime_id[0m[2m=[0m00a1 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.814259Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m66 [3mruntime_id[0m[2m=[0mab93 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.842362Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m67 [3mruntime_id[0m[2m=[0mcf78 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.868282Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m68 [3mruntime_id[0m[2m=[0mf9d6 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.895934Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m69 [3mruntime_id[0m[2m=[0m1606 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.922152Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m70 [3mruntime_id[0m[2m=[0mdbe7 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.949735Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m71 [3mruntime_id[0m[2m=[0mb993 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:40.975891Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m72 [3mruntime_id[0m[2m=[0m9f70 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.005752Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m73 [3mruntime_id[0m[2m=[0m3e1a [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.032110Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m74 [3mruntime_id[0m[2m=[0m5a90 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.057941Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m75 [3mruntime_id[0m[2m=[0ma9e3 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.085969Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m76 [3mruntime_id[0m[2m=[0ma3c3 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.115881Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m77 [3mruntime_id[0m[2m=[0m757b [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.141712Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m78 [3mruntime_id[0m[2m=[0mf07e [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.169500Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m79 [3mruntime_id[0m[2m=[0mb3c2 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.197738Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m80 [3mruntime_id[0m[2m=[0maef4 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.223869Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m81 [3mruntime_id[0m[2m=[0m02bf [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.254282Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m82 [3mruntime_id[0m[2m=[0m6ddf [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.280215Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m83 [3mruntime_id[0m[2m=[0m9226 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.306375Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m84 [3mruntime_id[0m[2m=[0m84de [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.334185Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m85 [3mruntime_id[0m[2m=[0m7ab4 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.362112Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m86 [3mruntime_id[0m[2m=[0m09b6 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.390461Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m87 [3mruntime_id[0m[2m=[0mec0b [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.420048Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m88 [3mruntime_id[0m[2m=[0m7053 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.446322Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m89 [3mruntime_id[0m[2m=[0m03ed [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.472019Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m90 [3mruntime_id[0m[2m=[0me2d4 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.499942Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m91 [3mruntime_id[0m[2m=[0mb172 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.525601Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m92 [3mruntime_id[0m[2m=[0mf58f [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.553405Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m93 [3mruntime_id[0m[2m=[0mcff7 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.582007Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m94 [3mruntime_id[0m[2m=[0ma801 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.610315Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m95 [3mruntime_id[0m[2m=[0m51b4 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.638060Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m96 [3mruntime_id[0m[2m=[0m8dbe [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.665541Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m97 [3mruntime_id[0m[2m=[0m77a0 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.691792Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m98 [3mruntime_id[0m[2m=[0m19d7 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.723893Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m99 [3mruntime_id[0m[2m=[0m2897 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.749733Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m100 [3mruntime_id[0m[2m=[0m58cf [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.775921Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m101 [3mruntime_id[0m[2m=[0m1e12 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.802253Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m102 [3mruntime_id[0m[2m=[0m9684 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.828225Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m103 [3mruntime_id[0m[2m=[0m24ad [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.857650Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m104 [3mruntime_id[0m[2m=[0m58f7 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.883870Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m105 [3mruntime_id[0m[2m=[0m745f [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.909577Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m106 [3mruntime_id[0m[2m=[0m7a7c [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.935075Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m107 [3mruntime_id[0m[2m=[0mb414 [3mremaining_tasks[0m[2m=[0m5
+[2m2026-12-08T02:10:41.965623Z[0m [33m WARN[0m [2mduroxide::runtime::lifecycle[0m[2m:[0m Aborting dispatchers and waiting for task cleanup [3mcategory[0m[2m=[0m"shutdown_forced" [3mlifecycle_id[0m[2m=[0m108 [3mruntime_id[0m[2m=[0m80a1 [3mremaining_tasks[0m[2m=[0m5
+test runtime::dispatchers::worker::tests::panic_compatibility::dropped_observer_cannot_publish_cleanup_before_destructor_returns ... ok
+
+test result: ok. 116 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.02s
+

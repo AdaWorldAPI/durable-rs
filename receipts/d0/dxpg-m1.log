@@ -1,0 +1,24 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running tests/postgres_provider_test.rs (target/debug/deps/postgres_provider_test-664ca5ef32190fd1)
+
+running 17 tests
+test atomicity_tests::test_ack_work_item_duplicate_rejected ... ok
+test atomicity_tests::test_atomicity_failure_rollback ... ok
+test atomicity_tests::test_concurrent_ack_prevention ... ok
+test atomicity_tests::test_multi_operation_atomic_ack ... ok
+test error_handling_tests::test_corrupted_serialization_data ... ok
+test error_handling_tests::test_duplicate_event_id_rejection ... ok
+test error_handling_tests::test_invalid_lock_token_on_ack ... ok
+test atomicity_tests::test_lock_released_only_on_successful_ack ... ok
+test error_handling_tests::test_missing_instance_metadata ... ok
+test error_handling_tests::test_read_corrupted_history_returns_error ... ok
+test error_handling_tests::test_read_with_execution_corrupted_history_returns_error ... ok
+test instance_creation_tests::test_instance_creation_via_metadata ... ok
+test error_handling_tests::test_lock_expiration_during_ack ... ok
+test instance_creation_tests::test_no_instance_creation_on_enqueue ... ok
+test instance_creation_tests::test_null_version_handling ... ok
+test instance_creation_tests::test_sub_orchestration_instance_creation ... ok
+test queue_semantics_tests::test_worker_ack_atomicity ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 217 filtered out; finished in 31.49s
+

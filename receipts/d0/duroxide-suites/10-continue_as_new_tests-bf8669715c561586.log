@@ -1,0 +1,28 @@
+
+running 7 tests
+[2m2026-12-08T02:10:26.033840Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m first exec -> continue [3minstance_id[0m[2m=[0minst-can-evt [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mEvtCAN [3morchestration_version[0m[2m=[0m1.0.0
+[2m2026-12-08T02:10:26.036404Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m second exec -> subscribe and wait [3minstance_id[0m[2m=[0minst-can-evt [3mexecution_id[0m[2m=[0m2 [3morchestration_name[0m[2m=[0mEvtCAN [3morchestration_version[0m[2m=[0m1.0.0
+[2m2026-12-08T02:10:26.130414Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m first exec -> continue [3minstance_id[0m[2m=[0minst-can-evt-drop [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mEvtDropThenProcess [3morchestration_version[0m[2m=[0m1.0.0
+[2m2026-12-08T02:10:26.134390Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m second exec -> subscribe and wait [3minstance_id[0m[2m=[0minst-can-evt-drop [3mexecution_id[0m[2m=[0m2 [3morchestration_name[0m[2m=[0mEvtDropThenProcess [3morchestration_version[0m[2m=[0m1.0.0
+test continue_as_new_event_routes_to_latest ... ok
+[2m2026-12-08T02:10:26.214810Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m counter exec n=0 -> continue as new [3minstance_id[0m[2m=[0minst-can-1 [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mCounter [3morchestration_version[0m[2m=[0m1.0.0
+[2m2026-12-08T02:10:26.218587Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m counter exec n=1 -> continue as new [3minstance_id[0m[2m=[0minst-can-1 [3mexecution_id[0m[2m=[0m2 [3morchestration_name[0m[2m=[0mCounter [3morchestration_version[0m[2m=[0m1.0.0
+[2m2026-12-08T02:10:26.220495Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m counter exec n=2 -> complete [3minstance_id[0m[2m=[0minst-can-1 [3mexecution_id[0m[2m=[0m3 [3morchestration_name[0m[2m=[0mCounter [3morchestration_version[0m[2m=[0m1.0.0
+test continue_as_new_multiexec ... ok
+[2m2026-12-08T02:10:26.233588Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0minst-can-evt-drop [3mevent_name[0m[2m=[0mGo
+[2m2026-12-08T02:10:26.337284Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0minst-can-evt-drop [3mevent_name[0m[2m=[0mGo
+test continue_as_new_without_await ... ok
+[2m2026-12-08T02:10:26.425418Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m subscribe after a short delay [3minstance_id[0m[2m=[0minst-drop-retry [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mEvtDropRetry [3morchestration_version[0m[2m=[0m1.0.0
+[2m2026-12-08T02:10:26.440068Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0minst-can-evt-drop [3mevent_name[0m[2m=[0mGo
+test continue_as_new_event_drop_then_process ... ok
+[2m2026-12-08T02:10:26.522924Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0minst-drop-retry [3mevent_name[0m[2m=[0mData
+[2m2026-12-08T02:10:26.527854Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0minst-drop-retry [3mevent_name[0m[2m=[0mData
+[2m2026-12-08T02:10:26.625097Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m completion from different execution [3minstance[0m[2m=[0minst-future
+test future_execution_completions_are_ignored ... ok
+[2m2026-12-08T02:10:26.942049Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m completion from different execution [3minstance[0m[2m=[0minst-exec-test
+test old_execution_completions_are_ignored ... ok
+[2m2026-12-08T02:10:27.031360Z[0m [33m WARN[0m [2mduroxide::runtime::replay_engine[0m[2m:[0m skipping ExternalEvent delivery: no pending subscription slot (event remains in history for audit) [3minstance[0m[2m=[0minst-drop-retry [3mevent_name[0m[2m=[0mData
+test event_drop_then_retry_after_subscribe ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.09s
+

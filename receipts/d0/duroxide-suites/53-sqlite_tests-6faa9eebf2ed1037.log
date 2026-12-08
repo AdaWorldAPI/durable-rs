@@ -1,0 +1,22 @@
+
+running 17 tests
+test test_execution_status_completed ... ok
+test test_execution_output_captured_on_continue_as_new ... ok
+test test_execution_status_running ... ok
+test test_execution_status_failed ... ok
+test test_instrumented_provider_error_paths ... ok
+test test_instrumented_provider_management_passthrough ... ok
+test test_instrumented_provider_semantic_equivalence ... ok
+test test_sqlite_basic_persistence ... ok
+test test_sqlite_file_concurrent_access ... ok
+test test_sqlite_provider_basic ... ok
+test test_sqlite_provider_timer_queue ... ok
+test test_sqlite_provider_transactional ... ok
+test test_sqlite_orchestration_fetch_and_ack_wait_for_writer ... ok
+test test_sqlite_prune_and_delete_wait_for_writer ... ok
+test test_worker_ready_index_on_file_backed_create_and_upgrade ... ok
+test test_sqlite_worker_fetch_waits_for_writer_and_cancellation_releases_transaction ... ok
+test timer_recovery_after_crash_before_fire ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.13s
+

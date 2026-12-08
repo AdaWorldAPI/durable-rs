@@ -1,0 +1,8 @@
+
+running 3 tests
+test concurrent_orchestrations_different_activities_fs ... ok
+test concurrent_orchestrations_same_activities_fs ... ok
+test single_orchestration_with_join_test ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+

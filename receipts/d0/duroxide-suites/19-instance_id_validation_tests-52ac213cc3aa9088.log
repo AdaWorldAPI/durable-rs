@@ -1,0 +1,23 @@
+
+running 13 tests
+test rejected_explicit_id_writes_no_scheduling_event ... ok
+[2m2026-12-08T02:11:04.560884Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mdp [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mParent [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-1-96b0 [3mhistory_events[0m[2m=[0m2 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"orchestration panicked: detached orchestration instance id 'victim::sub::2' uses the reserved sub-orchestration marker 'sub::'; root instance ids must not start with it or contain '::sub::'"
+test schedule_orchestration_accepts_normal_id ... ok
+[2m2026-12-08T02:11:04.854748Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mdp [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mParent [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-1-1d16 [3mhistory_events[0m[2m=[0m2 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"orchestration panicked: detached orchestration instance id 'sub::squatter' uses the reserved sub-orchestration marker 'sub::'; root instance ids must not start with it or contain '::sub::'"
+test schedule_orchestration_rejects_reserved_infix ... ok
+test start_orchestration_accepts_non_reserved_double_colon ... ok
+test start_orchestration_accepts_normal_id ... ok
+test start_orchestration_rejects_reserved_infix ... ok
+test start_orchestration_rejects_reserved_prefix ... ok
+test start_orchestration_versioned_rejects_reserved_infix ... ok
+[2m2026-12-08T02:11:04.987246Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mpv [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mParent [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-1-091c [3mhistory_events[0m[2m=[0m2 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"rejected:sub-orchestration instance id 'sub::v' starts with the reserved marker 'sub::', which the runtime uses to mark auto-generated child ids; use an id that does not begin with it"
+test sub_orchestration_versioned_with_id_rejects_leading_reserved_marker ... ok
+test schedule_orchestration_rejects_reserved_prefix ... ok
+[2m2026-12-08T02:11:05.168370Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mp [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mParent [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-1-869a [3mhistory_events[0m[2m=[0m2 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"rejected:sub-orchestration instance id 'sub::my-child' starts with the reserved marker 'sub::', which the runtime uses to mark auto-generated child ids; use an id that does not begin with it"
+test sub_orchestration_with_id_rejects_leading_reserved_marker ... ok
+[2m2026-12-08T02:11:05.181076Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mp [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mParent [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-2cd7 [3mhistory_events[0m[2m=[0m2 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"rejected:sub-orchestration instance id 'sub::pending_99' starts with the reserved marker 'sub::', which the runtime uses to mark auto-generated child ids; use an id that does not begin with it"
+test sub_orchestration_with_id_rejects_pending_placeholder_prefix ... ok
+test sub_orchestration_with_id_allows_reserved_marker_infix ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+

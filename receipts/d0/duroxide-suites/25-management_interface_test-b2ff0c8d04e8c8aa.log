@@ -1,0 +1,30 @@
+
+running 21 tests
+test client_get_orchestration_stats_nonexistent ... ok
+test client_get_orchestration_stats_after_completion ... ok
+test client_orchestration_stats_kv_metrics_accuracy ... ok
+test client_orchestration_stats_after_continue_as_new ... ok
+test client_orchestration_stats_large_kv_values ... ok
+test client_orchestration_stats_no_carry_forward ... ok
+test test_capability_discovery ... ok
+test client_orchestration_stats_large_history_size ... ok
+test test_error_handling ... ok
+test test_execution_info ... ok
+test test_complex_workflow_management ... ok
+test test_instance_discovery ... ok
+[2m2026-12-08T02:11:34.852473Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Activity failed (application error) [3minstance_id[0m[2m=[0minst-failed [3mexecution_id[0m[2m=[0m1 [3mactivity_name[0m[2m=[0mFailActivity [3mactivity_id[0m[2m=[0m2 [3mworker_id[0m[2m=[0mwork-1-2839 [3mactivity_tag[0m[2m=[0mNone [3moutcome[0m[2m=[0m"app_error" [3mduration_ms[0m[2m=[0m0 [3merror[0m[2m=[0mIntentional failure
+[2m2026-12-08T02:11:34.861068Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0minst-failed [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mFailed [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-2839 [3mhistory_events[0m[2m=[0m4 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"Intentional failure"
+test test_instance_info ... ok
+test test_management_features_with_workflow ... ok
+test test_management_get_instance_tree ... ok
+test test_management_read_execution_specific ... ok
+test test_management_unknown_instance_errors ... ok
+test test_multi_execution_support ... ok
+test test_management_all_status_types ... ok
+[2m2026-12-08T02:11:36.877099Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Activity failed (application error) [3minstance_id[0m[2m=[0mfailure-1 [3mexecution_id[0m[2m=[0m1 [3mactivity_name[0m[2m=[0mFailingActivity [3mactivity_id[0m[2m=[0m2 [3mworker_id[0m[2m=[0mwork-0-262b [3mactivity_tag[0m[2m=[0mNone [3moutcome[0m[2m=[0m"app_error" [3mduration_ms[0m[2m=[0m0 [3merror[0m[2m=[0mIntentional failure
+[2m2026-12-08T02:11:36.881413Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mfailure-1 [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mFailureOrchestration [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-262b [3mhistory_events[0m[2m=[0m4 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"Intentional failure"
+test test_queue_depths ... ok
+test test_system_metrics ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.98s
+

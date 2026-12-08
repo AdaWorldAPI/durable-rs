@@ -1,0 +1,27 @@
+
+running 22 tests
+test test_ephemeral_session_still_works ... ok
+test test_fan_out_multiple_per_session_mixed ... ok
+test test_ephemeral_same_session_serialized ... ok
+test test_max_sessions_per_runtime_enforced ... ok
+test test_mixed_session_and_regular_activities ... ok
+test test_multi_worker_complex_orchestration ... ok
+test test_multi_worker_heterogeneous_config ... ok
+test test_multiple_sessions_in_orchestration ... ok
+test test_session_activity_basic_e2e ... ok
+test test_session_activity_typed ... ok
+test test_same_session_shares_one_slot ... ok
+test test_session_continue_as_new_versioned_upgrade ... ok
+test test_session_fan_out_fan_in ... ok
+test test_session_fan_out_mixed_with_regular ... ok
+test test_session_cap_blocks_then_unblocks ... ok
+test test_session_idle_timeout_must_exceed_worker_renewal_interval - should panic ... ok
+test test_session_id_visible_in_activity_context ... ok
+test test_session_survives_continue_as_new ... ok
+test test_session_with_worker_node_id_activity_context_has_session_id ... ok
+test test_session_worker_node_id_multiple_sessions_parallel ... ok
+test test_session_with_worker_node_id_completes ... ok
+test test_two_slots_serve_same_session_concurrently ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.34s
+

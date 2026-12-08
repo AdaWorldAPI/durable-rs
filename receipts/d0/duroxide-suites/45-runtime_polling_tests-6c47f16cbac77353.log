@@ -1,0 +1,8 @@
+
+running 3 tests
+test provider_return_gate_counts_io_until_actual_return ... ok
+test provider_commit_and_return_gates_do_not_cancel_committed_io ... ok
+test records_controlled_ten_second_polling_windows ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.02s
+

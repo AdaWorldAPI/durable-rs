@@ -1,0 +1,9 @@
+
+running 4 tests
+test prop_event_ids_monotonic ... ok
+test prop_activity_lifecycle ... ok
+test prop_single_terminal_state ... ok
+test prop_history_event_count_bounds ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.63s
+

@@ -1,0 +1,23 @@
+🚀 Running delay example...
+[2m2026-12-08T02:19:57.604092Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m Starting delay example orchestration [3minstance_id[0m[2m=[0mdelay-1796696397594 [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mDelayExample [3morchestration_version[0m[2m=[0m1.0.0
+[2m2026-12-08T02:19:57.604224Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m Waiting 2 seconds... [3minstance_id[0m[2m=[0mdelay-1796696397594 [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mDelayExample [3morchestration_version[0m[2m=[0m1.0.0
+[2m2026-12-08T02:19:59.619386Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m Timer fired! Processing data... [3minstance_id[0m[2m=[0mdelay-1796696397594 [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mDelayExample [3morchestration_version[0m[2m=[0m1.0.0
+Processing data: test data
+[2m2026-12-08T02:19:59.723224Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m Processing complete! [3minstance_id[0m[2m=[0mdelay-1796696397594 [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mDelayExample [3morchestration_version[0m[2m=[0m1.0.0
+✅ Delay example completed: Delayed result: Processed: test data
+
+🚀 Running timeout example...
+[2m2026-12-08T02:19:59.827363Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m Starting timeout example orchestration [3minstance_id[0m[2m=[0mtimeout-1796696399788 [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mTimeoutExample [3morchestration_version[0m[2m=[0m1.0.0
+[2m2026-12-08T02:19:59.827515Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m Racing work against timeout... [3minstance_id[0m[2m=[0mtimeout-1796696399788 [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mTimeoutExample [3morchestration_version[0m[2m=[0m1.0.0
+Starting slow operation: test data
+Slow operation completed
+[2m2026-12-08T02:20:00.025696Z[0m [32m INFO[0m [2mduroxide::activity[0m[2m:[0m Slow operation complete inside activity [3minstance_id[0m[2m=[0mtimeout-1796696399788 [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mTimeoutExample [3morchestration_version[0m[2m=[0m1.0.0 [3mactivity_name[0m[2m=[0mSlowOperation [3mactivity_id[0m[2m=[0m2 [3mworker_id[0m[2m=[0mwork-0-14f1
+[2m2026-12-08T02:20:00.031865Z[0m [32m INFO[0m [2mduroxide::orchestration[0m[2m:[0m Work completed within timeout [3minstance_id[0m[2m=[0mtimeout-1796696399788 [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mTimeoutExample [3morchestration_version[0m[2m=[0m1.0.0
+✅ Timeout example completed: Success: Slow result: test data
+
+📚 Key Takeaways:
+✅ Use ctx.schedule_timer(duration).await for orchestration delays
+✅ Use ctx.schedule_activity(name, input).await for work
+✅ Use ctx.select2(work, timeout) for timeout patterns
+✅ Activities can use tokio::time::sleep(), HTTP calls, database queries, etc.
+❌ Never use non-deterministic operations in orchestrations

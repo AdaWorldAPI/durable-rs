@@ -1,0 +1,12 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running tests/postgres_provider_test.rs (target/debug/deps/postgres_provider_test-664ca5ef32190fd1)
+
+running 5 tests
+test long_polling_tests::test_fetch_respects_timeout_upper_bound ... ok
+test long_polling_tests::test_short_poll_returns_immediately ... ok
+test long_polling_tests::test_short_poll_work_item_returns_immediately ... ok
+test race_replay_tests::test_continue_as_new_transition_delivery_legacy_stamp ... ok
+test race_replay_tests::test_continue_as_new_transition_delivery_new_stamp ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 229 filtered out; finished in 20.61s
+

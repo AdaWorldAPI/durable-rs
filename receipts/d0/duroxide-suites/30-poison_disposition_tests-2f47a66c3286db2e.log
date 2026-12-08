@@ -1,0 +1,23 @@
+
+running 18 tests
+test exhausted_poison_ack_retries_are_counted_once_before_redelivery ... ok
+test corrupted_history_poison_disposition_recovers_on_redelivery_with_a_fresh_lease ... ok
+test failed_corrupted_history_poison_disposition_is_not_counted_as_poisoned ... ok
+test lost_corrupted_history_poison_ack_response_does_not_prove_the_disposition_was_uncommitted ... ok
+test lost_poison_ack_response_does_not_prove_the_disposition_was_uncommitted ... ok
+test metrics_snapshot_struct_literal_remains_compatible ... ok
+test poison_acknowledgement_counters_are_exported ... ok
+test failed_poison_disposition_is_not_counted_as_poisoned ... ok
+test propagated_activity_poison_ack_failure_does_not_count_infrastructure_fallback ... ok
+test propagated_activity_poison_ack_is_counted_once ... ok
+test propagated_activity_poison_lost_ack_response_is_counted_as_unconfirmed ... ok
+test propagated_child_poison_ack_failure_does_not_count_infrastructure_fallback ... ok
+test propagated_child_poison_ack_is_counted_once ... ok
+test propagated_child_poison_lost_ack_response_is_counted_as_unconfirmed ... ok
+test retryable_poison_ack_error_followed_by_success_is_counted_once ... ok
+test successful_corrupted_history_poison_disposition_is_counted_once ... ok
+test successful_poison_disposition_is_counted_once ... ok
+test poison_disposition_recovers_on_redelivery_with_a_fresh_lease ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.11s
+

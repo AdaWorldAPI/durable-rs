@@ -1,0 +1,25 @@
+
+running 15 tests
+[2m2026-12-08T02:10:27.235778Z[0m [31mERROR[0m [2mduroxide::runtime[0m[2m:[0m Custom status exceeds size limit, failing orchestration [3minstance_id[0m[2m=[0mcs-oversize [3mexecution_id[0m[2m=[0m1 [3mcustom_status_bytes[0m[2m=[0m262145 [3mmax_bytes[0m[2m=[0m262144
+[2m2026-12-08T02:10:27.235989Z[0m [31mERROR[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (unknown error type) [3minstance_id[0m[2m=[0mcs-oversize [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mOversizedStatus [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-c677 [3mhistory_events[0m[2m=[0m4 [3merror_type[0m[2m=[0munknown [3merror[0m[2m=[0m"Custom status size (262145 bytes) exceeds limit (262144 bytes)"
+test custom_status_at_size_limit_succeeds ... ok
+test custom_status_exceeding_size_limit_fails_orchestration ... ok
+test custom_status_get_reflects_set_across_turns ... ok
+test custom_status_get_reflects_carry_forward_after_can ... ok
+test custom_status_last_write_wins ... ok
+test custom_status_none_when_not_set ... ok
+test custom_status_persists_across_continue_as_new ... ok
+test custom_status_reset_across_continue_as_new ... ok
+test custom_status_persists_across_turns ... ok
+test custom_status_set_visible_on_completion ... ok
+test custom_status_reset_clears_to_none ... ok
+test custom_status_updated_in_later_turn ... ok
+[2m2026-12-08T02:10:28.349470Z[0m [31mERROR[0m [2mduroxide::runtime[0m[2m:[0m Custom status exceeds size limit, failing orchestration [3minstance_id[0m[2m=[0mcs-above [3mexecution_id[0m[2m=[0m1 [3mcustom_status_bytes[0m[2m=[0m262145 [3mmax_bytes[0m[2m=[0m262144
+[2m2026-12-08T02:10:28.349595Z[0m [31mERROR[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (unknown error type) [3minstance_id[0m[2m=[0mcs-above [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mAboveLimit [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-1-c721 [3mhistory_events[0m[2m=[0m4 [3merror_type[0m[2m=[0munknown [3merror[0m[2m=[0m"Custom status size (262145 bytes) exceeds limit (262144 bytes)"
+test custom_status_size_limit_precise_boundary ... ok
+[2m2026-12-08T02:10:28.472222Z[0m [33m WARN[0m [2mduroxide::runtime[0m[2m:[0m Orchestration failed (application error) [3minstance_id[0m[2m=[0mcs-fail [3mexecution_id[0m[2m=[0m1 [3morchestration_name[0m[2m=[0mFailWithStatus [3morchestration_version[0m[2m=[0m1.0.0 [3mworker_id[0m[2m=[0morch-0-e573 [3mhistory_events[0m[2m=[0m3 [3merror_type[0m[2m=[0mapplication [3merror[0m[2m=[0m"boom"
+test custom_status_visible_on_failure ... ok
+test custom_status_version_increments ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s
+
