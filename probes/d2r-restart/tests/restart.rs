@@ -1361,6 +1361,52 @@ fn a3_discarded_source_rows_resolve_older_data_silently() {
     assert!(after.contains("matches_key=false"), "{after}");
 }
 
+/// Removes old Lance versions (manifests and transaction files) and then
+/// compacts the fragments: the two physical maintenance actions Lance has.
+/// Probe dataset only.
+async fn clean_and_compact(path: &std::path::Path, versions: Vec<u64>) -> (u64, usize) {
+    let mut ds = lance::dataset::Dataset::open(path.to_str().unwrap())
+        .await
+        .unwrap();
+    let policy = lance::dataset::cleanup::CleanupPolicyBuilder::default()
+        .versions(versions)
+        .unwrap()
+        .build();
+    let removed = ds.cleanup_with_policy(policy).await.unwrap().old_versions;
+    let m = lance::dataset::optimize::compact_files(
+        &mut ds,
+        lance::dataset::optimize::CompactionOptions::default(),
+        None,
+    )
+    .await
+    .unwrap();
+    (removed, m.fragments_removed)
+}
+
+/// A4 (physical residency vs historical resolvability). FAILS IF removing
+/// old Lance versions and compacting the fragments changes what a bounded
+/// restore through cycle 1 resolves. The cycle store keeps every cycle's
+/// rows at the head, so history does not live in old manifests.
+#[test]
+fn a4_version_cleanup_and_compaction_do_not_change_a_bounded_restore() {
+    let dir = workdir("a4");
+    let w1 = spawn("phase_write", &dir, &[]);
+    let w2 = spawn("phase_extend", &dir, &[]);
+    let before = pinned(&dir, &w1.body, Some("1"));
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let (removed, compacted) = rt.block_on(clean_and_compact(&dir.join("m1.lance"), vec![1]));
+    let after_v1 = pinned(&dir, &w1.body, Some("1"));
+    let after_v2 = pinned(&dir, &w2.body, None);
+    println!("A4 removed {removed} old versions, compacted {compacted} fragments");
+    println!("A4 v1 through 1 before: {before}");
+    println!("A4 v1 through 1 after:  {after_v1}");
+    println!("A4 v2 at head after:    {after_v2}");
+    assert!(removed > 0, "the fixture must remove a version");
+    assert_eq!(before, after_v1);
+    assert!(after_v1.contains("matches_key=true"), "{after_v1}");
+    assert!(after_v2.contains("matches_key=true"), "{after_v2}");
+}
+
 /// Artifact casts for one cycle: `n` rows of owner 42, payload byte `fill`.
 fn casts(cycle: u64, n: u64, fill: u8) -> Vec<SweepSlot> {
     (0..n)

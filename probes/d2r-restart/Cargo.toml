@@ -25,6 +25,10 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"
 # a direct Lance handle to delete probe-dataset rows (A3, retention loss).
 lance-graph-planner = { path = "../../../lance-graph/crates/lance-graph-planner" }
 lance = { version = "15.*", default-features = false }
+# D2-R10 authority reader: walks Lance version history in a fresh process.
+arrow-array = "59"
+arrow-schema = "59"
+futures = "0.3"
 
 [features]
 # Ablation passthrough: dt64-lance stops writing the lane width, so the i32
