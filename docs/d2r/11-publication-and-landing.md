@@ -29,6 +29,7 @@ Every run used `cargo test --locked`. The exact resolution is in `receipts/d2r11
 | `disable-cas-prereconcile.log` | `cas` without its first reconciliation: P5 red |
 | `disable-key-assertion.log` | `assert` without `AssertUniqueKeys`: P1–P5 red |
 | `disable-primary-key.log` | `merge` without the declared key: P1–P5 and P7 red |
+| `disable-cas-checkout-first.log` | `cas` checking out its base before reconciling: P7b red (c2 reads `BaseGone`, not `Reconciled`) |
 | `disable-q4-hold-after-seal.log` | Q4 with the abandoned claim sealed before the kill: red |
 | `publish-modes-undeclared-key.log` | the first P run, before the key was declared: `merge` inserts duplicates under a race |
 | `Cargo.lock.resolved` | the resolution behind every run above |

@@ -1,0 +1,38 @@
+warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
+   Compiling d2r-restart v0.0.0 (/home/user/durable-rs/probes/d2r-restart)
+    Finished `test` profile [unoptimized] target(s) in 5.19s
+     Running tests/publish_modes.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/3ffb793818a681f8/out/publish_modes-3ffb793818a681f8)
+
+running 1 test
+test p7b_redelivery_after_its_own_base_is_retired ... P7b strict  WAL: removed=2 | c2:BaseGone(base1),c4:BaseGone(base1)
+P7b strict  store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+P7b cas     WAL: removed=2 | c2:BaseGone(base1),c4:BaseGone(base1)
+P7b cas     store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+P7b assert  WAL: removed=2 | c2:BaseGone(base1),c4:BaseGone(base1)
+P7b assert  store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+P7b merge   WAL: removed=2 | c2:BaseGone(base1),c4:BaseGone(base1)
+P7b merge   store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+
+thread 'p7b_redelivery_after_its_own_base_is_retired' (18736) panicked at tests/publish_modes.rs:771:5:
+assertion `left == right` failed
+  left: "removed=2 | c2:BaseGone(base1),c4:BaseGone(base1)"
+ right: "removed=2 | c2:Reconciled(head3),c4:BaseGone(base1)"
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::assert_failed_inner
+   3: core::panicking::assert_failed::<alloc::string::String, &str>
+   4: publish_modes::p7b_redelivery_after_its_own_base_is_retired
+   5: publish_modes::p7b_redelivery_after_its_own_base_is_retired::{closure#0}
+   6: <publish_modes::p7b_redelivery_after_its_own_base_is_retired::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+
+failures:
+
+failures:
+    p7b_redelivery_after_its_own_base_is_retired
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.98s
+
+error: test failed, to rerun pass `--test publish_modes`
