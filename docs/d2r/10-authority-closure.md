@@ -20,8 +20,8 @@ Receipts in `receipts/d2r10/`:
 
 | file | content |
 |---|---|
-| `run.log` | 34 passed: `authority` 8, `idempotent_append` 7, `restart` 19 |
-| `disable-base.log` | candidate 1 with its base+1 half removed: C7 and C8 red |
+| `run.log` | 36 passed: `authority` 10, `idempotent_append` 7, `restart` 19 |
+| `disable-base.log` | candidate 1 with its base+1 half removed: C7, C8 and C10 red |
 | `disable-first.log` | candidate 1 with its first-per-cycle half removed: all green (see §3.3) |
 | `disable-idempotency.log` | candidate 2 without the idempotency property: I1, I2, I3, I5, I6 red |
 | `lance-commit-audit.md` | the source map behind §3.1 |
@@ -80,13 +80,20 @@ A past decision is reproducible iff every input is either immutable or read as o
 | Permit version | ABSENT |
 | MUL verdict; decision time (HLC) | ABSENT |
 
-**Verdict: historical admission is NOT re-derivable today** (IN SOURCE). It does not need persisting either. Re-derivation becomes possible by binding three things to the execution identity:
+**Verdict: historical admission is NOT re-derivable today** (IN SOURCE). It does not need persisting either, but the decision tuple is larger than three bindings. Three are **necessary** for any gate:
 
 - the principal;
-- the grant-table revision the gate read;
+- the grant-table revision the gate read (group→role **and** role→class; the second is not versioned today);
 - the guard's source revision.
 
-Each of these is a revision number of a table that is already versioned, or can be. None is a stored decision. This keeps the D2-R9 G5 ruling: prefer re-derivation over persistence.
+They are **not sufficient** on their own. The complete tuple for `commit_via` also needs every other ABSENT row in the table above:
+
+- the permit version, on the DT64 path;
+- the MUL verdict, or the inputs and revision it was computed from;
+- the decision time (HLC);
+- the identity of the action or decision function, which the method digest gives on the DT64 path.
+
+A gate that reads fewer inputs needs fewer bindings. Each binding is a revision or an identity, never a stored decision. This keeps the D2-R9 G5 ruling: prefer re-derivation over persistence. Current authorization before every effect (§1.3) is a separate requirement and does not depend on this tuple.
 
 There is one prerequisite. The gate must read grants **as of a revision**. The versioned policy exists (`GroupRolePolicy::as_of`), but nothing implements `GrantSource` on top of it. This is a closed search over `impl.*GrantSource for` in both repos' `crates/`: the implementations that exist are fixtures.
 
@@ -222,13 +229,16 @@ The rule separates the physical append, which may land, from the logical publica
 | **C6** non-authoritative data present | after C1's race | — | `scan_sealed` hands **4** cycle-2 landing rows to `restore`, both writers' |
 | **C7** stale worker, fresh cycle | A holds on head 1; B publishes 2 and 3; A offers 4 (nobody took it) | `Committed(v4,c4)` | v4/b1 **N** |
 | **C8** cleanup after a race | C1's race, then Lance cleanup of v2 (v1 and v3 kept) | — | **both** cycle-2 frames now first visible at v3: both **N**; rows still present. A gap witness |
+| **C9** restored content (8 rounds) | C1's race, then the existing `scan_image(cycle 2)` | — | every row's payload is the **loser's** (the N frame's), in every round. A gap witness |
+| **C10** reconciliation after C7 | C7, then a fresh writer re-offers cycle 4: first A's batch, then a different one | `Reconciled(head4,c4)`, then `HashConflict(c4)` | the only cycle-4 frame is A's **N**; nothing new lands. A gap witness |
 
 Findings:
 
 - **The existing writer reports `Committed` to the stale writer in C1, C2, C3 and C7.** The fact that decides authority (landed ≠ base+1) is in Lance's own return value, which the writer never compares.
-- **Physically present non-authoritative data reaches the restore surface (C6).** The current `restore` folds last-write-wins, so it reads the loser's rows. That is the recovery hazard the prompt names.
+- **Physically present non-authoritative data reaches the restore surface (C6), and it is what restore applies (C9).** `restore` takes the cycle list from `scan_sealed`, then reads each cycle through `sealed_image` (`lance-graph-dt64-lance/src/lib.rs:770-798`). `scan_image` scans every image row of the cycle in physical order into one map keyed by row (`lance-graph/src/graph/cycle_sink.rs:1200-1235`), so on a duplicate row the later physical payload wins. That is the rebased loser's. Filtering `scan_sealed` alone would make C6 report two rows while the restored values still came from the loser. W-2's gate is therefore a full restore whose payloads match the authoritative frame, not a row count.
+- **Reconciliation is captured by a non-authoritative frame (C10).** `find_frame` returns the first frame row of the cycle without checking base or publication position (`cycle_sink.rs:591-627`). After C7 there is no authoritative cycle-4 frame, yet a fresh writer re-offering A's batch is told `Reconciled`, and a different batch is refused with `HashConflict`. So candidate 1 alone guarantees **at most one** authority, not **exactly one**: a stale fresh-id frame leaves zero, and poisons later reconciliation. Closing it needs either an authority-aware reconciliation read (W-1/W-3) or a refusal of the stale frame at the commit point (W-4).
 - **Retention breaks the rule's evidence (C8).** Publication position is read from Lance's version history, so a cleanup that removes the publishing version makes the winner indistinguishable from a rebased loser. A4's cleanup-safety therefore holds only for today's unfiltered restore, not for a reader that filters by this rule (W-2). See §2.3.
-- **Disable runs.** With the base+1 half removed, C7 and C8 go red (`disable-base.log`). With the first-per-cycle half removed, everything stays green (`disable-first.log`): through this writer, every second frame of a cycle is also rebased, and a sequential re-offer is caught by reconciliation (D2-R9 B1).
+- **Disable runs.** With the base+1 half removed, C7, C8 and C10 go red (`disable-base.log`). With the first-per-cycle half removed, everything stays green (`disable-first.log`): through this writer, every second frame of a cycle is also rebased, and a sequential re-offer is caught by reconciliation (D2-R9 B1).
   - So base+1 is the load-bearing half through the writer.
   - First-per-cycle guards only a path that bypasses reconciliation. I7 shows such a path exists in raw Lance.
 - **Liveness, not safety.** A legitimate frame that is rebased over an unrelated commit (e.g. a maintenance version by another process) becomes non-authoritative. The EXO-511 maintenance runs in the sole writer between cycles, and a maintenance version adds no rows (`exo511 plan:75`). So the next cycle's base must be read after maintenance. That has to be guaranteed, not assumed.
@@ -254,7 +264,7 @@ With the property removed, I1, I2, I3, I5 and I6 go red (`disable-idempotency.lo
 | candidate | concurrent conflict | stale, same id | stale, fresh id | duplicate | crash before / after | non-authoritative data at rest | conditions |
 |---|---|---|---|---|---|---|---|
 | plain Append (today) | **both land** | lands | lands | lands | — / reconciles | yes | — |
-| 1: publication position | one authoritative | one | **fenced** (C7) | one | ok / ok | **present, must be filtered** (C6) | atomic-create store; no foreign commits between base and publish; **the publishing versions retained** (C8) |
+| 1: publication position | one authoritative | one | **fenced** (C7), but leaves **no** authority and captures reconciliation (C10) | one | ok / ok | **present, must be filtered**, in `scan_sealed` and in `sealed_image` (C6, C9) | atomic-create store; no foreign commits between base and publish; **the publishing versions retained** (C8) |
 | 2: append idempotency | **one lands** | refused | **not fenced** (I2) | refused | ok / ok (Dup) | none for the same id | atomic-create store; every writer uses it; retry carries its original read version (I7); history retained from that version (I6); payload compared separately (I5) |
 | 1 + 2 | one lands | refused | fenced | refused | ok / ok | only stale fresh-id frames, filtered | the union of the above |
 | expected-version commit | not run | — | — | — | — | — | runtime-crate only; excludes idempotency |
@@ -297,14 +307,14 @@ The cases separate as follows:
 | stale source revision | any | any | **older than the target's applied revision** | refused or re-based by policy |
 | re-drive after restart | same | same | same | reaches reconciliation **before** a new route version is claimed |
 
-Reaching existing reconciliation first means the redelivery must be recognised before `MapTable::claim` takes a new version. Using candidate 2 with `intake_id` as the idempotency value would recognise it, but only at commit time, after a version was claimed. Whether an unapplied claimed route version may be left as a gap is **not established** (`dr.rs:1041-1066` refuses `NotAfterLast`; a skipped version was not tested). Either:
+Reaching existing reconciliation first means the redelivery must be recognised before `MapTable::claim` takes a new version. Using candidate 2 with `intake_id` as the idempotency value would recognise it, but only at commit time, after a version was claimed. The source contract already allows an unapplied claimed route version to be left as a gap. `MapTable::claim` says "A claimed version that is never applied is a gap: no advance, no frame, nothing to replay" (`lance-graph-dt64/src/dr.rs:1037-1040`), and `advance_at` refuses only `version > current` and `version <= last`, never `version != last + 1` (`:1053-1069`). What is **not tested** is an end-to-end intake and resume across such a gap. So either:
 
 - a lookup of `intake_id` in the committed transaction properties precedes the claim (a read of existing Lance data, not a new store); or
-- skipped route versions must be shown to be legal.
+- the claim happens first, and a redelivery recognised at commit time leaves a gap, which the contract permits; an end-to-end witness of resume across that gap is still owed.
 
 ## 5. External effects
 
-Kimi's committed Microsoft K3 receipts are **not yet available**. EXO-552 has a claim at 15:00Z and no receipts; no branch or PR carries them. Nothing here depends on them.
+The recovered Microsoft K3 receipts and comparison are in AdaWorldAPI/durable-rs#11 (open, not merged when this was written). This document does not restate their results and nothing here depends on them.
 
 Three identities must not be conflated:
 
@@ -324,27 +334,28 @@ No row is approved. Each row lists the owner and the gate that turns its witness
 | H-2 | refuse an unsealed pin | dt64-lance | `ReplayError` | D2-R9 A2 refuses | ready |
 | H-3 | completeness certificate: per-cycle hash + authoritative chain + digests | dt64-lance, planner `persist_sink` | `batch_hash`, the §3 rule | D2-R9 A3 refuses; a missing whole cycle refuses | needs a chain falsifier first |
 | H-4 | observable retention boundary = minimum outstanding read version; forbid sealed-row deletion; keep the publishing versions while candidate 1 is the authority | EXO-511 maintenance | Lance cleanup policy | I6 no longer reachable; A4 stays green; C8 not reachable | design only |
-| W-1 | the writer compares the landed version with base+1 and reports non-authority | lance-graph `LanceCycleWriter` | Lance commit return value | C1, C2, C3 and C7: the stale writer is told, not `Committed` | ready |
-| W-2 | readers and restore filter non-authoritative frames | dt64-lance `restore`, `scan_sealed` | the §3 rule | C6: two rows, not four; C8 must refuse rather than drop the winner | ready after W-1 **and H-4** |
+| W-1 | the writer compares the landed version with base+1 and reports non-authority; reconciliation (`find_frame`) reads only authoritative frames | lance-graph `LanceCycleWriter` | Lance commit return value | C1, C2, C3 and C7: the stale writer is told, not `Committed`; C10: a re-offer after C7 is neither `Reconciled` nor refused against the stale frame | ready |
+| W-2 | readers and restore filter non-authoritative frames, in `scan_sealed` **and** `sealed_image` | dt64-lance `restore`, `scan_sealed`, `sealed_image` | the §3 rule | a full restore after C1, every round: rows and payloads match the authoritative frame (C9 turns red); C6: two rows, not four; C8 must refuse rather than drop the winner | ready after W-1 **and H-4** |
 | W-3 | commit with append idempotency keyed by cycle, pinned to the frame's base | `LanceCycleWriter` | `with_append_idempotency_property` | I1/I3 through the writer; B3 refused | needs the I6/I7 retention and read-version rules (H-4) |
-| W-4 | evaluate expected-version commit for stale fresh-id frames | `LanceCycleWriter` | `lance-table-runtime` `commit_transaction` | C7 refused at commit | **unresolved**: not reachable through `lance`; excludes W-3 |
-| I-1 | `intake_id` and `payload_hash` carried by the invocation; looked up before claim | dt64 `MapTable` / `MapLog` | transaction properties, OGAR `request_id` pattern | D2-R8 D2: no v2; a conflicting payload refused | **unresolved**: the claimed-version gap question |
-| A-1 | `GrantSource` reading `GroupRolePolicy::as_of(rev)`; bind principal + grant revision + guard source revision to the execution | OGAR `ogar-rbac`, contract `action` | the versioned policy | historical admission re-derives; no decision persisted | ready |
+| W-4 | evaluate expected-version commit for stale fresh-id frames | `LanceCycleWriter` | `lance-table-runtime` `commit_transaction` | C7 refused at commit; C10 then has no stale frame to reconcile against | **unresolved**: not reachable through `lance`; excludes W-3 |
+| I-1 | `intake_id` and `payload_hash` carried by the invocation; looked up before claim | dt64 `MapTable` / `MapLog` | transaction properties, OGAR `request_id` pattern | D2-R8 D2: no v2; a conflicting payload refused | **unresolved**: no end-to-end witness of resume across a claimed-version gap (the contract permits the gap) |
+| A-1 | `GrantSource` reading `GroupRolePolicy::as_of(rev)`; bind the §1.2 decision tuple (principal, both grant revisions, guard source revision, and the gate's other inputs) to the execution; version the role→class grants | OGAR `ogar-rbac`, contract `action` | the versioned policy | historical admission re-derives; no decision persisted | ready |
 | A-2 | re-check current authorization before every external effect, re-drives included | contract `commit_via` / `dispatch_via` | the same policy at its latest revision | F27 turns red | ready |
-| E-1 | completion as an external observation through intake; unknown outcome first-class; reconcile capability on `EffectClass` | dt64 intake, OGAR | `EffectClass` | D2-R8 K3 reports unknown, no repeat | waits on I-1 and Kimi's K3 |
+| E-1 | completion as an external observation through intake; unknown outcome first-class; reconcile capability on `EffectClass` | dt64 intake, OGAR | `EffectClass` | D2-R8 K3 reports unknown, no repeat | waits on I-1; Microsoft K3 comparison in durable-rs#11 |
 
 ## 7. Explicit unresolved obligations
 
 1. **Atomic create is a premise, not a proof.** Every candidate in §3 relies on the store's create-if-absent; all tests ran on local disk. S3-compatible stores without conditional put (and the COS handler, which refuses) were not exercised.
-2. **Stale fresh-id frames** land physically under every native candidate except the untested expected-version path (W-4).
-3. **A skipped route version** (claimed, never applied) is not shown to be legal (I-1).
+2. **Stale fresh-id frames** land physically under every native candidate except the untested expected-version path (W-4). Under candidate 1 they leave a cycle with **no** authoritative frame and capture reconciliation (C10).
+3. **A skipped route version** (claimed, never applied) is legal by contract (`dr.rs:1037-1040`), but resume across one has no end-to-end witness (I-1).
 4. **Whole-cycle completeness** needs its own falsifier before H-3.
 5. **The retention boundary** is computable but computed by nothing, and the maintenance contract's "keep every version" lives in a plan, not in code.
 6. **No principal on the DT64 path.** `ExecPermit` has no issuer, so current authorization there is only as current as the caller's permit.
-7. **K3 on the Microsoft side** awaits Kimi's receipts.
+7. **K3 on the Microsoft side** is carried by durable-rs#11, not by this document.
 8. **D2-R8 K1** still holds only by timing (Kimi's P2).
 9. **Candidate 1's evidence is the version history.** Until H-4 keeps the publishing versions, or the position is preserved some other way, a cleanup can turn every frame of a cycle non-authoritative (C8).
 10. **Overlap inside the commit handler is not forced** in these two-process races. The winner varies across rounds, which shows overlap at the commit call. The innermost put-if-not-exists race is pinned only by Lance's own in-process test.
+11. **Restore applies the loser's payload today (C9).** W-2 must filter the image read, not only the landing scan, and its gate is a full restore compared with the authoritative frame.
 
 ## Reproduce
 

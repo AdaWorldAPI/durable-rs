@@ -1,11 +1,15 @@
 warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
    Compiling d2r-restart v0.0.0 (/home/user/durable-rs/probes/d2r-restart)
-    Finished `test` profile [unoptimized] target(s) in 5.40s
+    Finished `test` profile [unoptimized] target(s) in 4.96s
      Running tests/authority.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/f42d81c1819a540c/out/authority-f42d81c1819a540c)
 
-running 10 tests
-test c1_concurrent_conflicting_publication ... C1[0] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
-C1[0] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:bc0f9838@v3/b1:N;rows:c1=2,c2=4
+running 12 tests
+test c10_reconciliation_is_captured_by_a_stale_fresh_id_frame ... C10 same batch: c4:Reconciled(head4,c4)
+C10 other batch: c4:HashConflict(c4)
+C10 reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c3:039f5c50@v3/b2:A,c4:24cc08c3@v4/b1:N;rows:c1=2,c2=2,c3=2,c4=2
+ok
+test c1_concurrent_conflicting_publication ... C1[0] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C1[0] reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
 C1[1] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
 C1[1] reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
 C1[2] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
@@ -14,12 +18,12 @@ C1[3] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
 C1[3] reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
 C1[4] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
 C1[4] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:bc0f9838@v3/b1:N;rows:c1=2,c2=4
-C1[5] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
-C1[5] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:bc0f9838@v3/b1:N;rows:c1=2,c2=4
-C1[6] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
-C1[6] reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
-C1[7] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
-C1[7] reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C1[5] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C1[5] reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C1[6] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
+C1[6] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:bc0f9838@v3/b1:N;rows:c1=2,c2=4
+C1[7] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
+C1[7] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:bc0f9838@v3/b1:N;rows:c1=2,c2=4
 C1 winners over 8 rounds: A=4 B=4
 ok
 test c2_stale_worker_after_ownership_transfer ... C2 B: c2:Committed(v2,c2),c3:Committed(v3,c3)
@@ -28,7 +32,7 @@ C2 reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c3:039f5c50@v3/b2:A,c2:85af74
 ok
 test c3_duplicate_identical_publication ... C3[0] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
 C3[0] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
-C3[1] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C3[1] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
 C3[1] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
 C3[2] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
 C3[2] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
@@ -36,11 +40,11 @@ C3[3] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
 C3[3] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
 C3[4] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
 C3[4] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
-C3[5] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
+C3[5] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
 C3[5] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
 C3[6] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
 C3[6] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
-C3[7] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C3[7] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
 C3[7] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
 ok
 test c4_crash_before_publication ... C4 A (killed): <none>
@@ -63,8 +67,17 @@ test c8_version_cleanup_erases_publication_position ... C8 before: c1:91e595a7@v
 C8 removed 1 version(s)
 C8 after:  c1:91e595a7@v1/b0:A,c2:85af74fa@v3/b1:N,c2:bc0f9838@v3/b1:N;rows:c1=2,c2=4
 ok
+test c9_restore_image_takes_the_non_authoritative_payload ... C9[0] authoritative fill 22, image fills [33, 33]
+C9[1] authoritative fill 22, image fills [33, 33]
+C9[2] authoritative fill 33, image fills [22, 22]
+C9[3] authoritative fill 22, image fills [33, 33]
+C9[4] authoritative fill 22, image fills [33, 33]
+C9[5] authoritative fill 22, image fills [33, 33]
+C9[6] authoritative fill 22, image fills [33, 33]
+C9[7] authoritative fill 33, image fills [22, 22]
+ok
 test phase_authority ... ignored, child process entry point
 test phase_worker ... ignored, child process entry point
 
-test result: ok. 8 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 5.32s
+test result: ok. 10 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 7.31s
 
