@@ -1,32 +1,26 @@
 warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
    Compiling d2r-restart v0.0.0 (/home/user/durable-rs/probes/d2r-restart)
-    Finished `test` profile [unoptimized] target(s) in 4.93s
+    Finished `test` profile [unoptimized] target(s) in 4.59s
      Running tests/idempotent_append.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/2894ae433a8846e2/out/idempotent_append-2894ae433a8846e2)
 
 running 10 tests
-test i1_concurrent_conflicting_publication ... I1 A: c2:Ok(v2)
-I1 B: c2:Ok(v3)
-I1 store: head=v3;c1/b0/11,c2/b1/22,c2/b1/33
+test i1_concurrent_conflicting_publication ... I1[0] A: c2:Ok(v3)  B: c2:Ok(v2)  store: head=v3;c1/b0/11,c2/b1/33,c2/b1/22
 
-thread 'i1_concurrent_conflicting_publication' (8033) panicked at tests/idempotent_append.rs:309:5:
-assertion `left == right` failed
-  left: "c2:Ok(v3)"
- right: "c2:Dup(v2)"
+thread 'i1_concurrent_conflicting_publication' (12879) panicked at tests/idempotent_append.rs:343:22:
+expected one Ok(v2) and one Dup(v2): ("c2:Ok(v3)", "c2:Ok(v2)")
 stack backtrace:
    0: __rustc::rust_begin_unwind
    1: core::panicking::panic_fmt
-   2: core::panicking::assert_failed_inner
-   3: core::panicking::assert_failed::<alloc::string::String, &str>
-   4: idempotent_append::i1_concurrent_conflicting_publication
-   5: idempotent_append::i1_concurrent_conflicting_publication::{closure#0}
-   6: <idempotent_append::i1_concurrent_conflicting_publication::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+   2: idempotent_append::i1_concurrent_conflicting_publication
+   3: idempotent_append::i1_concurrent_conflicting_publication::{closure#0}
+   4: <idempotent_append::i1_concurrent_conflicting_publication::{closure#0} as core::ops::function::FnOnce<()>>::call_once
 note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
 FAILED
 test i2_stale_worker_after_ownership_transfer ... I2 B: c2:Ok(v2) c3:Ok(v3)
 I2 A: c2:Ok(v4),c4:Ok(v5)
 I2 store: head=v5;c1/b0/11,c2/b1/33,c3/b2/3a,c2/b1/22,c4/b1/44
 
-thread 'i2_stale_worker_after_ownership_transfer' (8076) panicked at tests/idempotent_append.rs:328:5:
+thread 'i2_stale_worker_after_ownership_transfer' (12922) panicked at tests/idempotent_append.rs:370:5:
 assertion `left == right` failed
   left: "c2:Ok(v4),c4:Ok(v5)"
  right: "c2:Dup(v2),c4:Ok(v4)"
@@ -40,19 +34,17 @@ stack backtrace:
    6: <idempotent_append::i2_stale_worker_after_ownership_transfer::{closure#0} as core::ops::function::FnOnce<()>>::call_once
 note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
 FAILED
-test i3_duplicate_identical_publication ... I3 A: c2:Ok(v2)
-I3 B: c2:Ok(v3)
-I3 store: head=v3;c1/b0/11,c2/b1/22,c2/b1/22
+test i3_duplicate_identical_publication ... I3[0] A: c2:Ok(v3)  B: c2:Ok(v2)  store: head=v3;c1/b0/11,c2/b1/22,c2/b1/22
 
-thread 'i3_duplicate_identical_publication' (8136) panicked at tests/idempotent_append.rs:343:5:
+thread 'i3_duplicate_identical_publication' (12979) panicked at tests/idempotent_append.rs:386:9:
 assertion `left == right` failed
-  left: ("c2:Ok(v2)", "c2:Ok(v3)")
- right: ("c2:Ok(v2)", "c2:Dup(v2)")
+  left: ["c2:Ok(v2)", "c2:Ok(v3)"]
+ right: ["c2:Dup(v2)", "c2:Ok(v2)"]
 stack backtrace:
    0: __rustc::rust_begin_unwind
    1: core::panicking::panic_fmt
    2: core::panicking::assert_failed_inner
-   3: core::panicking::assert_failed::<(&str, &str), (&str, &str)>
+   3: core::panicking::assert_failed::<[alloc::string::String; 2], [alloc::string::String; 2]>
    4: idempotent_append::i3_duplicate_identical_publication
    5: idempotent_append::i3_duplicate_identical_publication::{closure#0}
    6: <idempotent_append::i3_duplicate_identical_publication::{closure#0} as core::ops::function::FnOnce<()>>::call_once
@@ -67,7 +59,7 @@ I5 same: c2:Ok(v3)
 I5 other: c2:Ok(v4)
 I5 store: head=v4;c1/b0/11,c2/b1/22,c2/b1/22,c2/b1/33
 
-thread 'i5_crash_after_publication' (8216) panicked at tests/idempotent_append.rs:375:5:
+thread 'i5_crash_after_publication' (13060) panicked at tests/idempotent_append.rs:419:5:
 assertion `left == right` failed
   left: "c2:Ok(v3)"
  right: "c2:Dup(v2)"
@@ -85,7 +77,7 @@ test i6_retry_across_a_retention_gap ... I6 cleanup: removed_versions=1
 I6 retry: c2:Ok(v4)
 I6 store: head=v4;c1/b0/11,c2/b1/22,c3/b2/3a,c2/b1/22
 
-thread 'i6_retry_across_a_retention_gap' (8273) panicked at tests/idempotent_append.rs:399:5:
+thread 'i6_retry_across_a_retention_gap' (13118) panicked at tests/idempotent_append.rs:443:5:
 a second cycle 2 was published: c2:Ok(v4)
 stack backtrace:
    0: __rustc::rust_begin_unwind
@@ -111,6 +103,6 @@ failures:
     i5_crash_after_publication
     i6_retry_across_a_retention_gap
 
-test result: FAILED. 2 passed; 5 failed; 3 ignored; 0 measured; 0 filtered out; finished in 1.19s
+test result: FAILED. 2 passed; 5 failed; 3 ignored; 0 measured; 0 filtered out; finished in 1.09s
 
 error: test failed, to rerun pass `--test idempotent_append`

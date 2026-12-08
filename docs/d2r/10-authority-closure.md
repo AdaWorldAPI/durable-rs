@@ -20,8 +20,8 @@ Receipts in `receipts/d2r10/`:
 
 | file | content |
 |---|---|
-| `run.log` | 33 passed: `authority` 7, `idempotent_append` 7, `restart` 19 |
-| `disable-base.log` | candidate 1 with its base+1 half removed: C7 red |
+| `run.log` | 34 passed: `authority` 8, `idempotent_append` 7, `restart` 19 |
+| `disable-base.log` | candidate 1 with its base+1 half removed: C7 and C8 red |
 | `disable-first.log` | candidate 1 with its first-per-cycle half removed: all green (see §3.3) |
 | `disable-idempotency.log` | candidate 2 without the idempotency property: I1, I2, I3, I5, I6 red |
 | `lance-commit-audit.md` | the source map behind §3.1 |
@@ -37,6 +37,13 @@ New probes:
 - `restart.rs`: test A4 is added.
 
 Every concurrent test uses separate OS processes, synchronised by a printed hold line and a line written to stdin. No sleep places a fault.
+
+The race tests (C1, C3, C6, I1, I3) release both workers before collecting either, so the two commits are in flight together:
+
+- The C tests hold each writer after open.
+- The I tests hold each worker after its transaction is staged.
+
+C1, C3, I1 and I3 repeat for 8 rounds each. The winner varies across rounds (C1: A won 6, B won 2; I1: A 3, B 5), so the commits do overlap. Overlap inside the commit handler itself is not forced; Lance's own `test_append_idempotency_concurrent` forces it in-process with a barrier handler.
 
 Grades: **OBSERVED** (run, with a receipt), **IN SOURCE** (read at the cited line), **INFERRED**.
 
@@ -108,14 +115,17 @@ These are two reads of the same versioned table at two revisions. No second auth
 - A bounded restore through cycle 1 gives `restored_last=1:values=4/636,5/319:matches_key=true` before and after.
 - The head restore of v2 still matches its key.
 
-The cycle store keeps **every cycle's rows at the current head**. History does not live in old Lance manifests, so removing versions or compacting does not change what a cycle pin resolves.
+The cycle store keeps **every cycle's rows at the current head**. History does not live in old Lance manifests, so removing versions or compacting does not change what a cycle pin resolves **through today's unfiltered restore**.
+
+This does not hold for every reader. Candidate 1's authority evidence, the version at which a frame was published, lives in the version history (C8, §3.2).
 
 | what removes history | effect on a cycle pin | witness |
 |---|---|---|
 | Lance `cleanup_old_versions` / `cleanup_with_policy` | none | A4 |
 | Lance `compact_files` | none | A4 |
 | Deleting a cycle's rows at the head | **silent substitution** of an older cycle | D2-R9 A3 |
-| Cleanup of transaction files | breaks the **retry window** of candidate 2 (§3) and nothing else | I6 |
+| Cleanup of transaction files | breaks the **retry window** of candidate 2 (§3) | I6 |
+| Cleanup of versions that carry a publication position | **erases candidate 1's evidence**: after a race, cleaning up v2 makes the winner first visible at v3, and both cycle-2 frames read as non-authoritative though the rows remain | C8 |
 
 Consequences:
 
@@ -146,10 +156,15 @@ The first two are built from state that already exists.
 
 ### 2.3 Retention without a hardcoded duration
 
-The rule that follows from §2.1 and I6 has two halves:
+The rule that follows from §2.1, I6 and C8 has three parts:
 
 - **Row deletion of sealed cycles is forbidden** (the A3 hazard).
 - **Lance version cleanup is permitted only below the oldest read version still referenced by an outstanding execution** (the I6 hazard).
+- **If candidate 1 is the authority, no version that first published a frame may be cleaned up**, unless the publication position is first preserved elsewhere (the C8 hazard). Two ways to preserve it:
+  - pair candidate 1 with candidate 2, so that no non-authoritative frame exists for the same id, and only stale fresh-id frames still need the position;
+  - record the position, for example in a later cycle written by the same writer.
+
+  Recording the position is new state. It is not proposed here. Otherwise, "keep every version" (EXO-511 F3) stops being a plan-level preference and becomes a correctness precondition.
 
 The boundary is *the minimum read version over outstanding durable execution references*, not a duration. Executions already carry their read version: candidate 2 requires it (I7). That makes the boundary computable and observable: it is a version number, not a clock. Nothing computes it today.
 
@@ -199,19 +214,21 @@ The rule separates the physical append, which may land, from the logical publica
 
 | test | schedule | writer reported | reader (authoritative = A) |
 |---|---|---|---|
-| **C1** concurrent conflicting | A and B open on head 1; both offer a different cycle 2 | both `Committed` (v2, v3) | v2/b1 **A**, v3/b1 **N** |
+| **C1** concurrent conflicting (8 rounds) | A and B open on head 1; both released together; each offers a different cycle 2 | both `Committed`, at v2 and v3 in either order | the v2 frame **A**, the v3 frame **N**, in every round |
 | **C2** stale after ownership transfer | A holds on head 1; B publishes cycles 2 and 3; A offers 2, then 4 | A: `Committed(v4,c2)`, then `Fenced(head4)` | B's v2 **A**; A's v4/b1 **N** |
-| **C3** duplicate identical | both freeze the same batch | both `Committed` (v2, v3) | same hash; v2 **A**, v3 **N** |
+| **C3** duplicate identical (8 rounds) | both freeze the same batch and are released together | both `Committed` (v2, v3) | same hash; v2 **A**, v3 **N** |
 | **C4** crash before publication | A SIGKILLed while held; B publishes | A: nothing | B's v2 **A**, only frame |
 | **C5** crash after publication | A publishes, then SIGKILLed; restart re-submits A's frozen batch, then another batch | `Reconciled(head2,c2)`, `HashConflict(c2)` | A's v2 **A** |
 | **C6** non-authoritative data present | after C1's race | — | `scan_sealed` hands **4** cycle-2 landing rows to `restore`, both writers' |
 | **C7** stale worker, fresh cycle | A holds on head 1; B publishes 2 and 3; A offers 4 (nobody took it) | `Committed(v4,c4)` | v4/b1 **N** |
+| **C8** cleanup after a race | C1's race, then Lance cleanup of v2 (v1 and v3 kept) | — | **both** cycle-2 frames now first visible at v3: both **N**; rows still present. A gap witness |
 
 Findings:
 
 - **The existing writer reports `Committed` to the stale writer in C1, C2, C3 and C7.** The fact that decides authority (landed ≠ base+1) is in Lance's own return value, which the writer never compares.
 - **Physically present non-authoritative data reaches the restore surface (C6).** The current `restore` folds last-write-wins, so it reads the loser's rows. That is the recovery hazard the prompt names.
-- **Disable runs.** With the base+1 half removed, C7 goes red (`disable-base.log`). With the first-per-cycle half removed, everything stays green (`disable-first.log`): through this writer, every second frame of a cycle is also rebased, and a sequential re-offer is caught by reconciliation (D2-R9 B1).
+- **Retention breaks the rule's evidence (C8).** Publication position is read from Lance's version history, so a cleanup that removes the publishing version makes the winner indistinguishable from a rebased loser. A4's cleanup-safety therefore holds only for today's unfiltered restore, not for a reader that filters by this rule (W-2). See §2.3.
+- **Disable runs.** With the base+1 half removed, C7 and C8 go red (`disable-base.log`). With the first-per-cycle half removed, everything stays green (`disable-first.log`): through this writer, every second frame of a cycle is also rebased, and a sequential re-offer is caught by reconciliation (D2-R9 B1).
   - So base+1 is the load-bearing half through the writer.
   - First-per-cycle guards only a path that bypasses reconciliation. I7 shows such a path exists in raw Lance.
 - **Liveness, not safety.** A legitimate frame that is rebased over an unrelated commit (e.g. a maintenance version by another process) becomes non-authoritative. The EXO-511 maintenance runs in the sole writer between cycles, and a maintenance version adds no rows (`exo511 plan:75`). So the next cycle's base must be read after maintenance. That has to be guaranteed, not assumed.
@@ -222,9 +239,9 @@ Driven directly against Lance from separate processes (`idempotent_append.rs`). 
 
 | test | result (OBSERVED) |
 |---|---|
-| **I1** concurrent conflicting | `Ok(v2)` and `Dup(v2)`; only the winner's rows exist |
+| **I1** concurrent conflicting (8 rounds, committed together) | one `Ok(v2)` and one `Dup(v2)` in every round, either worker winning; only the winner's rows exist |
 | **I2** stale after transfer | A's cycle 2: `Dup(v2)`. **A's cycle 4: `Ok(v4)` on base 1**: a stale base on a fresh id is NOT fenced |
-| **I3** duplicate identical | `Ok(v2)`, `Dup(v2)`; no physical duplicate |
+| **I3** duplicate identical (8 rounds, committed together) | one `Ok(v2)`, one `Dup(v2)`; no physical duplicate |
 | **I4** crash before | B `Ok(v2)` |
 | **I5** crash after | a restart from the same read version gets `Dup(v2)`. **A different payload under the same key also gets `Dup(v2)`**: the primitive does not detect a payload conflict |
 | **I6** retry across a retention gap | after version 2's history is cleaned up: `Commit conflict … Cannot check append idempotency`. Fails closed |
@@ -237,7 +254,7 @@ With the property removed, I1, I2, I3, I5 and I6 go red (`disable-idempotency.lo
 | candidate | concurrent conflict | stale, same id | stale, fresh id | duplicate | crash before / after | non-authoritative data at rest | conditions |
 |---|---|---|---|---|---|---|---|
 | plain Append (today) | **both land** | lands | lands | lands | — / reconciles | yes | — |
-| 1: publication position | one authoritative | one | **fenced** (C7) | one | ok / ok | **present, must be filtered** (C6) | atomic-create store; no foreign commits between base and publish |
+| 1: publication position | one authoritative | one | **fenced** (C7) | one | ok / ok | **present, must be filtered** (C6) | atomic-create store; no foreign commits between base and publish; **the publishing versions retained** (C8) |
 | 2: append idempotency | **one lands** | refused | **not fenced** (I2) | refused | ok / ok (Dup) | none for the same id | atomic-create store; every writer uses it; retry carries its original read version (I7); history retained from that version (I6); payload compared separately (I5) |
 | 1 + 2 | one lands | refused | fenced | refused | ok / ok | only stale fresh-id frames, filtered | the union of the above |
 | expected-version commit | not run | — | — | — | — | — | runtime-crate only; excludes idempotency |
@@ -306,9 +323,9 @@ No row is approved. Each row lists the owner and the gate that turns its witness
 | H-1 | `restore_through` (bounded restore) | dt64-lance | `SealedImages` | D2-R9 A1 via the public API | ready |
 | H-2 | refuse an unsealed pin | dt64-lance | `ReplayError` | D2-R9 A2 refuses | ready |
 | H-3 | completeness certificate: per-cycle hash + authoritative chain + digests | dt64-lance, planner `persist_sink` | `batch_hash`, the §3 rule | D2-R9 A3 refuses; a missing whole cycle refuses | needs a chain falsifier first |
-| H-4 | observable retention boundary = minimum outstanding read version; forbid sealed-row deletion | EXO-511 maintenance | Lance cleanup policy | I6 no longer reachable; A4 stays green | design only |
+| H-4 | observable retention boundary = minimum outstanding read version; forbid sealed-row deletion; keep the publishing versions while candidate 1 is the authority | EXO-511 maintenance | Lance cleanup policy | I6 no longer reachable; A4 stays green; C8 not reachable | design only |
 | W-1 | the writer compares the landed version with base+1 and reports non-authority | lance-graph `LanceCycleWriter` | Lance commit return value | C1, C2, C3 and C7: the stale writer is told, not `Committed` | ready |
-| W-2 | readers and restore filter non-authoritative frames | dt64-lance `restore`, `scan_sealed` | the §3 rule | C6: two rows, not four | ready after W-1 |
+| W-2 | readers and restore filter non-authoritative frames | dt64-lance `restore`, `scan_sealed` | the §3 rule | C6: two rows, not four; C8 must refuse rather than drop the winner | ready after W-1 **and H-4** |
 | W-3 | commit with append idempotency keyed by cycle, pinned to the frame's base | `LanceCycleWriter` | `with_append_idempotency_property` | I1/I3 through the writer; B3 refused | needs the I6/I7 retention and read-version rules (H-4) |
 | W-4 | evaluate expected-version commit for stale fresh-id frames | `LanceCycleWriter` | `lance-table-runtime` `commit_transaction` | C7 refused at commit | **unresolved**: not reachable through `lance`; excludes W-3 |
 | I-1 | `intake_id` and `payload_hash` carried by the invocation; looked up before claim | dt64 `MapTable` / `MapLog` | transaction properties, OGAR `request_id` pattern | D2-R8 D2: no v2; a conflicting payload refused | **unresolved**: the claimed-version gap question |
@@ -326,6 +343,8 @@ No row is approved. Each row lists the owner and the gate that turns its witness
 6. **No principal on the DT64 path.** `ExecPermit` has no issuer, so current authorization there is only as current as the caller's permit.
 7. **K3 on the Microsoft side** awaits Kimi's receipts.
 8. **D2-R8 K1** still holds only by timing (Kimi's P2).
+9. **Candidate 1's evidence is the version history.** Until H-4 keeps the publishing versions, or the position is preserved some other way, a cleanup can turn every frame of a cycle non-authoritative (C8).
+10. **Overlap inside the commit handler is not forced** in these two-process races. The winner varies across rounds, which shows overlap at the commit call. The innermost put-if-not-exists race is pinned only by Lance's own in-process test.
 
 ## Reproduce
 

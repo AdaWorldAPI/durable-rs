@@ -59,7 +59,9 @@ fn batch(cycle: u64, base: u64, fill: u8) -> RecordBatch {
 
 /// One idempotent append of cycle `c` with `fill`, from the dataset as of
 /// `read` (the pinned origin version). Returns `Ok(v)`, `Dup(v)` or `Err(..)`.
-async fn offer(path: &str, read: u64, c: u64, fill: u8) -> String {
+/// With `hold_staged`, the fragments are written and the transaction is
+/// staged before the worker blocks, so a released pair commits concurrently.
+async fn offer(path: &str, read: u64, c: u64, fill: u8, hold_staged: bool) -> String {
     let ds = Dataset::open(path)
         .await
         .unwrap()
@@ -79,6 +81,11 @@ async fn offer(path: &str, read: u64, c: u64, fill: u8) -> String {
         .execute_uncommitted(vec![batch(c, read, fill)])
         .await
         .unwrap();
+    if hold_staged {
+        emit("HOLD", "staged");
+        let mut line = String::new();
+        std::io::stdin().lock().read_line(&mut line).unwrap();
+    }
     match CommitBuilder::new(ds)
         .with_append_idempotency_property(KEY)
         .execute(txn)
@@ -96,7 +103,9 @@ async fn offer(path: &str, read: u64, c: u64, fill: u8) -> String {
 }
 
 /// A worker. `D2R_PLAN` is a comma list of `cycle:fill` offers, all made
-/// from read version `D2R_READ`. `D2R_HOLD=open|after` as in authority.rs.
+/// from read version `D2R_READ`. `D2R_HOLD=open` holds before the dataset
+/// is opened; `staged` holds after the first offer is staged and before it
+/// commits; `after` holds after the last commit (to be killed there).
 #[tokio::test(flavor = "multi_thread")]
 #[ignore = "child process entry point"]
 async fn phase_idem() {
@@ -111,6 +120,7 @@ async fn phase_idem() {
         hold();
     }
     let mut out = Vec::new();
+    let mut staged = env("D2R_HOLD").as_deref() == Some("staged");
     for o in env("D2R_PLAN").unwrap().split(',') {
         let (c, f) = o.split_once(':').unwrap();
         let r = offer(
@@ -118,6 +128,7 @@ async fn phase_idem() {
             read,
             c.parse().unwrap(),
             u8::from_str_radix(f, 16).unwrap(),
+            std::mem::take(&mut staged),
         )
         .await;
         out.push(format!("c{c}:{r}"));
@@ -274,8 +285,16 @@ fn held(dir: &Path, read: &str, plan: &str, at: &str) -> Held {
 }
 
 impl Held {
-    fn release(mut self) -> String {
+    /// Lets the worker continue, without waiting for it.
+    fn go(&mut self) {
         writeln!(self.child.stdin.as_mut().unwrap(), "go").unwrap();
+    }
+    fn release(mut self) -> String {
+        self.go();
+        self.collect()
+    }
+    /// Waits for the worker and returns its report.
+    fn collect(mut self) -> String {
         let mut rest = String::new();
         self.out.read_to_string(&mut rest).unwrap();
         assert!(self.child.wait().unwrap().success(), "{rest}");
@@ -289,25 +308,48 @@ impl Held {
     }
 }
 
+/// Holds two workers after staging, releases both, then collects both, so
+/// their commits are in flight together.
+fn race(dir: &Path, plan_a: &str, plan_b: &str) -> (String, String) {
+    let mut a = held(dir, "1", plan_a, "staged");
+    let mut b = held(dir, "1", plan_b, "staged");
+    a.go();
+    b.go();
+    (a.collect(), b.collect())
+}
+
+const ROUNDS: usize = 8;
+
 fn seed(dir: &Path) {
     assert_eq!(once(dir, "phase_admin", "ADMIN", &[]), "seeded");
 }
 
-/// I1. Concurrent conflicting publication: both workers read v1, both offer
-/// a different cycle 2. One publishes, the other is refused, and only the
-/// winner's rows exist.
+/// I1. Concurrent conflicting publication: both workers stage a different
+/// cycle 2 from read version 1, then commit together. Over several rounds:
+/// exactly one publishes at v2, the other is refused with `Dup(v2)`, and only
+/// the winner's rows exist. Which worker wins varies; both orders are legal.
 #[test]
 fn i1_concurrent_conflicting_publication() {
-    let dir = workdir("i1");
-    seed(&dir);
-    let a = held(&dir, "1", "2:22", "open");
-    let b = held(&dir, "1", "2:33", "open");
-    let (wa, wb) = (a.release(), b.release());
-    let r = read(&dir);
-    println!("I1 A: {wa}\nI1 B: {wb}\nI1 store: {r}");
-    assert_eq!(wa, "c2:Ok(v2)");
-    assert_eq!(wb, "c2:Dup(v2)");
-    assert_eq!(r, "head=v2;c1/b0/11,c2/b1/22");
+    let mut wins = [0usize; 2];
+    for round in 0..ROUNDS {
+        let dir = workdir(&format!("i1-{round}"));
+        seed(&dir);
+        let (wa, wb) = race(&dir, "2:22", "2:33");
+        let r = read(&dir);
+        println!("I1[{round}] A: {wa}  B: {wb}  store: {r}");
+        let winner = match (wa.as_str(), wb.as_str()) {
+            ("c2:Ok(v2)", "c2:Dup(v2)") => 0,
+            ("c2:Dup(v2)", "c2:Ok(v2)") => 1,
+            other => panic!("expected one Ok(v2) and one Dup(v2): {other:?}"),
+        };
+        wins[winner] += 1;
+        let fill = ["22", "33"][winner];
+        assert_eq!(r, format!("head=v2;c1/b0/11,c2/b1/{fill}"));
+    }
+    println!(
+        "I1 winners over {ROUNDS} rounds: A={} B={}",
+        wins[0], wins[1]
+    );
 }
 
 /// I2. Stale worker after ownership transfer: A reads v1 and stalls; B
@@ -329,19 +371,21 @@ fn i2_stale_worker_after_ownership_transfer() {
     assert!(r.ends_with("c4/b1/44"), "{r}");
 }
 
-/// I3. Duplicate identical publication: one publishes, the copy is refused;
-/// no physical duplicate.
+/// I3. Duplicate identical publication, committed together: one publishes,
+/// the copy is refused; no physical duplicate in any round.
 #[test]
 fn i3_duplicate_identical_publication() {
-    let dir = workdir("i3");
-    seed(&dir);
-    let a = held(&dir, "1", "2:22", "open");
-    let b = held(&dir, "1", "2:22", "open");
-    let (wa, wb) = (a.release(), b.release());
-    let r = read(&dir);
-    println!("I3 A: {wa}\nI3 B: {wb}\nI3 store: {r}");
-    assert_eq!((wa.as_str(), wb.as_str()), ("c2:Ok(v2)", "c2:Dup(v2)"));
-    assert_eq!(r, "head=v2;c1/b0/11,c2/b1/22");
+    for round in 0..ROUNDS {
+        let dir = workdir(&format!("i3-{round}"));
+        seed(&dir);
+        let (wa, wb) = race(&dir, "2:22", "2:22");
+        let r = read(&dir);
+        println!("I3[{round}] A: {wa}  B: {wb}  store: {r}");
+        let mut got = [wa, wb];
+        got.sort();
+        assert_eq!(got, ["c2:Dup(v2)".to_string(), "c2:Ok(v2)".to_string()]);
+        assert_eq!(r, "head=v2;c1/b0/11,c2/b1/22");
+    }
 }
 
 /// I4. Crash before publication: A killed while held; B publishes.

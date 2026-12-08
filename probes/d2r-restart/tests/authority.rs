@@ -308,8 +308,16 @@ fn held(dir: &Path, plan: &str, at: &str) -> Held {
 }
 
 impl Held {
-    fn release(mut self) -> String {
+    /// Lets the worker continue, without waiting for it.
+    fn go(&mut self) {
         writeln!(self.child.stdin.as_mut().unwrap(), "go").unwrap();
+    }
+    fn release(mut self) -> String {
+        self.go();
+        self.collect()
+    }
+    /// Waits for the worker and returns its report.
+    fn collect(mut self) -> String {
         let mut rest = String::new();
         self.out.read_to_string(&mut rest).unwrap();
         assert!(self.child.wait().unwrap().success(), "{rest}");
@@ -324,34 +332,61 @@ impl Held {
     }
 }
 
-fn seed(dir: &Path) {
-    assert_eq!(run(dir, "1:11"), "c1:Committed(v1,c1)");
+/// Holds two writers after open (each has cached head 1), releases both,
+/// then collects both, so their commits are in flight together.
+fn race(dir: &Path, plan_a: &str, plan_b: &str) -> (String, String) {
+    let mut a = held(dir, plan_a, "open");
+    let mut b = held(dir, plan_b, "open");
+    a.go();
+    b.go();
+    (a.collect(), b.collect())
 }
 
-/// C1. Concurrent conflicting publication: two workers open on head 1, both
-/// offer a different cycle 2. Both are reported committed by the writer;
-/// the reader marks exactly one authoritative.
-#[test]
-fn c1_concurrent_conflicting_publication() {
-    let dir = workdir("c1");
-    seed(&dir);
-    let a = held(&dir, "2:22", "open");
-    let b = held(&dir, "2:33", "open");
-    let wa = a.release();
-    let wb = b.release();
-    let auth = authority(&dir);
-    println!("C1 A: {wa}\nC1 B: {wb}\nC1 reader: {auth}");
-    assert_eq!(wa, "c2:Committed(v2,c2)");
-    assert_eq!(wb, "c2:Committed(v3,c2)");
-    let c2: Vec<&str> = frames_of(&auth)
+const ROUNDS: usize = 8;
+
+/// Asserts that a racing pair was both reported `Committed` at v2 and v3 (in
+/// either order) and that the reader marks exactly the v2 frame of cycle 2
+/// authoritative. Returns which worker got v2.
+fn check_race(wa: &str, wb: &str, auth: &str) -> usize {
+    let winner = match (wa, wb) {
+        ("c2:Committed(v2,c2)", "c2:Committed(v3,c2)") => 0,
+        ("c2:Committed(v3,c2)", "c2:Committed(v2,c2)") => 1,
+        other => panic!("expected both Committed at v2 and v3: {other:?}"),
+    };
+    let c2: Vec<&str> = frames_of(auth)
         .into_iter()
         .filter(|f| f.starts_with("c2:"))
         .collect();
     assert_eq!(c2.len(), 2, "{auth}");
-    assert_eq!(c2.iter().filter(|f| f.ends_with(":A")).count(), 1, "{auth}");
     assert!(
-        c2[0].contains("@v2/b1:A") && c2[1].contains("@v3/b1:N"),
+        c2[0].ends_with("@v2/b1:A") && c2[1].ends_with("@v3/b1:N"),
         "{auth}"
+    );
+    winner
+}
+
+fn seed(dir: &Path) {
+    assert_eq!(run(dir, "1:11"), "c1:Committed(v1,c1)");
+}
+
+/// C1. Concurrent conflicting publication: two writers open on head 1 and
+/// commit a different cycle 2 together, over several rounds. Both are
+/// reported `Committed` by the writer; the reader marks exactly one
+/// authoritative. Which writer wins varies; both orders are legal.
+#[test]
+fn c1_concurrent_conflicting_publication() {
+    let mut wins = [0usize; 2];
+    for round in 0..ROUNDS {
+        let dir = workdir(&format!("c1-{round}"));
+        seed(&dir);
+        let (wa, wb) = race(&dir, "2:22", "2:33");
+        let auth = authority(&dir);
+        println!("C1[{round}] A: {wa}  B: {wb}\nC1[{round}] reader: {auth}");
+        wins[check_race(&wa, &wb, &auth)] += 1;
+    }
+    println!(
+        "C1 winners over {ROUNDS} rounds: A={} B={}",
+        wins[0], wins[1]
     );
 }
 
@@ -377,34 +412,25 @@ fn c2_stale_worker_after_ownership_transfer() {
     assert!(f.iter().any(|x| x.ends_with("@v4/b1:N")), "{auth}");
 }
 
-/// C3. Duplicate identical publication: two workers freeze the SAME batch
-/// (same cycle, base and content, so the same hash). Both land physically;
-/// exactly one copy is authoritative.
+/// C3. Duplicate identical publication: two writers freeze the SAME batch
+/// (same cycle, base and content, so the same hash) and commit together.
+/// The writer does not reconcile the second (its fast path does not read),
+/// so both land physically; exactly one copy is authoritative.
 #[test]
 fn c3_duplicate_identical_publication() {
-    let dir = workdir("c3");
-    seed(&dir);
-    let a = held(&dir, "2:22", "open");
-    let b = held(&dir, "2:22", "open");
-    let wa = a.release();
-    let wb = b.release();
-    let auth = authority(&dir);
-    println!("C3 A: {wa}\nC3 B: {wb}\nC3 reader: {auth}");
-    assert_eq!(wa, "c2:Committed(v2,c2)");
-    // The second identical copy is NOT reconciled by the writer (its fast
-    // path does not read): it lands again physically. Same (cycle, hash), so
-    // the identity is unambiguous; the reader marks the copy non-authoritative.
-    assert_eq!(wb, "c2:Committed(v3,c2)");
-    let c2: Vec<&str> = frames_of(&auth)
-        .into_iter()
-        .filter(|f| f.starts_with("c2:"))
-        .collect();
-    assert_eq!(c2.len(), 2, "{auth}");
-    assert!(
-        c2[0].ends_with("@v2/b1:A") && c2[1].ends_with("@v3/b1:N"),
-        "{auth}"
-    );
-    assert_eq!(c2[0].split('@').next(), c2[1].split('@').next());
+    for round in 0..ROUNDS {
+        let dir = workdir(&format!("c3-{round}"));
+        seed(&dir);
+        let (wa, wb) = race(&dir, "2:22", "2:22");
+        let auth = authority(&dir);
+        println!("C3[{round}] A: {wa}  B: {wb}\nC3[{round}] reader: {auth}");
+        check_race(&wa, &wb, &auth);
+        let c2: Vec<&str> = frames_of(&auth)
+            .into_iter()
+            .filter(|f| f.starts_with("c2:"))
+            .collect();
+        assert_eq!(c2[0].split('@').next(), c2[1].split('@').next());
+    }
 }
 
 /// C4. Crash before publication: A is killed while held after open; B then
@@ -454,10 +480,7 @@ fn c5_crash_after_publication() {
 fn c6_non_authoritative_rows_reach_the_restore_surface() {
     let dir = workdir("c6");
     seed(&dir);
-    let a = held(&dir, "2:22", "open");
-    let b = held(&dir, "2:33", "open");
-    a.release();
-    b.release();
+    race(&dir, "2:22", "2:33");
     let auth = authority(&dir);
     let rt = tokio::runtime::Runtime::new().unwrap();
     let sealed = rt.block_on(async {
@@ -495,4 +518,42 @@ fn c7_stale_worker_fresh_cycle_is_fenced_only_by_base_plus_one() {
     let c4: Vec<&&str> = f.iter().filter(|x| x.starts_with("c4:")).collect();
     assert_eq!(c4.len(), 1, "{auth}");
     assert!(c4[0].ends_with("@v4/b1:N"), "{auth}");
+}
+
+/// Removes the listed Lance versions (manifests and transaction files).
+async fn clean_versions(path: &Path, versions: Vec<u64>) -> u64 {
+    let ds = lance::Dataset::open(path.to_str().unwrap()).await.unwrap();
+    let policy = lance::dataset::cleanup::CleanupPolicyBuilder::default()
+        .versions(versions)
+        .unwrap()
+        .build();
+    ds.cleanup_with_policy(policy).await.unwrap().old_versions
+}
+
+/// C8. Retention destroys candidate 1's evidence. After a C1 race, version 2
+/// is cleaned up (versions 1 and 3 kept). The reader can no longer see that
+/// the winner landed at base + 1: both cycle-2 frames now first appear at v3
+/// and both are non-authoritative, although the winner's rows are still
+/// present. A GAP WITNESS: publication position lives in the version
+/// history, so candidate 1 needs that history retained (or the position
+/// recorded); A4's cleanup-safety holds only for the unfiltered restore.
+#[test]
+fn c8_version_cleanup_erases_publication_position() {
+    let dir = workdir("c8");
+    seed(&dir);
+    let (wa, wb) = race(&dir, "2:22", "2:33");
+    let before = authority(&dir);
+    check_race(&wa, &wb, &before);
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let removed = rt.block_on(clean_versions(&dir.join("w.lance"), vec![2]));
+    let after = authority(&dir);
+    println!("C8 before: {before}\nC8 removed {removed} version(s)\nC8 after:  {after}");
+    assert_eq!(removed, 1);
+    let c2: Vec<&str> = frames_of(&after)
+        .into_iter()
+        .filter(|f| f.starts_with("c2:"))
+        .collect();
+    assert_eq!(c2.len(), 2, "{after}");
+    assert!(c2.iter().all(|f| f.ends_with("@v3/b1:N")), "{after}");
+    assert!(after.contains("rows:c1=2,c2=4"), "{after}");
 }
