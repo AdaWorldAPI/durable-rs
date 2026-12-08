@@ -1,0 +1,30 @@
+warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
+    Finished `test` profile [unoptimized] target(s) in 5.38s
+     Running tests/restart.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/72584ad6331a4b49/out/restart-72584ad6331a4b49)
+
+running 1 test
+test k1_kill_after_submit_before_commit_commits_nothing ... K1 killed pid 23913 at before-commit, signal Some(9)
+K1 restored: last=1;tiles=3;head=2
+phase_rederive MEASURE restore_us=55095;compose_us=181;lance_head=2;vm_hwm_kb=163456
+K1 rederive: rederived:values=4/636,5/319:plan_same=true:matches_key=true:matches_oracle=true
+
+thread 'k1_kill_after_submit_before_commit_commits_nothing' (23912) panicked at tests/restart.rs:943:5:
+rederived:values=4/636,5/319:plan_same=true:matches_key=true:matches_oracle=true
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::panic_display::<alloc::string::String>
+   3: restart::k1_kill_after_submit_before_commit_commits_nothing
+   4: restart::k1_kill_after_submit_before_commit_commits_nothing::{closure#0}
+   5: <restart::k1_kill_after_submit_before_commit_commits_nothing::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+
+failures:
+
+failures:
+    k1_kill_after_submit_before_commit_commits_nothing
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.30s
+
+error: test failed, to rerun pass `--test restart`

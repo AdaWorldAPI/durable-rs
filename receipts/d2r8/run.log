@@ -1,0 +1,57 @@
+    Finished `test` profile [unoptimized] target(s) in 4.86s
+     Running tests/restart.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/72584ad6331a4b49/out/restart-72584ad6331a4b49)
+
+running 19 tests
+test d1_duplicate_invocation_after_restart ... D1 first version=1;lance=2;digest=93f8c192c46a320411dfac8bd70db101;plan=b8700cd797fbb422;values=4:636,5:319 | state last=1;tiles=3;head=2
+D1 second ok=false: PID=24541 | thread 'phase_write' (24542) panicked at tests/restart.rs:431:18: advance 1 did not seal: Some(OutcomeUnknown { version: RouteVersion(0), error: Failed(SealFailure { frame: CycleFrame { cycle: CycleId(0), base_version: DatasetVersion(2) }, casts: [SweepSlot { cycle: CycleId(0), stream_position: 0, o
+D1 state after second: last=1;tiles=3;head=2
+ok
+test d2_redrive_of_committed_intake_after_restart ... D2 v1 version=1;lance=2;digest=93f8c192c46a320411dfac8bd70db101;plan=b8700cd797fbb422;values=4:636,5:319 | re-drive version=2;lance=3;digest=93f8c192c46a320411dfac8bd70db101;plan=b8700cd797fbb422;values=4:636,5:319 | state last=2;tiles=3;head=3
+ok
+test k0_kill_before_first_durable_boundary_commits_nothing ... K0 killed pid 24592 at before-boundary, signal Some(9)
+K0 restored: error=Replay(Empty);head=0
+K0 rederive: refused:restore:Replay(Empty)
+ok
+test k1_kill_after_submit_before_commit_commits_nothing ... K1 killed pid 24614 at before-commit, signal Some(9)
+K1 restored: error=Replay(Empty);head=0
+K1 rederive: refused:restore:Replay(Empty)
+ok
+test k2_kill_after_commit_before_ack_survives_and_rederives ... K2 killed pid 24636 at after-commit, signal Some(9)
+K2 restored: last=1;tiles=3;head=2
+phase_rederive MEASURE restore_us=65765;compose_us=137;lance_head=2;vm_hwm_kb=161696
+K2 rederive pid 24655: rederived:values=4/636,5/319:plan_same=true:matches_key=true:matches_oracle=true
+ok
+test k3_control_one_drive_one_effect ... ok
+test k3_kill_after_effect_before_ack_repeats_the_effect ... K3 killed pid 24695 at after-effect, signal Some(9); outbox 1
+K3 re-drive: PID=24704 EFFECT=version=1 values=[(4, 636), (5, 319)] | ; outbox 2
+ok
+test m1_changed_method_is_refused_by_the_digest ... M1 changed method: refused:digest:pinned=93f8c192c46a320411dfac8bd70db101:now=790497052cc6f34808cc6cfad45535a2
+phase_rederive MEASURE restore_us=76074;compose_us=213;lance_head=2;vm_hwm_kb=161900
+M1 changed method, digest unchecked: rederived:values=4/700,5/351:plan_same=false:matches_key=false:matches_oracle=false
+ok
+test m1_foreign_store_is_refused_after_restart ... M1 foreign store: refused:prepare:Binding(ForeignStore { class: 2131427329 })
+ok
+test m1_missing_permit_is_refused_after_restart ... M1 no permit: refused:run:NotPermitted
+ok
+test m1_new_intake_moves_the_source_and_the_pinned_version_is_not_served ... M1 v1 version=1;lance=2;digest=93f8c192c46a320411dfac8bd70db101;plan=b8700cd797fbb422;values=4:636,5:319 | v2 version=2;lance=3;digest=93f8c192c46a320411dfac8bd70db101;plan=b8700cd797fbb422;values=4:6636,5:3319
+phase_rederive MEASURE restore_us=70581;compose_us=145;lance_head=3;vm_hwm_kb=164644
+M1 current key: rederived:values=4/6636,5/3319:plan_same=true:matches_key=true:matches_oracle=true
+M1 pinned v1 after v2: refused:source-moved:pinned=1:restored=2
+phase_rederive MEASURE restore_us=70970;compose_us=138;lance_head=3;vm_hwm_kb=163576
+M1 pinned v1, source unchecked: rederived:values=4/6636,5/3319:plan_same=true:matches_key=false:matches_oracle=true
+ok
+test m1_restart_rederives_the_pinned_answer ... M1 write pid 24834: key version=1;lance=2;digest=93f8c192c46a320411dfac8bd70db101;plan=b8700cd797fbb422;values=4:636,5:319
+phase_rederive MEASURE restore_us=60363;compose_us=200;lance_head=2;vm_hwm_kb=162032
+M1 rederive pid 24845: rederived:values=4/636,5/319:plan_same=true:matches_key=true:matches_oracle=true
+ok
+test m1_skewed_route_is_refused_after_restart ... M1 skewed route: refused:prepare:Binding(FutureVersion { asked: RouteVersion(2), current: RouteVersion(1) })
+ok
+test phase_effect ... ignored, child process entry point; run by the k* tests
+test phase_extend ... ignored, child process entry point; run by the m1_* tests
+test phase_hold ... ignored, child process entry point; run by the k* tests
+test phase_inspect ... ignored, child process entry point; run by the k* tests
+test phase_rederive ... ignored, child process entry point; run by the m1_* tests
+test phase_write ... ignored, child process entry point; run by the m1_* tests
+
+test result: ok. 13 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 2.38s
+

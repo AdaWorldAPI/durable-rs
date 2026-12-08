@@ -1,0 +1,44 @@
+warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
+    Finished `test` profile [unoptimized] target(s) in 6.19s
+     Running tests/restart.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/24b9b0fd83924bfc/out/restart-24b9b0fd83924bfc)
+
+running 2 tests
+test k2_kill_after_commit_before_ack_survives_and_rederives ... K2 killed pid 23820 at after-commit, signal Some(9)
+K2 restored: last=1;tiles=3;head=2
+K2 rederive pid 23839: refused:lane-shape:1:U64([18446744039349813238, 18446744047939747832
+
+thread 'k2_kill_after_commit_before_ack_survives_and_rederives' (23819) panicked at tests/restart.rs:964:5:
+refused:lane-shape:1:U64([18446744039349813238, 18446744047939747832
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::panic_display::<alloc::string::String>
+   3: restart::k2_kill_after_commit_before_ack_survives_and_rederives
+   4: restart::k2_kill_after_commit_before_ack_survives_and_rederives::{closure#0}
+   5: <restart::k2_kill_after_commit_before_ack_survives_and_rederives::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+test m1_restart_rederives_the_pinned_answer ... M1 write pid 23849: key version=1;lance=2;digest=93f8c192c46a320411dfac8bd70db101;plan=b8700cd797fbb422;values=4:636,5:319
+M1 rederive pid 23861: refused:lane-shape:1:U64([18446744039349813238, 18446744047939747832
+
+thread 'm1_restart_rederives_the_pinned_answer' (23848) panicked at tests/restart.rs:630:5:
+refused:lane-shape:1:U64([18446744039349813238, 18446744047939747832
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::panic_display::<alloc::string::String>
+   3: restart::m1_restart_rederives_the_pinned_answer
+   4: restart::m1_restart_rederives_the_pinned_answer::{closure#0}
+   5: <restart::m1_restart_rederives_the_pinned_answer::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+
+failures:
+
+failures:
+    k2_kill_after_commit_before_ack_survives_and_rederives
+    m1_restart_rederives_the_pinned_answer
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.45s
+
+error: test failed, to rerun pass `--test restart`
