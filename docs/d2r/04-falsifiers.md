@@ -30,7 +30,7 @@ Shorthand: `LG`, `RGL`, `Z8`, `OG` are the ledger pins. "Red" means the falsifie
 - **Setup:** `commit_via` with a def whose `required_role` is `None` and an actor holding no roles. The unit test at `action.rs:514-534` records the skip as intended parity (A3).
 - **Action:** commit once with an actor lacking every role.
 - **Expected:** the state is `Committed`; RBAC was not consulted (A3). The hole is OBSERVED, only its reachability from a durable path is INFERRED.
-- **Negative control:** a def with `Some(role)` and an actor lacking that role yields `Cancelled` (A3).
+- **Negative control:** a def with `Some(role)` and an actor lacking that role yields `Failed` (A3; `action.rs:359-361`). Corrected 2026-12-08: an earlier version said `Cancelled`, which is the guard refusal.
 - **Red when:** the `None` case commits. Green would need a deny-by-default rule or a mandatory role (a policy decision, not made here).
 
 ## F24 — Daemon redelivery with the same wire id runs twice
@@ -42,10 +42,10 @@ Shorthand: `LG`, `RGL`, `Z8`, `OG` are the ledger pins. "Red" means the falsifie
 - **Red when:** same-id delivery yields count 2. Green needs dedup keyed on something the daemon does not set today (A12).
 
 ## F25 — Daemon acknowledges a frame whose gate then refuses
-- **Claim:** the acknowledgement precedes the gate, so an ack does not mean the action was admitted (A11).
+- **Claim:** an ack does not mean the action was admitted or durably accepted (A11). The ack is built before the gate but sent after it, in the same reply batch as the result.
 - **Setup:** daemon with an actor lacking the role for a gated action (A3, A14 fix actor at construction).
 - **Action:** submit the frame. Record the ack and the gate outcome with timestamps or order.
-- **Expected:** the ack is sent for a routed, id-valid frame before parameters are bound and before the gate runs (A11); the gate then yields `Cancelled`. INFERRED for the combined sequence.
+- **Expected:** the reply batch holds an ack followed by a result carrying the refusal; the gate yields `Failed` for a missing role (A3). No frame leaves before `react` returns (A11). INFERRED for the combined sequence.
 - **Negative control:** an allowed action acks and executes (A11, A8).
 - **Red when:** an ack is observed for a frame the gate refuses.
 

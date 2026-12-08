@@ -86,7 +86,7 @@ Owner column names the Linear issue that fits, or "unowned". Open Linear issues 
 |---|---|---|---|
 | G1 | Sticky re-dispatch: a `Committed` invocation reaches `handle` again with no re-check, and may run a different `ActionDef`'s handler | A2, A6, A7 | EXO-506 / EXO-494 (fit, not stated) |
 | G2 | Committed before effect; no landed witness; no dedup point in the gate; admitted ≠ ran ≠ landed | A1, A17 | EXO-506, EXO-494 |
-| G3 | Daemon acknowledges before the gate runs, and builds `idempotency_key = 0`, so redelivery re-executes | A11, A12, A13 | unowned |
+| G3 | Daemon ack is not durable acceptance (sent with the result, can accompany a refusal, nothing persisted), and the daemon builds `idempotency_key = 0`, so redelivery re-executes | A11, A12, A13 | unowned |
 | G4 | Daemon drops target identity (`NodeGuid::new(class,0,0,0,0,0)`), fixes actor, clock and MUL at construction, parses `timeout` and ignores it | A12, A14 | unowned |
 | G5 | `run_capability` is `pub` and not gated in its body; callers UNVERIFIED | A15 | unowned |
 | G6 | Session state is a snapshot upsert, last writer wins, no fencing token; no event history | B2, B3 | unowned |
