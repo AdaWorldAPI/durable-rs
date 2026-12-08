@@ -1,0 +1,19 @@
+# probes/d2r-restart deferred_capture, rustc 1.100.1 (20ddd0171 2026-11-25), lance-graph 075602c, 2026-12-08T21:42:02Z
+# cargo test --locked --test deferred_capture -- --nocapture --test-threads=1
+warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
+    Finished `test` profile [unoptimized] target(s) in 0.42s
+     Running tests/deferred_capture.rs (target/debug/build/d2r-restart/4ec7a143563ee8c1/out/deferred_capture-4ec7a143563ee8c1)
+
+running 2 tests
+test h2_1_deferred_capture_restores_silently_and_mislabels_v1 ... H2-1 Eager: restored=true head_lane[0..3]=[1144, 1137, 1130] v1_wrong=Some(0) v2_wrong=Some(0)
+H2-1 Deferred: restored=true head_lane[0..3]=[1144, 1137, 1130] v1_wrong=Some(64) v2_wrong=Some(0)
+H2-1 Coalesced: restored=true head_lane[0..3]=[1144, 1137, 1130] v1_wrong=None v2_wrong=Some(0)
+ok
+test h2_2_retry_uses_the_captured_bytes_not_the_live_state ... H2-2 first: committed at DatasetVersion(1) hash=0xd35a53aabc51280c
+H2-2 retained retry: Ok(Reconciled { current_head: DatasetVersion(1), cycle: CycleId(1), batch_hash: 15229577082675734540 })
+H2-2 re-sampled retry: Err(HashConflict { cycle: CycleId(1), stored_hash: 15229577082675734540, offered_hash: 6122365332837111820 })
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+exit=0

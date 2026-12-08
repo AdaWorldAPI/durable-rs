@@ -1,0 +1,44 @@
+# DISABLE deferred-captures-eagerly: replace [Arm::Deferred => Some(&at_v2),] with [Arm::Deferred => Some(&at_v1),]; h2_1 must go red
+warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
+    Finished `test` profile [unoptimized] target(s) in 4.96s
+     Running tests/deferred_capture.rs (target/debug/build/d2r-restart/4ec7a143563ee8c1/out/deferred_capture-4ec7a143563ee8c1)
+
+running 1 test
+test h2_1_deferred_capture_restores_silently_and_mislabels_v1 ... H2-1 Eager: restored=true head_lane[0..3]=[1144, 1137, 1130] v1_wrong=Some(0) v2_wrong=Some(0)
+H2-1 Deferred: restored=true head_lane[0..3]=[1144, 1137, 1130] v1_wrong=Some(0) v2_wrong=Some(0)
+H2-1 Coalesced: restored=true head_lane[0..3]=[1144, 1137, 1130] v1_wrong=None v2_wrong=Some(0)
+
+thread 'h2_1_deferred_capture_restores_silently_and_mislabels_v1' (11426) panicked at tests/deferred_capture.rs:235:5:
+assertion `left == right` failed: deferred v1 pairs v1's map with v2's layout
+  left: Some(0)
+ right: Some(64)
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::assert_failed_inner
+   3: core::panicking::assert_failed::<core::option::Option<usize>, core::option::Option<usize>>
+   4: deferred_capture::h2_1_deferred_capture_restores_silently_and_mislabels_v1::{closure#0}
+   5: <core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>> as core::future::future::Future>::poll
+   6: <tokio::runtime::park::CachedParkThread>::block_on::<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>::{closure#0}
+   7: <tokio::runtime::park::CachedParkThread>::block_on::<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>
+   8: <tokio::runtime::context::blocking::BlockingRegionGuard>::block_on::<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>
+   9: <tokio::runtime::scheduler::multi_thread::MultiThread>::block_on::<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>::{closure#0}
+  10: tokio::runtime::context::runtime::enter_runtime::<<tokio::runtime::scheduler::multi_thread::MultiThread>::block_on<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>::{closure#0}, ()>
+  11: <tokio::runtime::scheduler::multi_thread::MultiThread>::block_on::<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>
+  12: <tokio::runtime::runtime::Runtime>::block_on_inner::<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>
+  13: <tokio::runtime::runtime::Runtime>::block_on::<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>
+  14: deferred_capture::h2_1_deferred_capture_restores_silently_and_mislabels_v1
+  15: deferred_capture::h2_1_deferred_capture_restores_silently_and_mislabels_v1::{closure#0}
+  16: <deferred_capture::h2_1_deferred_capture_restores_silently_and_mislabels_v1::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+
+failures:
+
+failures:
+    h2_1_deferred_capture_restores_silently_and_mislabels_v1
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.44s
+
+error: test failed, to rerun pass `--test deferred_capture`
+exit=101
