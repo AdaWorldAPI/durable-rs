@@ -1,0 +1,38 @@
+# D2R — D-DUR-2 reconciliation (EXO-551)
+
+This set amends PR #3 (base `1aa7bbb`). It is **documentation and audit only**. D3 is not approved. The set proposes no production code, no new scheduler, no queue store and no registry change.
+
+| file | deliverable |
+|---|---|
+| `00-evidence-ledger.md` | Revision pins plus every fact the other files rely on, each with `repo@commit:path:line` and a grade |
+| `01-census.md` | 1. Corrected cross-repository census, plus corrections to the earlier PR #3 docs |
+| `02-capability-obligation-matrix.md` | 2. Capability × obligation matrix, pinned to revisions. 3. Existing-versus-missing execution boundary |
+| `03-composition-proposal.md` | 4. Minimal composition proposal (Duroxide calling into the gate, not the gate calling Duroxide). 6. Remaining durability gaps |
+| `04-falsifiers.md` | 5. Independent falsifiers F21–F37 with paired negative controls. None has been run |
+| `05-polyfill-durable-functions-crosswalk.md` | 7. Crosswalk from Method Polyfills to Durable Functions |
+
+Grades: **OBSERVED** (read in source at the pinned revision), **INFERRED** (reasoning from observed rows, stated), **PROPOSED** (design, not built), **UNVERIFIED** (not read or not executed).
+
+Out of scope: the R0/R1 upstream delta and R0 compatibility. Kimi owns that work in EXO-553. Nothing here claims R0 compatibility.
+
+The earlier `docs/d2-*.md` files stay unchanged as the record. Where this set corrects them, `01-census.md` quotes the earlier line and cites the evidence that contradicts it.
+
+## Which earlier statements are superseded
+
+If an earlier doc and this set disagree, this set is canonical. The specific conflicts:
+
+| earlier statement | status | replaced by |
+|---|---|---|
+| `d2-minimal-binding-proposal.md:17-20` builds a queue/lease/timer layer inside the adapter | **SUPERSEDED**. It conflicts with F20 (`d2-correction-falsifiers-gaps.md:46`) and with the operator constraint that D3 is not approved | `03-composition-proposal.md`: durable scheduling stays in the external engine; no native queue or lease store |
+| `d2-compliance-pushdown.md:33` adds an `ExternalProviderOp` to the planner vocabulary, and F9 (`:88`) expects lowering to it | **WITHDRAWN as a proposal**. Duroxide is investigated through the existing contracts first. F9 stays as a research question, not a design target | `03-composition-proposal.md` §1, §3 |
+| F14 (`d2-compliance-pushdown.md:93`), no second engine | **KEPT**. It now also covers the queue/lease/timer layer | F20, `03-composition-proposal.md` |
+| `d2-correction-external-boundary.md:52-57`, Duroxide as one more `CapabilityExecutor` target behind the gate | **REVISED**. Recommended direction is reversed: a Duroxide activity calls into the existing gate (`dispatch_via`) with a fresh invocation on every attempt | `03-composition-proposal.md` §1 |
+| `d2-correction-external-boundary.md:27-28`, `take_result()` is `None` iff the hard gate refused | **CORRECTED** | `01-census.md`; ledger A8, A9 |
+| `d2-correction-external-boundary.md:82`, RBAC is checked at execution time | **CORRECTED**: false when a `Committed` invocation is re-dispatched, and RBAC is skipped when `required_role` is `None` | `01-census.md`; ledger A2, A3, A6 |
+| `d2-correction-external-boundary.md:105`, session persistence EXISTS | **QUALIFIED**: the session is a last-writer-wins snapshot, and the z8run node saves only at `WaitingForInput` | `01-census.md`; ledger B2, B3, B8 |
+
+The split between the two kinds of work:
+- **Native-provider research** asks what lance-graph and rs-graph-llm already guarantee. That is this set's matrix (`02`).
+- **External-executor experiment** means running Duroxide as the durable engine around the existing gate. That is `03` and the falsifiers in `04`.
+
+Neither is approved for implementation.
