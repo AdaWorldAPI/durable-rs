@@ -1,0 +1,201 @@
+warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
+   Compiling d2r-restart v0.0.0 (/home/user/durable-rs/probes/d2r-restart)
+    Finished `test` profile [unoptimized] target(s) in 5.91s
+     Running tests/authority.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/f42d81c1819a540c/out/authority-f42d81c1819a540c)
+
+running 10 tests
+test c1_concurrent_conflicting_publication ... C1[0] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C1[0] reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C1[1] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C1[1] reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C1[2] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C1[2] reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C1[3] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C1[3] reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C1[4] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
+C1[4] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:bc0f9838@v3/b1:N;rows:c1=2,c2=4
+C1[5] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C1[5] reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C1[6] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C1[6] reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C1[7] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
+C1[7] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:bc0f9838@v3/b1:N;rows:c1=2,c2=4
+C1 winners over 8 rounds: A=2 B=6
+ok
+test c2_stale_worker_after_ownership_transfer ... C2 B: c2:Committed(v2,c2),c3:Committed(v3,c3)
+C2 A: c2:Committed(v4,c2),c4:Fenced(head4)
+C2 reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c3:039f5c50@v3/b2:A,c2:85af74fa@v4/b1:N;rows:c1=2,c2=4,c3=2
+ok
+test c3_duplicate_identical_publication ... C3[0] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C3[0] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C3[1] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
+C3[1] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C3[2] A: c2:Committed(v2,c2)  B: c2:Committed(v3,c2)
+C3[2] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C3[3] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C3[3] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C3[4] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C3[4] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C3[5] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C3[5] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C3[6] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C3[6] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C3[7] A: c2:Committed(v3,c2)  B: c2:Committed(v2,c2)
+C3[7] reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+ok
+test c4_crash_before_publication ... C4 A (killed): <none>
+C4 B: c2:Committed(v2,c2)
+C4 reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A;rows:c1=2,c2=2
+ok
+test c5_crash_after_publication ... C5 A (killed after commit): c2:Committed(v2,c2)
+C5 re-submit: c2:Reconciled(head2,c2)
+C5 other: c2:HashConflict(c2)
+C5 reader: c1:91e595a7@v1/b0:A,c2:85af74fa@v2/b1:A;rows:c1=2,c2=2
+ok
+test c6_non_authoritative_rows_reach_the_restore_surface ... C6 reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C6 scan_sealed cycle-2 landings: 4
+ok
+test c7_stale_worker_fresh_cycle_is_fenced_only_by_base_plus_one ... C7 B: c2:Committed(v2,c2),c3:Committed(v3,c3)
+C7 A: c4:Committed(v4,c4)
+C7 reader: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c3:039f5c50@v3/b2:A,c4:24cc08c3@v4/b1:N;rows:c1=2,c2=2,c3=2,c4=2
+ok
+test c8_version_cleanup_erases_publication_position ... C8 before: c1:91e595a7@v1/b0:A,c2:bc0f9838@v2/b1:A,c2:85af74fa@v3/b1:N;rows:c1=2,c2=4
+C8 removed 1 version(s)
+C8 after:  c1:91e595a7@v1/b0:A,c2:85af74fa@v3/b1:N,c2:bc0f9838@v3/b1:N;rows:c1=2,c2=4
+ok
+test phase_authority ... ignored, child process entry point
+test phase_worker ... ignored, child process entry point
+
+test result: ok. 8 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 5.39s
+
+     Running tests/idempotent_append.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/2894ae433a8846e2/out/idempotent_append-2894ae433a8846e2)
+
+running 10 tests
+test i1_concurrent_conflicting_publication ... I1[0] A: c2:Ok(v2)  B: c2:Dup(v2)  store: head=v2;c1/b0/11,c2/b1/22
+I1[1] A: c2:Dup(v2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11,c2/b1/33
+I1[2] A: c2:Dup(v2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11,c2/b1/33
+I1[3] A: c2:Dup(v2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11,c2/b1/33
+I1[4] A: c2:Dup(v2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11,c2/b1/33
+I1[5] A: c2:Ok(v2)  B: c2:Dup(v2)  store: head=v2;c1/b0/11,c2/b1/22
+I1[6] A: c2:Ok(v2)  B: c2:Dup(v2)  store: head=v2;c1/b0/11,c2/b1/22
+I1[7] A: c2:Ok(v2)  B: c2:Dup(v2)  store: head=v2;c1/b0/11,c2/b1/22
+I1 winners over 8 rounds: A=4 B=4
+ok
+test i2_stale_worker_after_ownership_transfer ... I2 B: c2:Ok(v2) c3:Ok(v3)
+I2 A: c2:Dup(v2),c4:Ok(v4)
+I2 store: head=v4;c1/b0/11,c2/b1/33,c3/b2/3a,c4/b1/44
+ok
+test i3_duplicate_identical_publication ... I3[0] A: c2:Ok(v2)  B: c2:Dup(v2)  store: head=v2;c1/b0/11,c2/b1/22
+I3[1] A: c2:Ok(v2)  B: c2:Dup(v2)  store: head=v2;c1/b0/11,c2/b1/22
+I3[2] A: c2:Dup(v2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11,c2/b1/22
+I3[3] A: c2:Dup(v2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11,c2/b1/22
+I3[4] A: c2:Ok(v2)  B: c2:Dup(v2)  store: head=v2;c1/b0/11,c2/b1/22
+I3[5] A: c2:Dup(v2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11,c2/b1/22
+I3[6] A: c2:Dup(v2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11,c2/b1/22
+I3[7] A: c2:Dup(v2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11,c2/b1/22
+ok
+test i4_crash_before_publication ... I4 A (killed): <none>
+I4 B: c2:Ok(v2)
+I4 store: head=v2;c1/b0/11,c2/b1/33
+ok
+test i5_crash_after_publication ... I5 A (killed after): c2:Ok(v2)
+I5 same: c2:Dup(v2)
+I5 other: c2:Dup(v2)
+I5 store: head=v2;c1/b0/11,c2/b1/22
+ok
+test i6_retry_across_a_retention_gap ... I6 cleanup: removed_versions=1
+I6 retry: c2:Err(Commit conflict for version 3: Cannot check append idempotency because)
+I6 store: head=v3;c1/b0/11,c2/b1/22,c3/b2/3a
+ok
+test i7_retry_from_a_later_read_version_is_not_deduplicated ... I7 retry from v2: c2:Ok(v3)
+I7 store: head=v3;c1/b0/11,c2/b1/22,c2/b2/22
+ok
+test phase_admin ... ignored, child process entry point
+test phase_idem ... ignored, child process entry point
+test phase_read ... ignored, child process entry point
+
+test result: ok. 7 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 2.71s
+
+     Running tests/restart.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/be22716047c4969a/out/restart-be22716047c4969a)
+
+running 28 tests
+test a1_historical_source_is_resolvable_from_existing_primitives ... A1 v1 through a view ending at cycle 1: restored_last=1:values=4/636,5/319:matches_key=true:matches_oracle=true
+A1 v1 key against the head: restored_last=2:values=4/6636,5/3319:matches_key=false:matches_oracle=true
+ok
+test a2_pin_past_the_head_is_answered_by_an_older_version ... A2 pin at 5 (never sealed): restored_last=2:values=4/6636,5/3319:matches_key=false:matches_oracle=true
+ok
+test a3_discarded_source_rows_resolve_older_data_silently ... A3 v2 key before discard: restored_last=2:values=4/6636,5/3319:matches_key=true:matches_oracle=true
+A3 removed 2 image rows of lane b, cycle 2
+A3 v2 key after discard: restored_last=2:values=4/636,5/319:matches_key=false:matches_oracle=true
+ok
+test a4_version_cleanup_and_compaction_do_not_change_a_bounded_restore ... A4 removed 1 old versions, compacted 3 fragments
+A4 v1 through 1 before: restored_last=1:values=4/636,5/319:matches_key=true:matches_oracle=true
+A4 v1 through 1 after:  restored_last=1:values=4/636,5/319:matches_key=true:matches_oracle=true
+A4 v2 at head after:    restored_last=2:values=4/6636,5/3319:matches_key=true:matches_oracle=true
+ok
+test b1_wal_identity_distinguishes_committed_conflicting_and_stale ... B1 process 1: first=Committed(v1,c1)
+B1 process 2: head=1;same=Reconciled(head1,c1);head_after_same=1;conflict=HashConflict(c1);stale=Fenced(head1);current=Committed(v2,c2)
+ok
+test b3_stale_worker_in_another_process_is_not_fenced ... B3 A held after open: running 1 test
+test phase_stale ... @@PID=15430@@
+@@HOLD=opened-at-1@@
+B3 B: PID=15437 WAL=b=Committed(v2,c2) | 
+B3 A released: WAL=a=Committed(v3,c2) (exit ExitStatus(unix_wait_status(0)))
+B3 store: WAL=head=3;cycle2=85af74fa9f52f846@base1,bc0f9838461e6046@base1;redeliver_b=Reconciled(head3,c2)
+ok
+test d1_duplicate_invocation_after_restart ... D1 first version=1;lance=2;digest=93f8c192c46a320411dfac8bd70db101;plan=b8700cd797fbb422;values=4:636,5:319 | state last=1;tiles=3;head=2
+D1 second ok=false: PID=15482 | thread 'phase_write' (15483) panicked at tests/restart.rs:431:18: advance 1 did not seal: Some(OutcomeUnknown { version: RouteVersion(0), error: Failed(SealFailure { frame: CycleFrame { cycle: CycleId(0), base_version: DatasetVersion(2) }, casts: [SweepSlot { cycle: CycleId(0), stream_position: 0, o
+D1 state after second: last=1;tiles=3;head=2
+ok
+test d2_redrive_of_committed_intake_after_restart ... D2 v1 version=1;lance=2;digest=93f8c192c46a320411dfac8bd70db101;plan=b8700cd797fbb422;values=4:636,5:319 | re-drive version=2;lance=3;digest=93f8c192c46a320411dfac8bd70db101;plan=b8700cd797fbb422;values=4:636,5:319 | state last=2;tiles=3;head=3
+ok
+test k0_kill_before_first_durable_boundary_commits_nothing ... K0 killed pid 15532 at before-boundary, signal Some(9)
+K0 restored: error=Replay(Empty);head=0
+K0 rederive: refused:restore:Replay(Empty)
+ok
+test k1_kill_after_submit_before_commit_commits_nothing ... K1 killed pid 15554 at before-commit, signal Some(9)
+K1 restored: error=Replay(Empty);head=0
+K1 rederive: refused:restore:Replay(Empty)
+ok
+test k2_kill_after_commit_before_ack_survives_and_rederives ... K2 killed pid 15576 at after-commit, signal Some(9)
+K2 restored: last=1;tiles=3;head=2
+phase_rederive MEASURE restore_us=61567;compose_us=237;lance_head=2;vm_hwm_kb=147356
+K2 rederive pid 15595: rederived:values=4/636,5/319:plan_same=true:matches_key=true:matches_oracle=true
+ok
+test k3_control_one_drive_one_effect ... ok
+test k3_kill_after_effect_before_ack_repeats_the_effect ... K3 killed pid 15635 at after-effect, signal Some(9); outbox 1
+K3 re-drive: PID=15644 EFFECT=version=1 values=[(4, 636), (5, 319)] | ; outbox 2
+ok
+test m1_changed_method_is_refused_by_the_digest ... M1 changed method: refused:digest:pinned=93f8c192c46a320411dfac8bd70db101:now=790497052cc6f34808cc6cfad45535a2
+phase_rederive MEASURE restore_us=66309;compose_us=242;lance_head=2;vm_hwm_kb=148020
+M1 changed method, digest unchecked: rederived:values=4/700,5/351:plan_same=false:matches_key=false:matches_oracle=false
+ok
+test m1_foreign_store_is_refused_after_restart ... M1 foreign store: refused:prepare:Binding(ForeignStore { class: 2131427329 })
+ok
+test m1_missing_permit_is_refused_after_restart ... M1 no permit: refused:run:NotPermitted
+ok
+test m1_new_intake_moves_the_source_and_the_pinned_version_is_not_served ... M1 v1 version=1;lance=2;digest=93f8c192c46a320411dfac8bd70db101;plan=b8700cd797fbb422;values=4:636,5:319 | v2 version=2;lance=3;digest=93f8c192c46a320411dfac8bd70db101;plan=b8700cd797fbb422;values=4:6636,5:3319
+phase_rederive MEASURE restore_us=89003;compose_us=244;lance_head=3;vm_hwm_kb=147652
+M1 current key: rederived:values=4/6636,5/3319:plan_same=true:matches_key=true:matches_oracle=true
+M1 pinned v1 after v2: refused:source-moved:pinned=1:restored=2
+phase_rederive MEASURE restore_us=79732;compose_us=225;lance_head=3;vm_hwm_kb=148116
+M1 pinned v1, source unchecked: rederived:values=4/6636,5/3319:plan_same=true:matches_key=false:matches_oracle=true
+ok
+test m1_restart_rederives_the_pinned_answer ... M1 write pid 15774: key version=1;lance=2;digest=93f8c192c46a320411dfac8bd70db101;plan=b8700cd797fbb422;values=4:636,5:319
+phase_rederive MEASURE restore_us=66479;compose_us=225;lance_head=2;vm_hwm_kb=148036
+M1 rederive pid 15785: rederived:values=4/636,5/319:plan_same=true:matches_key=true:matches_oracle=true
+ok
+test m1_skewed_route_is_refused_after_restart ... M1 skewed route: refused:prepare:Binding(FutureVersion { asked: RouteVersion(2), current: RouteVersion(1) })
+ok
+test phase_effect ... ignored, child process entry point; run by the k* tests
+test phase_extend ... ignored, child process entry point; run by the m1_* tests
+test phase_hold ... ignored, child process entry point; run by the k* tests
+test phase_inspect ... ignored, child process entry point; run by the k* tests
+test phase_pinned ... ignored, child process entry point; run by the a* tests
+test phase_rederive ... ignored, child process entry point; run by the m1_* tests
+test phase_stale ... ignored, child process entry point; run by the b* tests
+test phase_wal ... ignored, child process entry point; run by the b* tests
+test phase_write ... ignored, child process entry point; run by the m1_* tests
+
+test result: ok. 19 passed; 0 failed; 9 ignored; 0 measured; 0 filtered out; finished in 11.97s
+
