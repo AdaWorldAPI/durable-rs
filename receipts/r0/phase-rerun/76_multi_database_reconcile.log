@@ -1,0 +1,216 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/76_multi_database_reconcile.sql:1: NOTICE:  extension "dblink" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/76_multi_database_reconcile.sql:23: NOTICE:  database "_e2e73_origin" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/76_multi_database_reconcile.sql:24: NOTICE:  database "_e2e73_peer" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/76_multi_database_reconcile.sql:25: NOTICE:  database "_e2e73_removed" does not exist, skipping
+ dblink_exec 
+-------------
+ INSERT 0 1
+(1 row)
+
+ dblink_exec 
+-------------
+ INSERT 0 1
+(1 row)
+
+ dblink_exec 
+-------------
+ INSERT 0 1
+(1 row)
+
+ capture_ids 
+-------------
+ 
+ 
+ 
+(3 rows)
+
+ wait_engine 
+-------------
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(7 rows)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ wait_engine 
+-------------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ UPDATE 3
+(1 row)
+
+ wait_engine 
+-------------
+ 
+ 
+ 
+(3 rows)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ assert_engine_gone 
+--------------------
+ 
+ 
+ 
+(3 rows)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/76_multi_database_reconcile.sql:231: NOTICE:  table "_e2e73_success" does not exist, skipping
+ wait_engine 
+-------------
+ 
+(1 row)
+
+ wait_subscription 
+-------------------
+ 
+(1 row)
+
+ signal 
+--------
+ OK
+(1 row)
+
+ wait_engine 
+-------------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ BEGIN
+(1 row)
+
+ wait_engine 
+-------------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ ROLLBACK
+(1 row)
+
+ wait_engine 
+-------------
+ 
+(1 row)
+
+ assert_engine_gone 
+--------------------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ UPDATE 1
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+ wait_engine 
+-------------
+ 
+(1 row)
+
+ assert_engine_gone 
+--------------------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ LOCK TABLE
+(1 row)
+
+ dblink_exec 
+-------------
+ ROLLBACK
+(1 row)
+
+  dblink_exec   
+----------------
+ DROP EXTENSION
+(1 row)
+
+ wait_engine 
+-------------
+ 
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+ wait_engine 
+-------------
+ 
+(1 row)
+
+ assert_engine_gone 
+--------------------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+ wait_engine 
+-------------
+ 
+ 
+(2 rows)
+
+ assert_engine_gone 
+--------------------
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(9 rows)
+
+ dblink_exec 
+-------------
+ DROP TABLE
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+ OK
+(2 rows)
+
+                   result                   
+--------------------------------------------
+ TEST PASSED: multi-database reconciliation
+(1 row)

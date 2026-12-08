@@ -1,0 +1,96 @@
+ set_config 
+------------
+ 37465
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/80_multi_database_http_origin.sql:5: NOTICE:  extension "dblink" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/80_multi_database_http_origin.sql:6: NOTICE:  database "_e80_a" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/80_multi_database_http_origin.sql:7: NOTICE:  database "_e80_c" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/80_multi_database_http_origin.sql:8: NOTICE:  database "_e80_target" does not exist, skipping
+ e80_submit 
+------------
+ 
+ 
+ 
+(3 rows)
+
+ e80_check 
+-----------
+ 
+ 
+ 
+(3 rows)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_exec 
+-------------
+ GRANT
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+ dblink_exec 
+-------------
+ SET
+(1 row)
+
+ e80_submit 
+------------
+ 
+(1 row)
+
+ e80_check 
+-----------
+ 
+ 
+ 
+(3 rows)
+
+ dblink_exec 
+-------------
+ SET
+(1 row)
+
+ e80_submit 
+------------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ SET
+(1 row)
+
+ e80_check 
+-----------
+ 
+ 
+ 
+(3 rows)
+
+ dblink_disconnect 
+-------------------
+ OK
+ OK
+ OK
+(3 rows)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/80_multi_database_http_origin.sql:196: NOTICE:  drop cascades to 2 other objects
+DETAIL:  drop cascades to user mapping for df_e2e_user on server e80_secrets
+drop cascades to user mapping for df_e2e_user on server e80_endpoint
+                             result                              
+-----------------------------------------------------------------
+ TEST PASSED: HTTP endpoint and secret catalogs are origin-local
+(1 row)

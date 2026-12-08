@@ -1,0 +1,25 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/17_superuser_guc.sql:40: NOTICE:  pg_durable: granted df usage privileges to "su_guc_forger"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/17_superuser_guc.sql:71: NOTICE:  TEST 1 PASSED: superuser df.start() rejected when GUC is off (error: pg_durable: superuser instances are disabled. current_user "postgres" is a superuser, but pg_durable.enable_superuser_instances is off. Set pg_durable.enable_superuser_instances = on to allow this.)
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/17_superuser_guc.sql:92: NOTICE:  TEST 2 PASSED: non-superuser df.start() works when GUC is off
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/17_superuser_guc.sql:103: NOTICE:  table "_su_guc_t3" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/17_superuser_guc.sql:151: NOTICE:  TEST 3 PASSED: forgery caught by load_function_graph (instance-level rejection)
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/17_superuser_guc.sql:170: NOTICE:  table "_su_guc_t4" does not exist, skipping
+ pg_sleep 
+----------
+ 
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/17_superuser_guc.sql:223: NOTICE:  TEST 4 PASSED: post-load tamper had no effect; graph cache is immutable
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/17_superuser_guc.sql:341: NOTICE:  TEST 5 PASSED: cross-iteration tamper neutralized by frozen graph snapshot (iterations=2, all executed as df_e2e_user, status=completed)
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/17_superuser_guc.sql:353: NOTICE:  table "su_guc_quoted_role_sentinel" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/17_superuser_guc.sql:365: NOTICE:  table "_su_guc_t6" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/17_superuser_guc.sql:413: NOTICE:  TEST 6 PASSED: quoted catalog role did not authenticate as postgres
+   result    
+-------------
+ TEST PASSED
+(1 row)

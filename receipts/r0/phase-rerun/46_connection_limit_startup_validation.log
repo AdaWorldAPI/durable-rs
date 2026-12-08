@@ -1,0 +1,5 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/46_connection_limit_startup_validation.sql:44: NOTICE:  PASSED: worker did not become ready (refused to start as expected)
+   result    
+-------------
+ TEST PASSED
+(1 row)

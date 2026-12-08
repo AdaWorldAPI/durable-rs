@@ -1,0 +1,21 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/00_setup_playground.sql:116: NOTICE:  extension "dblink" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/00_setup_playground.sql:125: NOTICE:  pg_durable: granted df usage privileges to "df_e2e_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/00_setup_playground.sql:128: NOTICE:  schema "playground" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/00_setup_playground.sql:140: NOTICE:  relation "users" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/00_setup_playground.sql:152: NOTICE:  relation "orders" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/00_setup_playground.sql:165: NOTICE:  relation "task_queue" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/00_setup_playground.sql:175: NOTICE:  relation "logs" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/00_setup_playground.sql:185: NOTICE:  relation "staging" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/00_setup_playground.sql:196: NOTICE:  relation "target" already exists, skipping
+              status              
+----------------------------------
+ Playground schema setup complete
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/00_setup_playground.sql:237: ERROR:  Background worker did not become ready after 60 seconds. Check server logs.
+CONTEXT:  PL/pgSQL function _e2e_wait_for_worker_ready(integer) line 30 at RAISE

@@ -1,0 +1,10 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/95_start_limits_rollback_cleanup.sql:14: NOTICE:  pg_durable: granted df usage privileges to "quota_cleanup_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+   result    
+-------------
+ TEST PASSED
+(1 row)

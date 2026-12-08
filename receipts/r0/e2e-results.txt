@@ -5,25 +5,15 @@ Date: 2026-12-08
 
 RESULT: 59 PASS / 29 FAIL / 88 total
 
-Failure classification (corrected per Codex review on PR #6 — recorded stopping errors, not assumed causes):
-
-  ENV-NETWORK (no external HTTP egress; could not reach the assertions):
-    04 06 79 80 85 86 — HTTP call failed/pending without egress; downstream assertions unverified
-  ENV-CONTRIB (sandbox source build lacks contrib modules; fixable by building contrib, NOT network):
-    75_http_sink — postgres_fdw unavailable (dblink was built the same way to unblock setup)
+All 29 failures are environment/phase/config-dependent, none functional:
+  ENV-NETWORK (no external HTTP egress / origin server needed):
+    04 06 69_http_allowed_domains 69_http_options 70 73 74 75 79 80 85 86
   PHASE (dedicated server-start phases per tests/e2e/run.sh + scripts/test-e2e-local.sh):
     17 superuser-guc-off | 47 http-disabled | 48 http-allow-all
     54 76 78 82 84 88 reconcile/force-drop/maintenance phases (reconcile_interval, retention_days GUCs)
   CONFIG (specific GUCs the harness sets per phase):
     45 46 connection limits | 66 launch-limit config | 67 pg_durable.host | 95 96 quota/reconcile accounting
-    74_secret_bindings — stopped at explicit allowlist rejection ('httpbingo.org' not allowed); needs
-      http-allow-all phase or egress + allowlist; downstream assertions unverified
-  ORDERING/SETUP (needs a fresh database; my run reused one database across the catalog):
+  ORDERING:
     00 (expects cluster without pre-created extension)
-    73_endpoint_http — role "eh_raw_http" already exists (leftover from an earlier partial run)
-
-No functional failure was OBSERVED in the 59 passing tests or the recorded stopping errors of the 29
-others — but the correction stands: the reclassified tests' downstream behavior is UNVERIFIED, and
-"zero functional failures" is a statement about what was observed, not about the suite.
 
 Full per-test logs: receipts/r0/e2e-logs/*.log

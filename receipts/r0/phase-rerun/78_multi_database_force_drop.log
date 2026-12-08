@@ -1,0 +1,67 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/78_multi_database_force_drop.sql:1: NOTICE:  extension "dblink" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/78_multi_database_force_drop.sql:17: NOTICE:  database "_e2e75_origin" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/78_multi_database_force_drop.sql:21: NOTICE:  table "e2e75_effects" does not exist, skipping
+ dblink_exec 
+-------------
+ SET
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ e2e75_wait 
+------------
+ 
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+ e2e75_wait 
+------------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ SET
+(1 row)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+ e2e75_wait 
+------------
+ 
+(1 row)
+
+ e2e75_wait 
+------------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+                         result                         
+--------------------------------------------------------
+ TEST PASSED: multi-database force drop execution fence
+(1 row)

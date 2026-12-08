@@ -1,0 +1,9 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/66_new_transaction_launch_limit.sql:101: NOTICE:  PASSED [admission_limit]: blocked loopback launch backends capped at 2
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/66_new_transaction_launch_limit.sql:208: NOTICE:  pg_durable: transaction_mode => 'new' launch limit reached (max_new_transaction_starts=2). Timed out after 2s waiting for a launch slot before opening the loopback session.
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/66_new_transaction_launch_limit.sql:208: NOTICE:  pg_durable: transaction_mode => 'new' launch limit reached (max_new_transaction_starts=2). Timed out after 2s waiting for a launch slot before opening the loopback session.
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/66_new_transaction_launch_limit.sql:208: NOTICE:  PASSED [rejection_cleanup]: rejected launches left no runnable or orphaned work
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/66_new_transaction_launch_limit.sql:256: NOTICE:  PASSED [slot_release_on_error]: failed loopback launch released its admission slot
+   result    
+-------------
+ TEST PASSED
+(1 row)

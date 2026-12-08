@@ -1,0 +1,6 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/45_connection_limit_timeout.sql:107: NOTICE:  PASSED: timeout error message correct: pg_durable: connection limit reached (max_user_connections=1). Timed out after 2s waiting for an available execution slot.
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/45_connection_limit_timeout.sql:107: NOTICE:  PASSED: connection limit timeout test
+   result    
+-------------
+ TEST PASSED
+(1 row)

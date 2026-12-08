@@ -1,0 +1,96 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:12: NOTICE:  table "test_vars_log" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:65: NOTICE:  Testing operator variant: 51855c08
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:65: NOTICE:  PASSED: variables [operator]
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:65: NOTICE:  Testing function variant: 31617677
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:65: NOTICE:  PASSED: variables [function]
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:65: NOTICE:  TEST PASSED: variables (both variants)
+ clearvars 
+-----------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:106: NOTICE:  Testing simple vars: 9df41217
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:106: NOTICE:  TEST PASSED: vars_simple
+ clearvars 
+-----------
+ OK
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:145: NOTICE:  Testing system vars: 60f3f765
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:145: NOTICE:  TEST PASSED: sys_vars
+ clearvars 
+-----------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:176: NOTICE:  Testing vars in HTTP: fd0ca889
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:176: NOTICE:  TEST PASSED: vars_http
+ clearvars 
+-----------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:208: NOTICE:  Testing multiple vars: 08216095
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:208: NOTICE:  TEST PASSED: vars_multi
+ clearvars 
+-----------
+ OK
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:247: NOTICE:  Testing setvar blocked in workflow: 9ec0fe98
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:247: NOTICE:  TEST PASSED: setvar_blocked_in_workflow
+ clearvars 
+-----------
+ OK
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:256: NOTICE:  table "test_dot_results" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:293: NOTICE:  PASSED: dot-notation
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:299: NOTICE:  table "test_nullsafe_results" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:331: NOTICE:  PASSED: null-safe accessor
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:359: NOTICE:  PASSED: strict fail on no-rows
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:366: NOTICE:  table "test_rowset_results" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:378: NOTICE:  table "test_rowset_source" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:382: NOTICE:  table "test_rowset_filtered" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:392: NOTICE:  table "test_rowset_empty" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:439: NOTICE:  Testing empty variant: 923db820
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:439: NOTICE:  PASSED: row-set expansion [empty]
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:439: NOTICE:  Testing from_clause variant: 313553dc
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:439: NOTICE:  PASSED: row-set expansion [from_clause]
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:439: NOTICE:  Testing where_in variant: 593b9b86
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:439: NOTICE:  PASSED: row-set expansion [where_in]
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:439: NOTICE:  TEST PASSED: row-set expansion (all variants)
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:450: NOTICE:  table "test_name_valid_results" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:474: NOTICE:  PASSED: valid result name accepted
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:492: NOTICE:  PASSED: injection name correctly rejected: df.as: result name 'x) UNION SELECT version()--' is not a valid identifier — must match [a-zA-Z_][a-zA-Z0-9_]*
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:506: NOTICE:  PASSED: spaced name correctly rejected: df.as: result name 'has space' is not a valid identifier — must match [a-zA-Z_][a-zA-Z0-9_]*
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/04_variables_and_results.sql:520: NOTICE:  PASSED: digit-start name correctly rejected: df.as: result name '123abc' is not a valid identifier — must match [a-zA-Z_][a-zA-Z0-9_]*
+   result    
+-------------
+ TEST PASSED
+(1 row)

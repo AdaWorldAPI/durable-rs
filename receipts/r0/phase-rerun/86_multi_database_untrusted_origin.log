@@ -1,0 +1,71 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/86_multi_database_untrusted_origin.sql:3: NOTICE:  extension "dblink" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/86_multi_database_untrusted_origin.sql:10: NOTICE:  database "_e86_origin" does not exist, skipping
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_exec 
+-------------
+ SET
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ e86_wait 
+----------
+ 
+(1 row)
+
+ e86_wait 
+----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ e86_wait 
+----------
+ 
+(1 row)
+
+ e86_wait 
+----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ SET
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+                                  result                                  
+--------------------------------------------------------------------------
+ TEST PASSED: untrusted replacement views are rejected without evaluation
+(1 row)

@@ -1,0 +1,38 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/69_http_options.sql:5: NOTICE:  pg_durable: granted df usage privileges to "df_e2e_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/69_http_options.sql:105: NOTICE:  TEST PASSED: HTTP options validation and byte preservation
+ setvar 
+--------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+ unsetvar 
+----------
+ OK
+(1 row)
+
+ unsetvar 
+----------
+ OK
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/69_http_options.sql:341: NOTICE:  role "http_options_denied" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/69_http_options.sql:343: NOTICE:  pg_durable: granted df usage privileges to "http_options_denied"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+   result    
+-------------
+ TEST PASSED
+(1 row)

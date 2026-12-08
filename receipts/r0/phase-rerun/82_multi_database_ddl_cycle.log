@@ -1,0 +1,80 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/82_multi_database_ddl_cycle.sql:3: NOTICE:  extension "dblink" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/82_multi_database_ddl_cycle.sql:11: NOTICE:  database "_e82_origin" does not exist, skipping
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_exec 
+-------------
+ SET
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ e82_wait 
+----------
+ 
+(1 row)
+
+ e82_wait 
+----------
+ 
+(1 row)
+
+ dblink_send_query 
+-------------------
+                 1
+(1 row)
+
+ e82_wait 
+----------
+ 
+(1 row)
+
+ status 
+--------
+ DO
+(1 row)
+
+ status 
+--------
+(0 rows)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+                                  result                                  
+--------------------------------------------------------------------------
+ TEST PASSED: metadata DDL and user SQL have no separate guard dependency
+(1 row)
