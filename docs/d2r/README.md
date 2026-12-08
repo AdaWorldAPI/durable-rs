@@ -7,7 +7,7 @@ This set amends PR #3 (base `1aa7bbb`). It is **documentation and audit only**. 
 | `00-evidence-ledger.md` | Revision pins plus every fact the other files rely on, each with `repo@commit:path:line` and a grade |
 | `01-census.md` | 1. Corrected cross-repository census, plus corrections to the earlier PR #3 docs |
 | `02-capability-obligation-matrix.md` | 2. Capability × obligation matrix, pinned to revisions. 3. Existing-versus-missing execution boundary |
-| `03-composition-proposal.md` | 4. Minimal composition proposal (Duroxide calling into the gate, not the gate calling Duroxide). 6. Remaining durability gaps |
+| `03-composition-proposal.md` | 4. Minimal composition proposal (§1–2 superseded by `06`). 6. Remaining durability gaps |
 | `04-falsifiers.md` | 5. Independent falsifiers F21–F37 with paired negative controls. None has been run |
 | `05-polyfill-durable-functions-crosswalk.md` | 7. Crosswalk from Method Polyfills to Durable Functions (§2 superseded by `06`) |
 | `06-durability-through-immutability.md` | Reconciliation after the EXO-552 ruling: composition, trajectory, what can be re-derived, what needs evidence, Microsoft comparison by guarantee, delegation |
@@ -31,7 +31,6 @@ If an earlier doc and this set disagree, this set is canonical. The specific con
 | `d2-correction-external-boundary.md:27-28`, `take_result()` is `None` iff the hard gate refused | **CORRECTED** | `01-census.md`; ledger A8, A9 |
 | `d2-correction-external-boundary.md:82`, RBAC is checked at execution time | **CORRECTED**: false when a `Committed` invocation is re-dispatched, and RBAC is skipped when `required_role` is `None` | `01-census.md`; ledger A2, A3, A6 |
 | `d2-correction-external-boundary.md:105`, session persistence EXISTS | **QUALIFIED**: the session is a last-writer-wins snapshot, and the z8run node saves only at `WaitingForInput` | `01-census.md`; ledger B2, B3, B8 |
-
 | `03-composition-proposal.md` §1–2: Duroxide activity as the unit of execution (Duroxide calling into the gate) | **SUPERSEDED by `06`** (ruling in EXO-552, 2026-12-08: durability through immutability). Duroxide is a reference and a possible provider of effect execution, not the architecture. §3–§5 (compliance separation, G1–G19, next gate) stand |  `06` §0, §6 |
 | `05-polyfill-durable-functions-crosswalk.md` §2: is a DT64 method an orchestration or an activity | **SUPERSEDED by `06`**: a Method Polyfill is immutable behaviour, never a Durable Function, workflow or activity. The §1 concept table stands as a comparison of observable guarantees | `06` §2, §5 |
 
