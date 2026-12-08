@@ -14,7 +14,6 @@
 //! | B  | `Vec<SweepSlot>::clone` (R1, `seal_cycle`'s retry cache, `cycle_driver.rs:459`) | the same operation on same-shaped casts |
 //! | C  | `DetachedCycleBatch::freeze` (R2 image clone + H hash) | production |
 //! | D  | payload column through `FixedSizeBinaryBuilder::append_value` (R3, as `build_batch` does) | reproduced: `build_batch` is private |
-//! | D' | payload column from one contiguous `Vec<u8>` by `Buffer::from_vec` | the alternative #2333 §7 step 2 names |
 //! | E  | the whole seal through `LanceCycleWriter` (B, C, D, Lance encode, write, manifest) | production, timed from submit to `Settled::Applied` |
 //! | F  | Lance append of the prebuilt `RecordBatch` alone (encode + write + manifest) | the I/O floor E contains |
 //!
@@ -178,7 +177,7 @@ fn print(r: &Row) {
     }
 }
 
-/// Stages A–D' for one cycle of `tiles` tiles, on this thread.
+/// Stages A–D for one cycle of `tiles` tiles, on this thread.
 async fn resident(tiles: usize, dir: &std::path::Path) -> Row {
     let data = lanes(tiles);
     let lane_bytes = (tiles * ROWS * 4) as u64;
@@ -234,23 +233,10 @@ async fn resident(tiles: usize, dir: &std::path::Path) -> Row {
         b.finish()
     });
     stages.push(("D", bytes, calls, us));
-
-    // D': one contiguous buffer becoming the column by move. Its one
-    // allocation is the single transfer #2333 §7 step 2 keeps; the column
-    // itself allocates no payload bytes.
-    let (contig, bytes, calls, us) = measure(|| {
-        let mut buf = Vec::with_capacity(batch.image.len() * CAST);
-        for payload in batch.image.values() {
-            buf.extend_from_slice(payload);
-        }
-        buf
-    });
-    stages.push(("D'1", bytes, calls, us));
-    let (col2, bytes, calls, us) = measure(|| {
-        FixedSizeBinaryArray::new(CAST as i32, arrow_buffer::Buffer::from_vec(contig), None)
-    });
-    stages.push(("D'2", bytes, calls, us));
-    assert_eq!(col2.value(0), col.value(1), "same bytes either way");
+    assert_eq!(
+        arrow_array::Array::len(&col),
+        1 + batch.landings.len() + batch.image.len()
+    );
     Row {
         tiles,
         lane_bytes,
@@ -310,11 +296,8 @@ async fn durable(tiles: usize, dir: &std::path::Path) -> (f64, f64) {
         .collect();
     let mut cols = cols;
     let payload_at = schema.index_of("payload").unwrap();
-    cols[payload_at] = Arc::new(FixedSizeBinaryArray::new(
-        CAST as i32,
-        arrow_buffer::Buffer::from_vec(vec![7u8; n * CAST]),
-        None,
-    ));
+    cols[payload_at] =
+        Arc::new(FixedSizeBinaryArray::try_from_iter(std::iter::repeat_n([7u8; CAST], n)).unwrap());
     let batch = RecordBatch::try_new(schema.clone(), cols).unwrap();
     let path = dir.join("f.lance");
     let seed = RecordBatch::new_empty(schema.clone());
@@ -349,8 +332,7 @@ fn workdir(name: &str) -> std::path::PathBuf {
 /// T1. The ledger at 64, 1024 and 4096 tiles (64 KiB, 1 MiB, 4 MiB of lane
 /// values). FAILS IF: the resident stages allocate less than one lane's
 /// worth of payload bytes before Lance (the measurement would not be
-/// measuring the copies), or the contiguous column allocates payload bytes
-/// (D'2 must be a move).
+/// measuring the copies).
 #[tokio::test(flavor = "current_thread")]
 async fn t1_byte_ledger_owner_to_lance() {
     for tiles in [64usize, 1024, 4096] {
@@ -363,9 +345,5 @@ async fn t1_byte_ledger_owner_to_lance() {
         let stage = |id: &str| row.stages.iter().find(|s| s.0 == id).unwrap().1;
         let before_lance = stage("A") + stage("B") + stage("C") + stage("D");
         assert!(before_lance >= row.lane_bytes, "the copies are visible");
-        assert!(
-            stage("D'2") < CAST as u64,
-            "Buffer::from_vec copies nothing"
-        );
     }
 }

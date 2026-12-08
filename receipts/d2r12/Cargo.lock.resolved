@@ -1456,7 +1456,6 @@ name = "d2r-restart"
 version = "0.0.0"
 dependencies = [
  "arrow-array",
- "arrow-buffer",
  "arrow-schema",
  "async-trait",
  "bytes",

@@ -32,9 +32,6 @@ Every run used `cargo test --locked`. The exact resolution is in `receipts/d2r11
 | `disable-cas-checkout-first.log` | `cas` checking out its base before reconciling: P7b red (c2 reads `BaseGone`, not `Reconciled`) |
 | `disable-q4-hold-after-seal.log` | Q4 with the abandoned claim sealed before the kill: red |
 | `publish-modes-undeclared-key.log` | the first P run, before the key was declared: `merge` inserts duplicates under a race |
-| `run-capture_retention.log` | §10.5 G0, G1 (`probes/d2r-capture`, arrow 59 only, no Lance, rustc 1.100.1 from that probe's toolchain file): 2 passed |
-| `disable-capture-retention-deep-copy.log` | G1 with retention by deep copy (R1's shape): red, 524,488 bytes allocated |
-| `capture.Cargo.lock.resolved` | the resolution behind the two `capture` receipts |
 | `Cargo.lock.resolved` | the resolution behind every run above |
 
 Each process-level fault is placed with a printed hold line and a held-open stdin. No sleep places a fault. R2, R3 and R4 are the disables for R1, built into the suite.
@@ -329,17 +326,15 @@ The probe uses a counting global allocator, switched on per stage on the measuri
 | B | `Vec<SweepSlot>::clone`, `seal_cycle`'s retry cache (R1, `cycle_driver.rs:459`) | the same operation | **1.70×** | per slot |
 | C | `DetachedCycleBatch::freeze`: image clone into a `BTreeMap`, plus the hash (R2) | production | **1.88×** | per slot |
 | D | payload column through `FixedSizeBinaryBuilder::append_value`, as `build_batch` does (R3) | reproduced: `build_batch` is private | **3.03×** | builder growth |
-| D'1 | the same rows into one contiguous `Vec<u8>` | the alternative | **1.51×** | **1** |
-| D'2 | `FixedSizeBinaryArray::new(512, Buffer::from_vec(contig))` | the alternative | **56 B**, for any N | 1 |
 
-The ratios hold to two digits at all three sizes (1,024 tiles: A 2.84, B 1.69, C 1.87, D 3.00, D'1 1.50; 4,096 tiles: the same). The receipt lists them per size, together with timings.
+The ratios hold to two digits at all three sizes (1,024 tiles: A 2.84, B 1.69, C 1.87, D 3.00; 4,096 tiles: the same). The receipt lists them per size, together with timings.
 
-**Before Lance, today's path allocates about 9.4× the lane bytes per cycle (A+B+C+D). Built from one contiguous owned buffer, it would allocate 1.5×.**
+**Before Lance, today's path allocates about 9.4× the lane bytes per cycle (A+B+C+D).**
 
 Two findings go beyond #2333's representation table:
 
-- **Presence is padded to a cast.** A tile's presence part is 32 bytes (256 bits), and it travels as a full 512-byte cast. Hence D'1 is 1.5× and not 1.0×. This is a physical-encoding choice (a `FixedSizeBinary(512)` column), not a transport requirement.
-- **A NULL landing row still occupies its slot.** The landing payload is held but written NULL (R2b), and in a `FixedSizeBinary(512)` column a NULL row still reserves 512 bytes. This doubles D against D'1.
+- **Presence is padded to a cast.** A tile's presence part is 32 bytes (256 bits), and it travels as a full 512-byte cast. This is a physical-encoding choice (a `FixedSizeBinary(512)` column), not a transport requirement.
+- **A NULL landing row still occupies its slot.** The landing payload is held but written NULL (R2b), and in a `FixedSizeBinary(512)` column a NULL row still reserves 512 bytes, so D carries one 512-byte slot per landing on top of the image.
 
 **Physical encoding and I/O, apart (OBSERVED; timings in the receipt).**
 
@@ -359,7 +354,7 @@ Each row is one boundary on today's path.
 | 3 | `advance_lanes` → `LaneValues::payloads()` (R0) | → the frame | — | lane, tile, part (the row key, `dt64-lance/src/lib.rs:99-101`) | the cast payloads into the `CycleFrame` | **full-lane `Vec<u8>`, then 512-byte chunks: two copies** (A) | **one** copy is required under the current wiring: the frame owns `Vec<u8>` payloads because the writer job is moved through a channel into a task that has no owner context. The **second** (full-lane intermediate) copy has no constraint |
 | 4 | `seal_cycle` retry cache (R1) | the driver | — | — | — | a clone of every slot (B) | a retry after a failed seal. On the `MapLog` path the log already holds the pending cycle (`resolve`), so the clone has no constraint there (#2333 step 3) |
 | 5 | `DetachedCycleBatch::freeze` (R2, R2b) | the batch | — | slot order, `BTreeMap` | — | an image of every payload, and a landing payload kept but written NULL (C) | the hash (H) needs the bytes, not an owned image of them: it can hash in place. P3 shows the hash itself is necessary. No constraint is shown for the image |
-| 6 | `build_batch` (R3) | Arrow | — | row order | — | builder copy plus growth (D) | Arrow needs a buffer it owns. `Buffer::from_vec` takes one without copying (D'2), **given** an owned contiguous `Vec`. That shows the builder copy is avoidable. It does not show that the `Vec` itself was necessary: that is row 3's question |
+| 6 | `build_batch` (R3) | Arrow | — | row order | — | builder copy plus growth (D) | the physical format (`FixedSizeBinary(512)`). Phase A names it the copy boundary of `LanceCycleWriter`. Whether it is a copy beyond the one designed image is §10.4's question |
 | 7 | Lance encode, data and transaction writes | Lance | — | — | the buffers, into the writer | encoding buffers (F) | the physical format. Not a transport question |
 | 8 | the conditional manifest create | the store | — | the version | — | — | **the authoritative publication** (§6) |
 
@@ -380,7 +375,6 @@ From those two facts, under one owner that mutates in place and never waits:
 - **What a descriptor changes is when and which bytes, not whether.**
   - Eager, today: the copy is taken at submit, and the cycle carries exactly cycle *v*'s bytes.
   - Deferred, as designed: the copy is taken at flush, from the live store, and only the dirty ranges are read. Hot rows coalesce, so fewer bytes are copied in total.
-  - Either way, the one copy can be the Arrow buffer itself (`Buffer::from_vec`, D'2). That makes one copy a candidate under the measured representation (§10.5, G1), against 9.4× allocated today. It measures 1.5× of lane bytes with today's presence padding (D'1), and 1.0× without it.
 - **Deferred validity is its own contract, and it is OPEN.** Under flush-time resolution, the bytes published as cycle *v* may include writes from after *v*. Three things then need deciding:
   - what `batch_hash` attests (P3 reconciles a redelivered cycle by data);
   - what replay restores;
@@ -392,13 +386,12 @@ From those two facts, under one owner that mutates in place and never waits:
 
 ### 10.4 The historical design and where today's path left it
 
-**Sources read in full** (lance-graph at the pin `075602c`): `docs/ALIGNMENT_PRIMER.md`, `docs/SOA_BAKE_DEPLOYMENT.md`, `.claude/knowledge/zero-copy-lens-law.md`, `.claude/knowledge/s3-hydration-lifecycle.md`, `.claude/plans/persistence-cycle-wal-bootstrap-v1.md`, `examples/soa_to_lance.rs`, `tests/soa_verbatim.rs` and `examples/hydration_probe.rs`. Also read: `persistence-artifact-backed-commit-v1.md`, `split-tunnel-sparse-append-resident-fold.md`, `d-dr64-focus-lease-foreign-cache-v1.md`, `.claude/v3/INTEGRATION-PLAN.md` Addenda 6–8, and the module docs of `batch_writer.rs`, `persist_sink.rs` and `cycle_sink.rs`. Dates are commit dates from the GitHub API.
+**Sources read in full** (lance-graph at the pin `075602c`): `docs/ALIGNMENT_PRIMER.md`, `docs/SOA_BAKE_DEPLOYMENT.md`, `.claude/knowledge/zero-copy-lens-law.md`, `.claude/knowledge/s3-hydration-lifecycle.md`, `.claude/plans/persistence-cycle-wal-bootstrap-v1.md`, `tests/soa_verbatim.rs` and `examples/hydration_probe.rs`. Also read: `persistence-artifact-backed-commit-v1.md`, `split-tunnel-sparse-append-resident-fold.md`, `d-dr64-focus-lease-foreign-cache-v1.md`, `.claude/v3/INTEGRATION-PLAN.md` Addenda 6–8, and the module docs of `batch_writer.rs`, `persist_sink.rs` and `cycle_sink.rs`. Dates are commit dates from the GitHub API.
 
 What is already settled and is not re-proposed here:
 
 - the 512-byte row's natural alignment;
 - verbatim full-zip storage of `FixedSizeBinary(512)`;
-- adoption through `Buffer::from_vec`, with a pointer-equality witness;
 - the mmap-backed working view of a hydrated file.
 
 **No source names a "two-buffer" persistence design in those words.** A search for two-buffer, double-buffer, two-copy and write-buffer across the plans and knowledge docs finds only the renderer's double buffer, which is not persistence, and D-CE64-NEXTSTATE-0's "the mailbox does not double-buffer". The design the owner remembers is nonetheless stated piecewise, in three documents that agree with each other:
@@ -412,16 +405,15 @@ Taken together, they describe **two representations of a published row and no mo
 - the owner's live backing, mutated in place and borrowed for work;
 - one detached image of the cycle's dirty rows, built once.
 
-Arrow adopts the image's allocation, and those bytes become the durable rows. Reading back is the mmap of the verbatim file (bake §4b) or the resident records (split tunnel), never a third copy kept beside the second.
+Those bytes become the durable rows through the existing writer path. Reading back is the mmap of the verbatim file (bake §4b) or the resident records (split tunnel), never a third copy kept beside the second.
 
-#### The five things, kept apart
+#### The four things, kept apart
 
 | | what it is | designed | today, at the pin |
 |---|---|---|---|
 | **physical backing allocation** | the bytes the owner mutates | `MailboxSoA` inline arrays and the intake `OwnedLane` `Vec`s. One owner, `&mut` only | as designed (§10.2 row 1) |
 | **borrowed working view** | reading without owning | in memory: `borrow_all` / `Published<'a>` (#2160), scoped to one publication. After hydration: `mmap(file)[off..off+rows*512]` as `&[NodeRow]`, sound because the slab is verbatim and 64-byte aligned (`soa_verbatim.rs:205`, `:375`). Split tunnel: resident records | the in-memory glove is witnessed (§8). The mmap view is a documented deployment pattern: a search of `crates/**/*.rs` finds no crate mapping the slab, a navigation result and not proof of absence. Lance itself does not mmap (`lance-cache-surface.md`) |
 | **sparse write buffer** | the one owned copy of a cycle's dirty rows | **one** detached coalesced image of the dirty rows (#878; DRF §6.3). Addendum-6/7 (2026-07-02) instead read the live store at flush, with no detached buffer at all | **three** owned copies, none of them coalesced into a single image: `SweepSlot` payloads (A, with a full-lane intermediate), the R1 retry clone (B) and the R2 freeze image (C) |
-| **allocation ownership transfer** | handing the buffer to Arrow without a copy | `Buffer::from_vec`, adopting the allocation. Witnessed by the pointer check in `soa_to_lance.rs:147-188` (`df1d0832`, 2026-08-07) | **not applied to the cycle writer.** `build_batch` appends through `FixedSizeBinaryBuilder` (D), and Phase A (`7d8d2248`, 2026-08-09) recorded this as "the honest copy boundary" |
 | **durable representation** | the bytes after the manifest create | a verbatim `FixedSizeBinary(512)` full-zip slab. The cycle sink writes frame, landing and image row kinds, with the landing payload NULL | as designed, plus the two encoding costs of §10.1: presence padded to a 512-byte cast, and NULL landing slots that still reserve 512 bytes each |
 
 #### Supersession history
@@ -433,8 +425,8 @@ Arrow adopts the image's allocation, and those bytes become the durable rows. Re
 | 2026-07-02 | `e0027b02` | Addendum-7: no refusal. Coalescing comes from reading the live store at flush (last-state-wins) | stands in the docs. Once there is no freeze, the flush-time read races the owner's mutation: this is §10.3's one-copy inference (an inference under premises, §10.5; not a lower bound) and OPEN deferred validity |
 | 2026-07-02 | `a9ed99cb` | W1b implemented: `SweepSlot.payload` holds owned bytes ("bytes here") | **the first divergence**, the starting point of A |
 | 2026-08-02 | `c82a3367` | `cycle_driver` instantiates `BatchWriter<Vec<u8>>`. #878 accepts the duplication as probe-only and requires a single image in the concrete sink | B and C enter here. The concrete-sink requirement was met for **persisted** bytes (landings written NULL), not for in-memory ones |
-| 2026-08-07 | `df1d0832` | bake: verbatim slab, `Buffer::from_vec` adoption with a pointer witness, the mmap deployment pattern | stands, on the bake path only |
-| 2026-08-09 | `7d8d2248` | Phase A: the concrete `LanceCycleWriter`. Builder copy and `to_vec` on read, named as the copy boundary. It records the `BatchWriter<Vec<u8>>` contradiction "not silently corrected" | stands. D enters here, two days after the bake had shown adoption |
+| 2026-08-07 | `df1d0832` | bake: verbatim slab and the mmap deployment pattern | stands, on the bake path only |
+| 2026-08-09 | `7d8d2248` | Phase A: the concrete `LanceCycleWriter`. Builder copy and `to_vec` on read, named as the copy boundary. It records the `BatchWriter<Vec<u8>>` contradiction "not silently corrected" | stands. D enters here |
 | 2026-10-10 | — | split tunnel: sparse append plus resident fold | stands, as a pattern measured in a consumer |
 | 2026-10-24 | — | DRF §6: one complete row image per changed destination, without a second writer. The zero-copy law's DR64³ cache exception (scoped, a HYPOTHESIS until DRF-P2) | stands as reference design. §6.5 repeats Phase A's copy boundary |
 
@@ -447,7 +439,7 @@ Arrow adopts the image's allocation, and those bytes become the durable rows. Re
 | A | 2.85× | ≈1.0× is the designed write buffer: one copy per dirty byte, which #878 and DRF describe and §10.3's one-copy inference expects (§10.5: an inference, not a lower bound). The full-lane intermediate and the per-cast padding go beyond it | about 1.0× designed, the rest divergence |
 | B | 1.70× | in no design. #878 already lists "`SweepSlot` owns payload bytes" as a probe-only duplication | divergence |
 | C | 1.88× | the exact in-memory duplication #878 names (owned payload plus freeze image), never closed after the probe | divergence |
-| D | 3.03× | Phase A's builder instead of the bake's adoption. Doubled by NULL landing slots | divergence (the transfer), plus encoding (the NULL slots) |
+| D | 3.03× | Phase A's builder copy of the image, which #878's one image does not include. Raised by NULL landing slots | divergence, plus encoding (the NULL slots) |
 
 This changes the framing of §10.3, not its result. §10.3 tells the history as "the descriptor was designed and is unwired". The full record holds **two** designs that have never been reconciled in writing:
 
@@ -459,14 +451,14 @@ The later documents describe the second. DRF §6.5 releases a focus lease only w
 Under either design, today's path goes beyond the record in the same three places:
 
 - more than one owned copy before Arrow (A's intermediate, B, C);
-- a builder copy where adoption was available (D);
+- a builder copy of an image that already exists (D);
 - an encoding that pays for NULL and padding bytes.
 
 None of these needs a new buffer, a new writer or a new owner to remove; §12 step 2 removes them inside the existing path. No production code is changed by this section, and D3 is not approved.
 
 ### 10.5 Capture time and publication horizon: one chain, two capture points
 
-**Assignment.** EXO-552 coordination `3bafad59`. Read DRF §6 together with Addenda 6 and 7, and decide whether five things are successive stages that can coexist: the descriptor cast, an owner-local capture, the detached write buffer, the allocation transfer and the durable publication.
+**Assignment.** EXO-552 coordination `3bafad59`. Read DRF §6 together with Addenda 6 and 7, and decide whether four things are successive stages that can coexist: the descriptor cast, an owner-local capture, the detached write buffer and the durable publication.
 
 **Grades.** Everything below is a **reconciliation hypothesis** (H) unless it is marked IN SOURCE or OBSERVED. It is not a new design and not a choice made by Jan. MailboxFleet is quarantined, and nothing here proposes it, or any other resolver, writer, snapshot mechanism or registry.
 
@@ -477,43 +469,20 @@ None of these needs a new buffer, a new writer or a new owner to remove; §12 st
 | S1 | **descriptor cast**: names (mailbox, dirty range, cycle), carries no bytes | Addendum-6 point 1; `batch_writer.rs:30-39` and `persist_sink.rs:193` (IN SOURCE) | the owner, unchanged |
 | S2 | **owner-local capture**: dirty positions → canonical rows, coalesced by destination, one complete row image each | DRF §6.1–6.3 (IN SOURCE). Addendum-7's "the sink reads the LIVE backing store at flush" names the same read | **the one copy** out of the owner's `&mut` regime |
 | S3 | **detached write buffer**: the capture, kept until the outcome is known | #878 "one detached coalesced dirty-row image"; DRF §6.4: "an ambiguous commit reconciles using the **same frozen batch**, never newly sampled mutable SoA bytes" (IN SOURCE) | the capture's allocation |
-| S4 | **allocation transfer**: Arrow adopts the capture | bake `soa_to_lance.rs:147-188` (OBSERVED). **G1** below | the same allocation |
-| S5 | **durable publication**: the conditional manifest create | §6, C0–C2 (OBSERVED locally) | the store |
+| S4 | **durable publication**: the conditional manifest create | §6, C0–C2 (OBSERVED locally) | the store |
 
 **H1. These stages are successive and can coexist.** Eager and deferred are not two architectures. They are the same chain with S2 at a different point:
 
 - **Eager** puts S2 at S1. That is what today's `MapLog::advance_lanes` does: `LaneValues::payloads` captures at the cast (#14 C1/C2), and the descriptor never exists.
 - **Deferred** puts S2 later, at a flush point.
 
-In both, S3 to S5 are identical. What Addendum-7 calls coalescing is S2's coalescing. A capture taken later sees more writes per row, so fewer bytes are captured in total.
+In both, S3 and S4 are identical. What Addendum-7 calls coalescing is S2's coalescing. A capture taken later sees more writes per row, so fewer bytes are captured in total.
 
 **What the record already rules out, under H1 (IN SOURCE):**
 
 1. **The live read happens once, at S2, and never again for the same cycle.** DRF §6.4 forbids re-sampling live bytes on an ambiguous outcome. Addendum-7's flush-time read is therefore lawful only as S2. A retry that re-reads the live store would publish bytes other than the ones the first attempt may already have committed. That is the case P3 tells apart only by `batch_hash`.
 2. **S2 runs where the owner's bytes are lawfully readable.** That is either the owner itself, through `&mut self`, or a scope it lends, `Published<'a>` (`mailbox_soa.rs:235-247`). It is not a background task holding a borrow: `Published` cannot outlive its scope, and the owner never waits (§10.3). #14 §4–5 reaches the same conclusion and names the missing invocation: the writer has no owner or source context at flush.
 3. **Partial-facet coalescing is not last-state-wins.** DRF §6.2 says an unqualified "last payload wins" is wrong when several sources update different facets of one 512-byte row. Addendum-7's last-state-wins is sound for an owner capturing **its own** full rows, because the live row already contains every facet's latest write. It is not sound for a write-back into a row the writer does not own. These are two cases, and they must not be merged.
-
-**G1 / G0, OBSERVED** (`probes/d2r-capture`, arrow only; `receipts/d2r11/run-capture_retention.log`).
-
-The setup: 1,024 dirty rows of 512 bytes, captured once, adopted by `Buffer::from_vec`, then held for a retry by `RecordBatch::clone`. The owner then mutates every lane byte.
-
-| step | bytes allocated | address |
-|---|---|---|
-| capture | 524,288 = the payload | — |
-| adoption | 200 (column and batch metadata) | the capture's own allocation |
-| retention | **16** | the same buffer |
-
-The retained bytes are the captured bytes, not the owner's later state.
-
-G0 is the can-it-fire case: a deep copy of the column is counted, at or above the payload size, and lands at another address. The disable retains by deep copy, which is what R1's `Vec<SweepSlot>::clone` does. It allocates 524,488 bytes and turns G1 red (`disable-capture-retention-deep-copy.log`).
-
-**What G1 shows.** Under the measured representation, S3 and S4 together cost no payload bytes beyond the one capture. So the retry cache can be the adopted buffer itself, and R1 (stage B, 1.70×) is not needed to hold "the same captured bytes".
-
-**What G1 does not show:**
-
-- that Lance's write path leaves the batch's buffers intact for a second attempt (no Lance write is run here);
-- that an ambiguous outcome can be detected;
-- anything about when S2 may happen.
 
 #### Generation attribution: what a capture can lawfully be labelled with
 
@@ -523,7 +492,7 @@ Consequences:
 
 - **No per-row generation stamp in the owner is a lawful attribution for captured bytes today.** A capture labelled "cycle *v*" asserts something the owner does not record.
 - **The attribution source in source is the publication scope plus content:** the bytes read under one `Published`, identified by their own hash.
-  - That is enough for retry and reconciliation: P3 reconciles by data, and G1 retains the identical bytes.
+  - That is enough for retry and reconciliation: P3 reconciles by data, and D2-R12 H2-2 shows a retained `DetachedCycleBatch` reconciles.
   - It is not enough to say which of the owner's logical cycles produced a deferred capture.
 
 #### Unresolved timing and authority (OPEN; owner decisions, not research results)
@@ -534,7 +503,7 @@ Consequences:
 | T2 | **The publication horizon of a deferred capture.** Cycle *v*'s frame may carry writes from after *v*. Is the published horizon "at least *v*" (Addendum-7: the replay target is the row's latest state), or exactly *v*? | Addendum-7 implies "at least *v*". No frame field states it, and §3's chain identity is per logical cycle |
 | T3 | **The generation label.** What a frame's cycle id asserts about its bytes, given that the owner's cycle stamps are not byte revisions | IN SOURCE above. No owner-side revision exists |
 | T4 | **What `batch_hash` attests.** It attests the content and identity inputs it hashes (the canonical landings), by construction. It does not attest semantic generation truth: a correct hash over mislabelled bytes is still a correct hash (D2-R12 H2-1) | regraded (review `e8f8f430`): not an open owner choice; what remains open is T3 |
-| T5 | **Ambiguity detection.** An outcome is classed ambiguous, failed or succeeded at the existing cycle-store boundary (`SealFailure`, poison, `Settled::OutcomeUnknown`) | regraded (review `e8f8f430`): an **existing boundary**, not an owner choice. G1 only shows retention is free; D2-R12 H2-2 shows a retained capture reconciles |
+| T5 | **Ambiguity detection.** An outcome is classed ambiguous, failed or succeeded at the existing cycle-store boundary (`SealFailure`, poison, `Settled::OutcomeUnknown`) | regraded (review `e8f8f430`): an **existing boundary**, not an owner choice. D2-R12 H2-2 shows a retained capture reconciles |
 | T6 | **Partial-facet updates across owners** (DRF §6.2) | regraded (review `e8f8f430`): belongs to the registered mutation authority investigation (EXO-555), not transport. It is not modelled here as a writer mutating another owner's row |
 
 **H2, the next research question.** If S2 is deferred, is "at least *v*" a lawful horizon for a frame under §3's chain and the D2-R10 restore? Concretely: can a restore of cycle *v* return bytes written in cycle *v*+1 without breaking any existing invariant (route claims §4; `scan_image` coalescing)? This needs a witness, not a reading. It belongs to whoever takes T1–T2. **Answered in `12-deferred-capture.md` (D2-R12):** no. A frame labelled *v* that carries *v*+1 bytes restores without error but mislabels exact *v* (H2-1). The lawful deferred form publishes at the cycle the bytes reflect.
@@ -550,10 +519,7 @@ Consequences:
   - the owner mutates in place;
   - it never waits for the write;
   - there is no copy-on-write;
-  - the durable bytes must be the bytes of one capture;
-  - Arrow needs an owned buffer.
-
-  1.0× is a **candidate under the measured representation** (G1 plus D'2), not a floor. A different representation, for example per-row allocations that the owner hands over and replaces, moves the cost rather than removing it. That was not measured here.
+  - the durable bytes must be the bytes of one capture.
 
 ### 10.6 Cross-reference: durable-rs #14 (independent source audit)
 
@@ -563,10 +529,10 @@ Consequences:
 |---|---|---|
 | C1, C2 (full-lane LE temporary; per-cast zeroed allocation plus copy) | A | the same operations. #14 places them before `try_submit` in source; A measures their allocation |
 | M0 (`try_submit` moves, no clone) | row 3, "transferred" | agree |
-| C3 (`casts.clone()` retry cache) | B | agree that it is not required by fire-and-forget or Arrow. §10.5 G1 adds that the retry can hold the adopted buffer at 16 bytes |
+| C3 (`casts.clone()` retry cache) | B | agree that it is not required by fire-and-forget. On the `MapLog` path the log already holds the pending cycle (row 4) |
 | C4 (`freeze` image clone) | C | agree: it is a cost of the dual-owned representation, not of coalescing |
 | H1 (hash traversal) | inside C | agree: a traversal, not an allocation |
-| C5 (`FixedSizeBinaryBuilder`) | D | #14 calls it the justified **encoding boundary**, and it is where the physical format is fixed. That does not make the builder copy necessary: after a capture, copying through the builder is additional payload movement, while adopting the capture (D'2, G1) is not. G1 is an isolated representation witness, not a Lance path (corrected per review `e8f8f430`; this row first read "either way, one copy") |
+| C5 (`FixedSizeBinaryBuilder`) | D | #14 calls it the justified **encoding boundary**, and it is where the physical format is fixed. Agree |
 | R1 (`scan_image` `to_vec`) | §4, restore | agree: outside the forward path |
 | §4–5: the missing owner or source resolver at flush | §10.5 point 2 and T1 | the same gap. §10.5 adds the generation-label fact (T3) |
 
@@ -575,7 +541,7 @@ Consequences:
 - This document's "bytes allocated bound bytes copied" and "lower bound" are regraded in §10.5. #14 makes no runtime claim, so there is nothing to reconcile there.
 - The pins differ: `075602c` here, `719c575` in #14. Main moved only xlog `cube/prepared.rs` and touched no write path (§13 baseline). The line numbers cited here are at `075602c`.
 
-**Still to adopt or challenge.** #14's PROPOSED gates 1–6 (§7 there) fit S1–S5 above. Gate 3 ("freeze selects descriptors without C4 payload cloning") is consistent with G1. Gate 2 (fail closed on stale or foreign resolution) is T1's open half.
+**Still to adopt or challenge.** #14's PROPOSED gates 1–6 (§7 there) fit S1–S4 above. Gate 2 (fail closed on stale or foreign resolution) is T1's open half.
 
 ## 11. The durability obligation matrix under one owner
 
@@ -592,7 +558,7 @@ The one-owner ruling (EXO-555, lance-graph #2333) changes which obligations are 
 | redelivery reconciled before a new claim | contract | §4 | **PARTIAL**: restore is the authority; there is no pre-claim containment check |
 | completeness after retention | contract | §3 | **OPEN** (design only) |
 | machine crash / fsync | store | — | **UNVERIFIED** |
-| owner-to-publication transport | contract | §10 | **PARTIAL**: 9.4× allocated today, 1.0× a candidate under the measured representation (§10.5); capture point and publication horizon open (T1–T4) |
+| owner-to-publication transport | contract | §10 | **PARTIAL**: 9.4× allocated today (§10.1); capture point and publication horizon open (T1–T4) |
 | external effects | **separate** from cycle durability | Microsoft K3 is an external-effect witness only | out of scope here |
 
 ## 12. A minimal convergence sequence
@@ -602,11 +568,10 @@ Nothing here adds an owner, a tuple carrier, a writer, a snapshot mechanism, a W
 1. **Decide the publication semantics of a cycle's bytes:** as of seal (eager: one detached coalesced dirty-row image, the #878 and DRF §6 design) or as of flush (deferred: a descriptor read from the live store, the Addendum-6/7 design). §10.4 records both and their history. Every transport step below that touches `SweepSlot` or the writer job is gated on this. *Owner: architecture review, not this session.*
 2. **Steps that hold under either answer:**
    1. Remove `payloads()`'s full-lane intermediate copy (row 3, the second copy).
-   2. Build the payload column with `Buffer::from_vec` from one contiguous owned buffer (row 6; D → D'2).
-   3. Drop the R1 retry clone on the `MapLog` path (row 4).
-   4. Drop the R2 image and R2b, hashing in place. The falsifier is a `batch_hash` byte-identical to today's.
+   2. Drop the R1 retry clone on the `MapLog` path (row 4).
+   3. Drop the R2 image and R2b, hashing in place. The falsifier is a `batch_hash` byte-identical to today's.
 3. **Under the answer from step 1:**
-   - **Eager:** keep one transfer at submit. The floor is 1.0× plus encoding.
+   - **Eager:** keep one capture at submit.
    - **Deferred:** give the writer the owner and source context at flush (the descriptor `(mailbox, dirty range, cycle)`, already specified). Define the resolution point at which the owner yields. Define what `batch_hash` attests for a coalesced cycle.
 4. **Physical encoding**, separately: presence padding and NULL slots in `FixedSizeBinary(512)`.
 5. **Topology:** establish whether processes overlap. Only if they can does `cas` enter `LanceCycleWriter` (D3, unapproved).
@@ -634,7 +599,7 @@ These are the design this ledger converges on. Lance-graph #2332 should be check
 **PARTIAL**
 
 1. **Redelivery:** restore is the authority, but there is no pre-claim containment check (§4).
-2. **Transport:** the ledger and the authority map are measured (§10.1–10.2), and the divergence from the historical design is traced per stage (§10.4). 1.0× is shown as a candidate for the Arrow stage and for retry retention only (D'2, G1); no Lance write was run with it.
+2. **Transport:** the ledger and the authority map are measured (§10.1–10.2), and the divergence from the historical design is traced per stage (§10.4).
 3. **Relational landing:** R1 witnesses **zero associative lookups**, a **correct correspondence** (bag and order against the oracle), and **correct durable recovery** (a fresh-process restore). It does **not** witness zero payload copies or zero allocations: its landing goes through row 3 and then rows 4–6.
 4. **Interner ids vs placed coordinates:** codegraph interner ids are not placed coordinates. The `pos.at` mapping (`Positions::of_id`) is the existing position table and stays the only mapping authority. R1 lands coordinates and decodes only at the edge, through the landed map.
 
@@ -659,16 +624,6 @@ cp receipts/d2r11/Cargo.lock.resolved probes/d2r-restart/Cargo.lock
 
 ```bash
 cd probes/d2r-restart && CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0 cargo test --locked --test publish_modes --test commit_point --test route_claims --test relational_landing -- --nocapture --test-threads=1
-```
-
-The §10.5 witness needs no sibling checkout:
-
-```bash
-cp receipts/d2r11/capture.Cargo.lock.resolved probes/d2r-capture/Cargo.lock
-```
-
-```bash
-cd probes/d2r-capture && cargo test --locked -- --nocapture --test-threads=1
 ```
 
 The sibling checkouts must sit at the pinned revisions beside this repository, as for D2-R8 through D2-R10.
