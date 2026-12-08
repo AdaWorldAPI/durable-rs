@@ -430,7 +430,7 @@ Arrow adopts the image's allocation, and those bytes become the durable rows. Re
 |---|---|---|---|
 | 2026-06-06 | — | `cycle-coherent-soa-snapshot-v1`: copy-on-write column snapshots, swapped with an `Arc` | excluded by the one-owner ruling (no snapshot isolation) |
 | 2026-07-02 | `9dfaf407` | Addendum-6: the cast carries a descriptor, read at flush through `NodeRowPacket::as_le_bytes`. "No double-buffering, no copies". A mutation freeze on rows while they sink | the freeze is withdrawn by Addendum-7. The descriptor stands in `batch_writer.rs:30-39` and `persist_sink.rs:193`, unwired |
-| 2026-07-02 | `e0027b02` | Addendum-7: no refusal. Coalescing comes from reading the live store at flush (last-state-wins) | stands in the docs. Once there is no freeze, the flush-time read races the owner's mutation: this is §10.3's lower bound and OPEN deferred validity |
+| 2026-07-02 | `e0027b02` | Addendum-7: no refusal. Coalescing comes from reading the live store at flush (last-state-wins) | stands in the docs. Once there is no freeze, the flush-time read races the owner's mutation: this is §10.3's one-copy inference (an inference under premises, §10.5; not a lower bound) and OPEN deferred validity |
 | 2026-07-02 | `a9ed99cb` | W1b implemented: `SweepSlot.payload` holds owned bytes ("bytes here") | **the first divergence**, the starting point of A |
 | 2026-08-02 | `c82a3367` | `cycle_driver` instantiates `BatchWriter<Vec<u8>>`. #878 accepts the duplication as probe-only and requires a single image in the concrete sink | B and C enter here. The concrete-sink requirement was met for **persisted** bytes (landings written NULL), not for in-memory ones |
 | 2026-08-07 | `df1d0832` | bake: verbatim slab, `Buffer::from_vec` adoption with a pointer witness, the mmap deployment pattern | stands, on the bake path only |
@@ -444,7 +444,7 @@ Arrow adopts the image's allocation, and those bytes become the durable rows. Re
 
 | stage | ratio | against the design | kind |
 |---|---|---|---|
-| A | 2.85× | ≈1.0× is the designed write buffer: one copy per dirty byte, which #878 and DRF describe and §10.3's lower bound requires. The full-lane intermediate and the per-cast padding go beyond it | about 1.0× designed, the rest divergence |
+| A | 2.85× | ≈1.0× is the designed write buffer: one copy per dirty byte, which #878 and DRF describe and §10.3's one-copy inference expects (§10.5: an inference, not a lower bound). The full-lane intermediate and the per-cast padding go beyond it | about 1.0× designed, the rest divergence |
 | B | 1.70× | in no design. #878 already lists "`SweepSlot` owns payload bytes" as a probe-only duplication | divergence |
 | C | 1.88× | the exact in-memory duplication #878 names (owned payload plus freeze image), never closed after the probe | divergence |
 | D | 3.03× | Phase A's builder instead of the bake's adoption. Doubled by NULL landing slots | divergence (the transfer), plus encoding (the NULL slots) |
@@ -533,9 +533,9 @@ Consequences:
 | T1 | **The capture point.** Eager (at the cast) or deferred (at a flush point). If deferred, who invokes S2, and where does the owner yield? | the record holds both (§10.4). #14 §5 shows the invocation is missing. This is §12 step 1 |
 | T2 | **The publication horizon of a deferred capture.** Cycle *v*'s frame may carry writes from after *v*. Is the published horizon "at least *v*" (Addendum-7: the replay target is the row's latest state), or exactly *v*? | Addendum-7 implies "at least *v*". No frame field states it, and §3's chain identity is per logical cycle |
 | T3 | **The generation label.** What a frame's cycle id asserts about its bytes, given that the owner's cycle stamps are not byte revisions | IN SOURCE above. No owner-side revision exists |
-| T4 | **What `batch_hash` attests.** The captured bytes (it does, by construction), or a logical generation | follows from T2 and T3 |
-| T5 | **Ambiguity detection.** That an outcome is ambiguous, rather than failed or succeeded, is decided at the existing cycle-store boundary (`SealFailure`, poison) | not changed here. G1 only shows that retention is free |
-| T6 | **Write-back into a row the writer does not own** (DRF §6.2 partial facets) | needs a declared per-operation reduction. Not transport |
+| T4 | **What `batch_hash` attests.** It attests the content and identity inputs it hashes (the canonical landings), by construction. It does not attest semantic generation truth: a correct hash over mislabelled bytes is still a correct hash (D2-R12 H2-1) | regraded (review `e8f8f430`): not an open owner choice; what remains open is T3 |
+| T5 | **Ambiguity detection.** An outcome is classed ambiguous, failed or succeeded at the existing cycle-store boundary (`SealFailure`, poison, `Settled::OutcomeUnknown`) | regraded (review `e8f8f430`): an **existing boundary**, not an owner choice. G1 only shows retention is free; D2-R12 H2-2 shows a retained capture reconciles |
+| T6 | **Partial-facet updates across owners** (DRF §6.2) | regraded (review `e8f8f430`): belongs to the registered mutation authority investigation (EXO-555), not transport. It is not modelled here as a writer mutating another owner's row |
 
 **H2, the next research question.** If S2 is deferred, is "at least *v*" a lawful horizon for a frame under §3's chain and the D2-R10 restore? Concretely: can a restore of cycle *v* return bytes written in cycle *v*+1 without breaking any existing invariant (route claims §4; `scan_image` coalescing)? This needs a witness, not a reading. It belongs to whoever takes T1–T2.
 
@@ -566,7 +566,7 @@ Consequences:
 | C3 (`casts.clone()` retry cache) | B | agree that it is not required by fire-and-forget or Arrow. §10.5 G1 adds that the retry can hold the adopted buffer at 16 bytes |
 | C4 (`freeze` image clone) | C | agree: it is a cost of the dual-owned representation, not of coalescing |
 | H1 (hash traversal) | inside C | agree: a traversal, not an allocation |
-| C5 (`FixedSizeBinaryBuilder`) | D | #14 calls it the justified membrane. D'2 and G1 show the membrane can adopt the capture instead of copying. These are compatible: either way, one copy |
+| C5 (`FixedSizeBinaryBuilder`) | D | #14 calls it the justified **encoding boundary**, and it is where the physical format is fixed. That does not make the builder copy necessary: after a capture, copying through the builder is additional payload movement, while adopting the capture (D'2, G1) is not. G1 is an isolated representation witness, not a Lance path (corrected per review `e8f8f430`; this row first read "either way, one copy") |
 | R1 (`scan_image` `to_vec`) | §4, restore | agree: outside the forward path |
 | §4–5: the missing owner or source resolver at flush | §10.5 point 2 and T1 | the same gap. §10.5 adds the generation-label fact (T3) |
 
