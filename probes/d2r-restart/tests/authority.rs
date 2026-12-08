@@ -557,3 +557,66 @@ fn c8_version_cleanup_erases_publication_position() {
     assert!(c2.iter().all(|f| f.ends_with("@v3/b1:N")), "{after}");
     assert!(after.contains("rows:c1=2,c2=4"), "{after}");
 }
+
+/// C9. The restored CONTENT after a race, not just the landing count. The
+/// existing `scan_image` (cycle_sink.rs:1200-1235) scans every image row of
+/// the cycle in physical order into one map keyed by row, so on a duplicate
+/// row the later physical payload replaces the earlier one. Pins whose
+/// payload `restore` would apply for cycle 2: the rebased, non-authoritative
+/// frame's. A GAP WITNESS for W-2: filtering `scan_sealed` alone would not
+/// change this; the image read must be filtered too.
+#[test]
+fn c9_restore_image_takes_the_non_authoritative_payload() {
+    let fills = [0x22u8, 0x33u8];
+    for round in 0..ROUNDS {
+        let dir = workdir(&format!("c9-{round}"));
+        seed(&dir);
+        let (wa, wb) = race(&dir, "2:22", "2:33");
+        let auth = authority(&dir);
+        let winner = check_race(&wa, &wb, &auth);
+        let rt = tokio::runtime::Runtime::new().unwrap();
+        let image = rt.block_on(async {
+            let w = LanceCycleWriter::open(dir.join("w.lance").to_str().unwrap())
+                .await
+                .unwrap();
+            w.scan_image(CycleId(2)).await.unwrap()
+        });
+        let got: Vec<u8> = image.values().map(|p| p[0]).collect();
+        println!(
+            "C9[{round}] authoritative fill {:02x}, image fills {got:02x?}",
+            fills[winner]
+        );
+        assert_eq!(image.len(), 2, "two rows");
+        assert!(
+            got.iter().all(|&f| f == fills[1 - winner]),
+            "image is the loser's payload"
+        );
+    }
+}
+
+/// C10. Reconciliation after C7 is captured by the non-authoritative frame.
+/// The existing `find_frame` (cycle_sink.rs:591-627) returns the first frame
+/// row of the cycle without checking base or publication position. After
+/// C7, no authoritative cycle-4 frame exists, yet a fresh writer offering
+/// cycle 4 reconciles against A's stale frame (same batch) or is refused
+/// with a hash conflict (different batch). A GAP WITNESS for W-1/W-3/W-4.
+#[test]
+fn c10_reconciliation_is_captured_by_a_stale_fresh_id_frame() {
+    let dir = workdir("c10");
+    seed(&dir);
+    let a = held(&dir, "4:44", "open");
+    run(&dir, "2:33,3:3a");
+    assert_eq!(a.release(), "c4:Committed(v4,c4)");
+    let same = run(&dir, "4:44:1");
+    let other = run(&dir, "4:55");
+    let auth = authority(&dir);
+    println!("C10 same batch: {same}\nC10 other batch: {other}\nC10 reader: {auth}");
+    let c4: Vec<&str> = frames_of(&auth)
+        .into_iter()
+        .filter(|f| f.starts_with("c4:"))
+        .collect();
+    assert_eq!(c4.len(), 1, "no new cycle-4 frame landed: {auth}");
+    assert!(c4[0].ends_with(":N"), "{auth}");
+    assert!(same.starts_with("c4:Reconciled("), "{same}");
+    assert!(other.contains("HashConflict(c4)"), "{other}");
+}
