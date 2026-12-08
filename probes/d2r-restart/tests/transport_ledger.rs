@@ -18,8 +18,10 @@
 //! | E  | the whole seal through `LanceCycleWriter` (B, C, D, Lance encode, write, manifest) | production, timed from submit to `Settled::Applied` |
 //! | F  | Lance append of the prebuilt `RecordBatch` alone (encode + write + manifest) | the I/O floor E contains |
 //!
-//! Bytes allocated is an upper bound on bytes copied: every stage here that
-//! allocates a payload-sized buffer fills it by copying.
+//! This measures bytes ALLOCATED, not bytes copied, storage size or
+//! throughput (D2-R11 §10.5). Every payload-sized buffer here is filled by a
+//! copy, but copies into existing buffers are not counted and a moving
+//! `realloc` copies more than its counted growth.
 
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::cell::Cell;
