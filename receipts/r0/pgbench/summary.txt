@@ -1,0 +1,5 @@
+pgbench interference check (B-06) — PG 17.6 sandbox, 2 vCPU
+idle:      tps = 7129.540180 (without initial connection time)
+with load: tps = 7707.849385 (without initial connection time)
+load: one 50-activity df orchestration (pg_sleep 50ms each) running during pgbench
+result: no measurable interference at this scale (sandbox noise level)

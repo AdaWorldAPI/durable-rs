@@ -1,0 +1,2 @@
+ERROR:  Failed with unknown error: extension "pg_durable" already exists
+CONTEXT:  PL/pgSQL function inline_code_block line 9 at RAISE

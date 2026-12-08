@@ -1,0 +1,9 @@
+postmaster pid: 114559
+23:10:56
+SIGKILL sent
+pg_ctl: another server might be running; trying to start server anyway
+waiting for server to start.... stopped waiting
+pg_ctl: could not start server
+Examine the log output.
+psql: error: connection to server at "127.0.0.1", port 55437 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
