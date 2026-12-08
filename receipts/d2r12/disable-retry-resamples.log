@@ -1,0 +1,39 @@
+# DISABLE retry-resamples: replace [let again = sink.commit_cycle(retained).await;] with [let again = sink.commit_cycle(resampled.clone()).await; drop(retained);]; h2_2 must go red
+warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
+    Finished `test` profile [unoptimized] target(s) in 5.02s
+     Running tests/deferred_capture.rs (target/debug/build/d2r-restart/4ec7a143563ee8c1/out/deferred_capture-4ec7a143563ee8c1)
+
+running 1 test
+test h2_2_retry_uses_the_captured_bytes_not_the_live_state ... H2-2 first: committed at DatasetVersion(1) hash=0xd35a53aabc51280c
+H2-2 retained retry: Err(HashConflict { cycle: CycleId(1), stored_hash: 15229577082675734540, offered_hash: 6122365332837111820 })
+
+thread 'h2_2_retry_uses_the_captured_bytes_not_the_live_state' (11471) panicked at tests/deferred_capture.rs:288:5:
+the retained capture reconciles
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: deferred_capture::h2_2_retry_uses_the_captured_bytes_not_the_live_state::{closure#0}
+   3: <core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>> as core::future::future::Future>::poll
+   4: <tokio::runtime::park::CachedParkThread>::block_on::<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>::{closure#0}
+   5: <tokio::runtime::park::CachedParkThread>::block_on::<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>
+   6: <tokio::runtime::context::blocking::BlockingRegionGuard>::block_on::<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>
+   7: <tokio::runtime::scheduler::multi_thread::MultiThread>::block_on::<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>::{closure#0}
+   8: tokio::runtime::context::runtime::enter_runtime::<<tokio::runtime::scheduler::multi_thread::MultiThread>::block_on<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>::{closure#0}, ()>
+   9: <tokio::runtime::scheduler::multi_thread::MultiThread>::block_on::<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>
+  10: <tokio::runtime::runtime::Runtime>::block_on_inner::<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>
+  11: <tokio::runtime::runtime::Runtime>::block_on::<core::pin::Pin<&mut dyn core::future::future::Future<Output = ()>>>
+  12: deferred_capture::h2_2_retry_uses_the_captured_bytes_not_the_live_state
+  13: deferred_capture::h2_2_retry_uses_the_captured_bytes_not_the_live_state::{closure#0}
+  14: <deferred_capture::h2_2_retry_uses_the_captured_bytes_not_the_live_state::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+
+failures:
+
+failures:
+    h2_2_retry_uses_the_captured_bytes_not_the_live_state
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.17s
+
+error: test failed, to rerun pass `--test deferred_capture`
+exit=101

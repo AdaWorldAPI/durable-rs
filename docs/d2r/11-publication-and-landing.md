@@ -537,7 +537,7 @@ Consequences:
 | T5 | **Ambiguity detection.** An outcome is classed ambiguous, failed or succeeded at the existing cycle-store boundary (`SealFailure`, poison, `Settled::OutcomeUnknown`) | regraded (review `e8f8f430`): an **existing boundary**, not an owner choice. G1 only shows retention is free; D2-R12 H2-2 shows a retained capture reconciles |
 | T6 | **Partial-facet updates across owners** (DRF §6.2) | regraded (review `e8f8f430`): belongs to the registered mutation authority investigation (EXO-555), not transport. It is not modelled here as a writer mutating another owner's row |
 
-**H2, the next research question.** If S2 is deferred, is "at least *v*" a lawful horizon for a frame under §3's chain and the D2-R10 restore? Concretely: can a restore of cycle *v* return bytes written in cycle *v*+1 without breaking any existing invariant (route claims §4; `scan_image` coalescing)? This needs a witness, not a reading. It belongs to whoever takes T1–T2.
+**H2, the next research question.** If S2 is deferred, is "at least *v*" a lawful horizon for a frame under §3's chain and the D2-R10 restore? Concretely: can a restore of cycle *v* return bytes written in cycle *v*+1 without breaking any existing invariant (route claims §4; `scan_image` coalescing)? This needs a witness, not a reading. It belongs to whoever takes T1–T2. **Answered in `12-deferred-capture.md` (D2-R12):** no. A frame labelled *v* that carries *v*+1 bytes restores without error but mislabels exact *v* (H2-1). The lawful deferred form publishes at the cycle the bytes reflect.
 
 #### Correction to this document's own wording (regraded, not deleted)
 
