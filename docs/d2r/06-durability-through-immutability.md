@@ -114,7 +114,7 @@ R2IL already returns a `Receipt { plan_id, method, frame: FrameRevisions, steps_
 There are exactly four, and each is new information. **PROPOSED:** each is landed as intake through the existing DR advance, with no second ledger.
 
 1. **Intake accepted.** An input enters the system. That is a DR advance, with a seal ticket before `advance_at` (OBSERVED pattern). Acknowledgment comes after the seal: the owner settles a ticket and does not wait.
-   - Contrast: the action-ws daemon acks **before** the gate (A11). That is the pattern to retire, not the one to copy.
+   - Contrast: the action-ws daemon persists nothing before its ack, and sends the ack with the result, so its ack is not acceptance (A11). That is the pattern to retire, not the one to copy.
 2. **Effect issued.** An irreversible `Mutation`- or `Execution`-class operation is dispatched to an external target.
 3. **Effect completed or refused by the external target.** This is an external observation, landed as intake. It is the landed-version witness that EXO-506 and EXO-494 ask for (G2).
 4. **Authorization granted at T**, when an effect must not be re-adjudicated on a later re-derivation (Q2 of the prior handoff).
