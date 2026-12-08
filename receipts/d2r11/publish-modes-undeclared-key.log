@@ -1,0 +1,146 @@
+warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
+    Finished `test` profile [unoptimized] target(s) in 0.48s
+     Running tests/publish_modes.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/2cd3362797ba0e7b/out/publish_modes-2cd3362797ba0e7b)
+
+running 9 tests
+test p1_concurrent_conflicting_publication ... P1[strict][0] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[strict][1] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[strict][2] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][3] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[strict][4] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][5] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][6] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[strict][7] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1 strict winners: A=4 B=4
+P1[cas][0] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][1] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][2] A: c2:Ok(v2)  B: c2:HashConflict(head2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[cas][3] A: c2:Ok(v2)  B: c2:HashConflict(head2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[cas][4] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][5] A: c2:Ok(v2)  B: c2:HashConflict(head2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[cas][6] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][7] A: c2:Ok(v2)  B: c2:HashConflict(head2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1 cas winners: A=4 B=4
+P1[assert][0] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[assert][1] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[assert][2] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[assert][3] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[assert][4] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[assert][5] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[assert][6] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[assert][7] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1 assert winners: A=4 B=4
+P1[merge][0] A: c2:Ok(v3,+2)  B: c2:Ok(v2,+2)  store: head=v3;c1/b0/11x1,c2/b1/22x1,c2/b1/33x1
+
+thread 'p1_concurrent_conflicting_publication' (643) panicked at tests/publish_modes.rs:526:22:
+merge: c2:Ok(v3,+2)
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: publish_modes::p1_concurrent_conflicting_publication
+   3: publish_modes::p1_concurrent_conflicting_publication::{closure#0}
+   4: <publish_modes::p1_concurrent_conflicting_publication::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+test p2_p3_stale_worker ... P2 strict  WAL: c2:Conflict(Retryable commit conflict for version 1: latest version adva)
+P2 strict  store: head=v3;c1/b0/11x1,c2/b1/33x1,c3/b2/3ax1
+P2 cas     WAL: c2:HashConflict(head3)
+P2 cas     store: head=v3;c1/b0/11x1,c2/b1/33x1,c3/b2/3ax1
+P2 assert  WAL: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)
+P2 assert  store: head=v3;c1/b0/11x1,c2/b1/33x1,c3/b2/3ax1
+P2 merge   WAL: c2:Ok(v4,+2)
+P2 merge   store: head=v4;c1/b0/11x1,c2/b1/22x1,c2/b1/33x1,c3/b2/3ax1
+
+thread 'p2_p3_stale_worker' (1695) panicked at tests/publish_modes.rs:558:13:
+("c2:Ok(v4,+2)", "head=v4;c1/b0/11x1,c2/b1/22x1,c2/b1/33x1,c3/b2/3ax1")
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: publish_modes::p2_p3_stale_worker
+   3: publish_modes::p2_p3_stale_worker::{closure#0}
+   4: <publish_modes::p2_p3_stale_worker::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+test p4_duplicate_identical_publication ... P4[strict][0] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][1] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][2] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][3] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][4] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][5] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][6] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][7] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][0] A: c2:Reconciled(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+
+thread 'p4_duplicate_identical_publication' (1921) panicked at tests/publish_modes.rs:584:13:
+cas: ["c2:Ok(v2)", "c2:Reconciled(head2)"]
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: publish_modes::p4_duplicate_identical_publication
+   3: publish_modes::p4_duplicate_identical_publication::{closure#0}
+   4: <publish_modes::p4_duplicate_identical_publication::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+test p5_crash_after_publication_then_redelivery ... P5 strict  WAL: c2:Conflict(Retryable commit conflict for version 1: latest version adva) | c2:Ok(v3) | c2:Ok(v4)
+P5 strict  store: head=v4;c1/b0/11x1,c2/b1/22x1,c2/b2/22x1,c2/b3/33x1
+P5 cas     WAL: c2:Reconciled(head2) | c2:HashConflict(head2) | c2:HashConflict(head2)
+P5 cas     store: head=v2;c1/b0/11x1,c2/b1/22x1
+P5 assert  WAL: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera) | c2:Ok(v3) | c2:Ok(v4)
+P5 assert  store: head=v4;c1/b0/11x1,c2/b1/22x1,c2/b2/22x1,c2/b3/33x1
+P5 merge   WAL: c2:Ok(v3,+2) | c2:Ok(v4,+0) | c2:Ok(v5,+0)
+P5 merge   store: head=v5;c1/b0/11x1,c2/b1/22x2
+ok
+test p6_maintenance_between_read_and_commit ... P6 strict  WAL: compacted=2,head=v4 | c3:Conflict(Retryable commit conflict for version 2: latest version adva)
+P6 strict  store: head=v4;c1/b0/11x1,c2/b1/22x1
+P6 cas     WAL: compacted=2,head=v4 | c3:Fenced(base2)
+P6 cas     store: head=v4;c1/b0/11x1,c2/b1/22x1
+P6 assert  WAL: compacted=2,head=v4 | c3:Conflict(Retryable commit conflict for version 3: This CompositeOpera)
+P6 assert  store: head=v4;c1/b0/11x1,c2/b1/22x1
+P6 merge   WAL: compacted=2,head=v4 | c3:Ok(v5,+2)
+P6 merge   store: head=v5;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+
+thread 'p6_maintenance_between_read_and_commit' (2546) panicked at tests/publish_modes.rs:634:5:
+("compacted=2,head=v4 | c3:Conflict(Retryable commit conflict for version 3: This CompositeOpera)", "head=v4;c1/b0/11x1,c2/b1/22x1")
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: publish_modes::p6_maintenance_between_read_and_commit
+   3: publish_modes::p6_maintenance_between_read_and_commit::{closure#0}
+   4: <publish_modes::p6_maintenance_between_read_and_commit::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+test p7_redelivery_across_a_retention_gap ... P7 strict  WAL: removed=1 | c2:Conflict(Retryable commit conflict for version 1: latest version adva)
+P7 strict  store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+P7 cas     WAL: removed=1 | c2:Reconciled(head3)
+P7 cas     store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+P7 assert  WAL: removed=1 | c2:Conflict(Retryable commit conflict for version 3: versions [2] betwee)
+P7 assert  store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+P7 merge   WAL: removed=1 | c2:Ok(v4,+2)
+P7 merge   store: head=v4;c1/b0/11x1,c2/b1/22x2,c3/b2/3ax1
+
+thread 'p7_redelivery_across_a_retention_gap' (2762) panicked at tests/publish_modes.rs:653:9:
+merge: no second cycle 2: ("removed=1 | c2:Ok(v4,+2)", "head=v4;c1/b0/11x1,c2/b1/22x2,c3/b2/3ax1")
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: publish_modes::p7_redelivery_across_a_retention_gap
+   3: publish_modes::p7_redelivery_across_a_retention_gap::{closure#0}
+   4: <publish_modes::p7_redelivery_across_a_retention_gap::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+test phase_admin ... ignored, child process entry point
+test phase_pub ... ignored, child process entry point
+test phase_read ... ignored, child process entry point
+
+failures:
+
+failures:
+    p1_concurrent_conflicting_publication
+    p2_p3_stale_worker
+    p4_duplicate_identical_publication
+    p6_maintenance_between_read_and_commit
+    p7_redelivery_across_a_retention_gap
+
+test result: FAILED. 1 passed; 5 failed; 3 ignored; 0 measured; 0 filtered out; finished in 8.19s
+
+error: test failed, to rerun pass `--test publish_modes`

@@ -1,0 +1,7 @@
+Q4 after first: last=2;clock=2
+Q4 abandoned claim: v3
+Q4 after kill: last=3;clock=3
+assertion `left == right` failed
+  left: "last=3;clock=3"
+ right: "last=2;clock=2"
+test result: FAILED. 0 passed; 1 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.52s

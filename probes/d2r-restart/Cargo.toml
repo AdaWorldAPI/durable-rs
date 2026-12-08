@@ -29,6 +29,18 @@ lance = { version = "15.*", default-features = false }
 arrow-array = "59"
 arrow-schema = "59"
 futures = "0.3"
+# D2-R11 publication modes: strict expected-version commit through the
+# runtime, and Transaction V2 actions (AddFragment + AssertUniqueKeys).
+lance-table = "15.*"
+lance-table-runtime = "15.*"
+# D2-R11 commit point: a pass-through object-store wrapper (Lance's own
+# `ObjectStoreParams::object_store_wrapper` hook) that places the kill.
+lance-io = "15.*"
+object_store = "0.14"
+async-trait = "0.1"
+bytes = "1"
+# D2-R11 relational landing: the cube and its lane socket (`CubeLanes`).
+lance-graph-xlog = { path = "../../../lance-graph/crates/lance-graph-xlog" }
 
 [features]
 # Ablation passthrough: dt64-lance stops writing the lane width, so the i32

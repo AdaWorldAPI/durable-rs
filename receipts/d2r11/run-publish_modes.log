@@ -1,0 +1,140 @@
+warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
+   Compiling d2r-restart v0.0.0 (/home/user/durable-rs/probes/d2r-restart)
+    Finished `test` profile [unoptimized] target(s) in 6.54s
+     Running tests/publish_modes.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/e8a0519560632a07/out/publish_modes-e8a0519560632a07)
+
+running 13 tests
+test h1_logical_identity_survives_maintenance_and_retention ... H1 maint: compacted=3,head=v5
+H1 c4: c4:Ok(v6)
+H1 chain before cleanup: head=v6;c1@b0:ok,c2@b1:ok,c3@b2:ok,c4@b5:ok
+H1 cleanup: removed=4
+H1 chain after:  head=v6;c1@b0:ok,c2@b1:unresolvable,c3@b2:unresolvable,c4@b5:ok
+H1 store: head=v6;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1,c4/b5/44x1
+ok
+test h2_missing_whole_cycle ... H2 deleted=c3,head=v5
+H2 chain with history: head=v5;c1@b0:ok,c2@b1:ok,c4@b3:missing["c3"]
+H2 cleanup: removed=4
+H2 chain without: head=v5;c1@b0:ok,c2@b1:unresolvable,c4@b3:unresolvable
+ok
+test p1_concurrent_conflicting_publication ... P1[strict][0] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][1] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][2] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][3] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][4] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][5] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][6] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[strict][7] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1 strict winners: A=1 B=7
+P1[cas][0] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][1] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][2] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][3] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][4] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][5] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][6] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[cas][7] A: c2:HashConflict(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1 cas winners: A=0 B=8
+P1[assert][0] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[assert][1] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[assert][2] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[assert][3] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[assert][4] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[assert][5] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[assert][6] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[assert][7] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1 assert winners: A=2 B=6
+P1[merge][0] A: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  B: c2:Ok(v2,+2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[merge][1] A: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  B: c2:Ok(v2,+2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[merge][2] A: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  B: c2:Ok(v2,+2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[merge][3] A: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  B: c2:Ok(v2,+2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[merge][4] A: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  B: c2:Ok(v2,+2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1[merge][5] A: c2:Ok(v2,+2)  B: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[merge][6] A: c2:Ok(v2,+2)  B: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P1[merge][7] A: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  B: c2:Ok(v2,+2)  store: head=v2;c1/b0/11x1,c2/b1/33x1
+P1 merge winners: A=2 B=6
+ok
+test p2_p3_stale_worker ... P2 strict  WAL: c2:Conflict(Retryable commit conflict for version 1: latest version adva)
+P2 strict  store: head=v3;c1/b0/11x1,c2/b1/33x1,c3/b2/3ax1
+P2 cas     WAL: c2:HashConflict(head3)
+P2 cas     store: head=v3;c1/b0/11x1,c2/b1/33x1,c3/b2/3ax1
+P2 assert  WAL: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)
+P2 assert  store: head=v3;c1/b0/11x1,c2/b1/33x1,c3/b2/3ax1
+P2 merge   WAL: c2:Conflict(Retryable commit conflict for version 2: This Update transac)
+P2 merge   store: head=v3;c1/b0/11x1,c2/b1/33x1,c3/b2/3ax1
+P3 strict  WAL: c4:Conflict(Retryable commit conflict for version 1: latest version adva)
+P3 strict  store: head=v3;c1/b0/11x1,c2/b1/33x1,c3/b2/3ax1
+P3 cas     WAL: c4:Fenced(base1)
+P3 cas     store: head=v3;c1/b0/11x1,c2/b1/33x1,c3/b2/3ax1
+P3 assert  WAL: c4:Ok(v4)
+P3 assert  store: head=v4;c1/b0/11x1,c2/b1/33x1,c3/b2/3ax1,c4/b1/44x1
+P3 merge   WAL: c4:Ok(v4,+2)
+P3 merge   store: head=v4;c1/b0/11x1,c2/b1/33x1,c3/b2/3ax1,c4/b1/44x1
+ok
+test p4_duplicate_identical_publication ... P4[strict][0] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][1] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][2] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][3] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][4] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][5] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][6] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[strict][7] A: c2:Conflict(Retryable commit conflict for version 2: Failed to commit th)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][0] A: c2:Reconciled(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][1] A: c2:Reconciled(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][2] A: c2:Reconciled(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][3] A: c2:Reconciled(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][4] A: c2:Reconciled(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][5] A: c2:Reconciled(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][6] A: c2:Ok(v2)  B: c2:Reconciled(head2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[cas][7] A: c2:Reconciled(head2)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[assert][0] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[assert][1] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[assert][2] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[assert][3] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[assert][4] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[assert][5] A: c2:Ok(v2)  B: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[assert][6] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[assert][7] A: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera)  B: c2:Ok(v2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[merge][0] A: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  B: c2:Ok(v2,+2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[merge][1] A: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  B: c2:Ok(v2,+2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[merge][2] A: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  B: c2:Ok(v2,+2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[merge][3] A: c2:Ok(v2,+2)  B: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[merge][4] A: c2:Ok(v2,+2)  B: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[merge][5] A: c2:Ok(v2,+2)  B: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[merge][6] A: c2:Ok(v2,+2)  B: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+P4[merge][7] A: c2:Conflict(Retryable commit conflict for version 2: This Update transac)  B: c2:Ok(v2,+2)  store: head=v2;c1/b0/11x1,c2/b1/22x1
+ok
+test p5_crash_after_publication_then_redelivery ... P5 strict  WAL: c2:Conflict(Retryable commit conflict for version 1: latest version adva) | c2:Ok(v3) | c2:Ok(v4)
+P5 strict  store: head=v4;c1/b0/11x1,c2/b1/22x1,c2/b2/22x1,c2/b3/33x1
+P5 cas     WAL: c2:Reconciled(head2) | c2:HashConflict(head2) | c2:HashConflict(head2)
+P5 cas     store: head=v2;c1/b0/11x1,c2/b1/22x1
+P5 assert  WAL: c2:Conflict(Retryable commit conflict for version 2: This CompositeOpera) | c2:Ok(v3) | c2:Ok(v4)
+P5 assert  store: head=v4;c1/b0/11x1,c2/b1/22x1,c2/b2/22x1,c2/b3/33x1
+P5 merge   WAL: c2:Conflict(Retryable commit conflict for version 2: This Update transac) | c2:Ok(v3,+0) | c2:Ok(v4,+0)
+P5 merge   store: head=v4;c1/b0/11x1,c2/b1/22x1
+ok
+test p6_maintenance_between_read_and_commit ... P6 strict  WAL: compacted=2,head=v4 | c3:Conflict(Retryable commit conflict for version 2: latest version adva)
+P6 strict  store: head=v4;c1/b0/11x1,c2/b1/22x1
+P6 cas     WAL: compacted=2,head=v4 | c3:Fenced(base2)
+P6 cas     store: head=v4;c1/b0/11x1,c2/b1/22x1
+P6 assert  WAL: compacted=2,head=v4 | c3:Conflict(Retryable commit conflict for version 3: This CompositeOpera)
+P6 assert  store: head=v4;c1/b0/11x1,c2/b1/22x1
+P6 merge   WAL: compacted=2,head=v4 | c3:Ok(v5,+2)
+P6 merge   store: head=v5;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+ok
+test p7_redelivery_across_a_retention_gap ... P7 strict  WAL: removed=1 | c2:Conflict(Retryable commit conflict for version 1: latest version adva)
+P7 strict  store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+P7 cas     WAL: removed=1 | c2:Reconciled(head3)
+P7 cas     store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+P7 assert  WAL: removed=1 | c2:Conflict(Retryable commit conflict for version 3: versions [2] betwee)
+P7 assert  store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+P7 merge   WAL: removed=1 | c2:Conflict(Retryable commit conflict for version 3: versions [2] betwee)
+P7 merge   store: head=v3;c1/b0/11x1,c2/b1/22x1,c3/b2/3ax1
+ok
+test phase_admin ... ignored, child process entry point
+test phase_chain ... ignored, child process entry point
+test phase_delete ... ignored, child process entry point
+test phase_pub ... ignored, child process entry point
+test phase_read ... ignored, child process entry point
+
+test result: ok. 8 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 16.81s
+
