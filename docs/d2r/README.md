@@ -13,6 +13,7 @@ This set amends PR #3 (base `1aa7bbb`). It is **documentation and audit only**. 
 | `06-durability-through-immutability.md` | Reconciliation after the EXO-552 ruling: composition, trajectory, what can be re-derived, what needs evidence, Microsoft comparison by guarantee, delegation |
 | `07-falsifier-run.md` | F21–F37 run against main: observed results, disable runs, the F28 caller census. Probes in `probes/d2r-gate/` |
 | `08-composed-native-witness.md` | One composed native function, real SIGKILL at four sync points, fresh-process re-derivation against an independent oracle; gaps G1–G8 classified. Probe in `probes/d2r-restart/`, receipts in `receipts/d2r8/` |
+| `09-semantic-closure.md` | Semantic closure for G1–G8: source-pinned capability audit, historical-resolution and execution-identity witnesses (A1–A3, B1, B3 with two real processes), effect classes, full obligation matrix, six-way durable composition, and a dependency-ordered D3 proposal (not executed). Receipts in `receipts/d2r9/` |
 
 Grades: **OBSERVED** (read in source at the pinned revision), **INFERRED** (reasoning from observed rows, stated), **PROPOSED** (design, not built), **UNVERIFIED** (not read or not executed).
 

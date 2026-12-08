@@ -21,6 +21,10 @@ lance-graph-mask-risc = { path = "../../../lance-graph/crates/lance-graph-mask-r
 ogar-loco = { git = "https://github.com/AdaWorldAPI/OGAR", branch = "main" }
 ogar-r2il = { git = "https://github.com/AdaWorldAPI/OGAR", branch = "main" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+# D2-R9 closure falsifiers: the WAL trait and frozen batches (A1, B1, B3), and
+# a direct Lance handle to delete probe-dataset rows (A3, retention loss).
+lance-graph-planner = { path = "../../../lance-graph/crates/lance-graph-planner" }
+lance = { version = "15.*", default-features = false }
 
 [features]
 # Ablation passthrough: dt64-lance stops writing the lane width, so the i32

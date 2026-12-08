@@ -1,0 +1,31 @@
+warning: lance-graph-callcenter@0.1.0: zone_serialize_check: scanned 4 file(s) for Zone 1/2 Serialize violations
+   Compiling d2r-restart v0.0.0 (/home/user/durable-rs/probes/d2r-restart)
+    Finished `test` profile [unoptimized] target(s) in 6.28s
+     Running tests/restart.rs (/tmp/claude-0/s/871269912909/scratchpad/target-dtl/debug/build/d2r-restart/271b476a26fc66bf/out/restart-271b476a26fc66bf)
+
+running 1 test
+test a1_historical_source_is_resolvable_from_existing_primitives ... A1 v1 through a view ending at cycle 1: refused:restore:Read(WriteFailed("cycle
+
+thread 'a1_historical_source_is_resolvable_from_existing_primitives' (1597) panicked at tests/restart.rs:1292:5:
+assertion `left == right` failed
+  left: "refused:restore:Read(WriteFailed(\"cycle"
+ right: "restored_last=1:values=4/636,5/319:matches_key=true:matches_oracle=true"
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::assert_failed_inner
+   3: core::panicking::assert_failed::<alloc::string::String, &str>
+   4: restart::a1_historical_source_is_resolvable_from_existing_primitives
+   5: restart::a1_historical_source_is_resolvable_from_existing_primitives::{closure#0}
+   6: <restart::a1_historical_source_is_resolvable_from_existing_primitives::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+FAILED
+
+failures:
+
+failures:
+    a1_historical_source_is_resolvable_from_existing_primitives
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.33s
+
+error: test failed, to rerun pass `--test restart`

@@ -1153,3 +1153,434 @@ fn m1_missing_permit_is_refused_after_restart() {
     println!("M1 no permit: {}", r.body);
     assert!(r.body.starts_with("refused:run:NotPermitted"), "{}", r.body);
 }
+
+// ════════════════════════════════════════════════════════════════════════
+// D2-R9 closure falsifiers (docs/d2r/09-semantic-closure.md)
+// ════════════════════════════════════════════════════════════════════════
+
+use lance_graph_contract::scheduler::DatasetVersion;
+use lance_graph_dt64_lance::{SealedImages, LANE_ROW};
+use lance_graph_planner::persist_sink::{
+    CommitError, CommitOutcome, CycleFrame, CycleId, DetachedCycleBatch, FrameMeta, LandedSlot,
+    SweepSlot, WalSink, WriteFailed,
+};
+
+/// A read-only view of a sealed store that ends at cycle `through`: built
+/// only from the existing `WalSink` / `SealedImages` surface. `restore` over
+/// it rebuilds the table and the lanes as of that cycle.
+struct Through<'a> {
+    inner: &'a LanceCycleWriter,
+    through: u64,
+}
+
+impl WalSink for Through<'_> {
+    async fn commit_cycle(
+        &mut self,
+        _batch: DetachedCycleBatch,
+    ) -> Result<CommitOutcome, CommitError> {
+        Err(CommitError::Io(WriteFailed(
+            "read-only historical view".into(),
+        )))
+    }
+    async fn scan_sealed(&self, after: Option<CycleId>) -> Result<Vec<LandedSlot>, WriteFailed> {
+        let all = self.inner.scan_sealed(after).await?;
+        Ok(all
+            .into_iter()
+            .filter(|l| l.cycle.0 <= self.through)
+            .collect())
+    }
+    async fn timeline(&self) -> Result<Vec<FrameMeta>, WriteFailed> {
+        let all = self.inner.timeline().await?;
+        Ok(all
+            .into_iter()
+            .filter(|f| f.cycle.0 <= self.through)
+            .collect())
+    }
+}
+
+impl SealedImages for Through<'_> {
+    async fn sealed_image(&self, cycle: CycleId) -> Result<BTreeMap<u64, Vec<u8>>, WriteFailed> {
+        if cycle.0 > self.through {
+            return Err(WriteFailed(format!("cycle {} is past the view", cycle.0)));
+        }
+        self.inner.sealed_image(cycle).await
+    }
+}
+
+/// Restores the store as of cycle `D2R_THROUGH` (or the head when unset) in
+/// this fresh process, re-derives, and compares with `D2R_KEY` and the
+/// scalar oracle over the restored lanes. Reports `restored_last` so a
+/// caller can see which version actually answered.
+#[tokio::test(flavor = "multi_thread")]
+#[ignore = "child process entry point; run by the a* tests"]
+async fn phase_pinned() {
+    emit("PID", &std::process::id().to_string());
+    let key = Key::parse(&env("D2R_KEY").expect("D2R_KEY"));
+    let sink = LanceCycleWriter::open(dataset()).await.unwrap();
+    let restored = match env("D2R_THROUGH") {
+        Some(t) => {
+            let view = Through {
+                inner: &sink,
+                through: t.parse().unwrap(),
+            };
+            restore(&view, OWNER, VersionClock::new()).await
+        }
+        None => restore(&sink, OWNER, VersionClock::new()).await,
+    };
+    let r = match restored {
+        Ok(r) => r,
+        Err(e) => {
+            emit("OUTCOME", &format!("refused:restore:{e:?}"));
+            return;
+        }
+    };
+    let t = intake();
+    let binding = t.witness().binding.clone();
+    let lane = |f: u8| binding.addr(f).unwrap().lane;
+    let (a, b) = match (i32s(&r.lanes, lane(F_A)), i32s(&r.lanes, lane(F_B))) {
+        (Ok(a), Ok(b)) => (a, b),
+        (Err(e), _) | (_, Err(e)) => {
+            emit(
+                "OUTCOME",
+                &format!("refused:{e}:restored_last={}", r.last.0),
+            );
+            return;
+        }
+    };
+    let k = match r.lanes.get(&(lane(F_K), 0)) {
+        Some((OwnedLaneValues::U32(v), _)) => v.clone(),
+        _ => panic!("k"),
+    };
+    let (s, route) = store(false);
+    let run = compose(&s, route, r.last.0, &a, &b, &k, false).unwrap();
+    emit(
+        "OUTCOME",
+        &format!(
+            "restored_last={}:values={}:matches_key={}:matches_oracle={}",
+            r.last.0,
+            run.values
+                .iter()
+                .map(|(f, x)| format!("{f}/{x}"))
+                .collect::<Vec<_>>()
+                .join(","),
+            run.values == key.values,
+            run.values == oracle(&a, &b)
+        ),
+    );
+}
+
+fn pinned(dir: &PathBuf, key: &str, through: Option<&str>) -> String {
+    let mut extra = vec![("D2R_KEY", key)];
+    if let Some(t) = through {
+        extra.push(("D2R_THROUGH", t));
+    }
+    let (ok, body) = spawn_raw("phase_pinned", dir, &extra);
+    assert!(ok, "{body}");
+    let i = body.find("OUTCOME=").unwrap() + 8;
+    body[i..].split_whitespace().next().unwrap().to_string()
+}
+
+/// A1 (G1). FAILS IF: the existing sealed-image surface cannot rebuild the
+/// lanes as of version 1 after version 2 landed, in a fresh process.
+#[test]
+fn a1_historical_source_is_resolvable_from_existing_primitives() {
+    let dir = workdir("a1");
+    let w1 = spawn("phase_write", &dir, &[]);
+    let _w2 = spawn("phase_extend", &dir, &[]);
+    let at_v1 = pinned(&dir, &w1.body, Some("1"));
+    println!("A1 v1 through a view ending at cycle 1: {at_v1}");
+    assert_eq!(
+        at_v1,
+        "restored_last=1:values=4/636,5/319:matches_key=true:matches_oracle=true"
+    );
+    let at_head = pinned(&dir, &w1.body, None);
+    println!("A1 v1 key against the head: {at_head}");
+    assert!(at_head.starts_with("restored_last=2:"), "{at_head}");
+    assert!(at_head.contains("matches_key=false"), "{at_head}");
+}
+
+/// A2 (G2). FAILS IF: a pin to a version the store never sealed is refused by
+/// the existing primitives. Records that it is not: `restore` answers with
+/// the newest version at or below the pin, and only the caller can notice.
+#[test]
+fn a2_pin_past_the_head_is_answered_by_an_older_version() {
+    let dir = workdir("a2");
+    let w1 = spawn("phase_write", &dir, &[]);
+    let _w2 = spawn("phase_extend", &dir, &[]);
+    let past = pinned(&dir, &w1.body, Some("5"));
+    println!("A2 pin at 5 (never sealed): {past}");
+    // No refusal: version 2 answers a request for version 5.
+    assert!(past.starts_with("restored_last=2:"), "{past}");
+}
+
+/// Deletes the image rows of lane `field`, tile 0, written in `cycle`: what a
+/// retention policy or a compaction that discards history would do. Probe
+/// dataset only.
+async fn discard_lane_rows(path: &std::path::Path, field: u8, cycle: u64) -> usize {
+    let t = intake();
+    let lane = u64::from(t.witness().binding.addr(field).unwrap().lane);
+    let lo = LANE_ROW | (lane << 40);
+    let hi = lo | 8; // tile 0, parts 0..=7
+    let mut ds = lance::dataset::Dataset::open(path.to_str().unwrap())
+        .await
+        .unwrap();
+    let before = ds.count_rows(None).await.unwrap();
+    ds.delete(&format!(
+        "kind = 2 AND cycle = {cycle} AND row >= {lo} AND row < {hi}"
+    ))
+    .await
+    .unwrap();
+    let after = ds.count_rows(None).await.unwrap();
+    before - after
+}
+
+/// A3 (source identity vs physical availability). FAILS IF: after version 2's
+/// rows of lane `b` are discarded, the version-2 key is either refused or
+/// still re-derives correctly. Records what happens: the replay still reports
+/// version 2 (its marker survives) and lane `b` silently falls back to
+/// version 1's values.
+#[test]
+fn a3_discarded_source_rows_resolve_older_data_silently() {
+    let dir = workdir("a3");
+    let _w1 = spawn("phase_write", &dir, &[]);
+    let w2 = spawn("phase_extend", &dir, &[]);
+    let before = pinned(&dir, &w2.body, None);
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let removed = rt.block_on(discard_lane_rows(&dir.join("m1.lance"), F_B, 2));
+    let after = pinned(&dir, &w2.body, None);
+    println!("A3 v2 key before discard: {before}");
+    println!("A3 removed {removed} image rows of lane b, cycle 2");
+    println!("A3 v2 key after discard: {after}");
+    assert!(before.contains("matches_key=true"), "{before}");
+    assert!(removed > 0, "the fixture must discard rows");
+    assert!(after.starts_with("restored_last=2:"), "{after}");
+    assert!(
+        after.contains("values=4/636,5/319"),
+        "v1's b answered: {after}"
+    );
+    assert!(after.contains("matches_key=false"), "{after}");
+}
+
+/// Artifact casts for one cycle: `n` rows of owner 42, payload byte `fill`.
+fn casts(cycle: u64, n: u64, fill: u8) -> Vec<SweepSlot> {
+    (0..n)
+        .map(|i| SweepSlot {
+            cycle: CycleId(cycle),
+            stream_position: cycle * 100 + i,
+            owner: OWNER,
+            row: i,
+            paired_move: None,
+            payload: vec![fill; 512],
+        })
+        .collect()
+}
+
+fn frozen(cycle: u64, base: u64, fill: u8) -> DetachedCycleBatch {
+    DetachedCycleBatch::freeze(
+        CycleFrame::new(CycleId(cycle), DatasetVersion(base)),
+        casts(cycle, 2, fill),
+    )
+}
+
+fn outcome(r: &Result<CommitOutcome, CommitError>) -> String {
+    match r {
+        Ok(CommitOutcome::Committed { version, cycle, .. }) => {
+            format!("Committed(v{},c{})", version.0, cycle.0)
+        }
+        Ok(CommitOutcome::Reconciled {
+            current_head,
+            cycle,
+            ..
+        }) => {
+            format!("Reconciled(head{},c{})", current_head.0, cycle.0)
+        }
+        Ok(CommitOutcome::NoChange { head }) => format!("NoChange(head{})", head.0),
+        Err(CommitError::HashConflict { cycle, .. }) => format!("HashConflict(c{})", cycle.0),
+        Err(CommitError::Fenced { current_head }) => format!("Fenced(head{})", current_head.0),
+        Err(e) => format!("Err({e})").chars().take(80).collect(),
+    }
+}
+
+/// B1 phases. `D2R_STEP=commit`: commit batch X (cycle 1 on base 0) and exit.
+/// `D2R_STEP=redeliver`, in a fresh process: re-submit the identical frozen
+/// X, a conflicting X' (same cycle, other content), a new cycle on the stale
+/// base 0, and the same new cycle on the current head.
+#[tokio::test(flavor = "multi_thread")]
+#[ignore = "child process entry point; run by the b* tests"]
+async fn phase_wal() {
+    emit("PID", &std::process::id().to_string());
+    let mut w = LanceCycleWriter::open(dataset()).await.unwrap();
+    match env("D2R_STEP").as_deref() {
+        Some("commit") => {
+            let r = w.commit_cycle(frozen(1, 0, 0xA1)).await;
+            emit("WAL", &format!("first={}", outcome(&r)));
+        }
+        Some("redeliver") => {
+            let head = w.head().0;
+            let same = w.commit_cycle(frozen(1, 0, 0xA1)).await;
+            let after_same = w.head().0;
+            let conflict = w.commit_cycle(frozen(1, 0, 0xB2)).await;
+            let stale = w.commit_cycle(frozen(2, 0, 0xC3)).await;
+            let current = w.commit_cycle(frozen(2, w.head().0, 0xC3)).await;
+            emit(
+                "WAL",
+                &format!(
+                    "head={head};same={};head_after_same={after_same};conflict={};stale={};current={}",
+                    outcome(&same),
+                    outcome(&conflict),
+                    outcome(&stale),
+                    outcome(&current)
+                ),
+            );
+        }
+        other => panic!("D2R_STEP {other:?}"),
+    }
+}
+
+fn wal(dir: &PathBuf, step: &str) -> String {
+    let (ok, body) = spawn_raw("phase_wal", dir, &[("D2R_STEP", step)]);
+    assert!(ok, "{body}");
+    let i = body.find("WAL=").unwrap() + 4;
+    body[i..].split_whitespace().next().unwrap().to_string()
+}
+
+/// B1 (G4, the identity states the WAL already holds). FAILS IF, in a fresh
+/// process after the first commit: the identical frozen batch is appended
+/// again, a conflicting batch under the same cycle is accepted, a new cycle on
+/// a stale base is appended, or the same cycle on the current head is refused.
+#[test]
+fn b1_wal_identity_distinguishes_committed_conflicting_and_stale() {
+    let dir = workdir("b1");
+    let first = wal(&dir, "commit");
+    let again = wal(&dir, "redeliver");
+    println!("B1 process 1: {first}");
+    println!("B1 process 2: {again}");
+    assert_eq!(first, "first=Committed(v1,c1)");
+    assert_eq!(
+        again,
+        "head=1;same=Reconciled(head1,c1);head_after_same=1;conflict=HashConflict(c1);\
+         stale=Fenced(head1);current=Committed(v2,c2)"
+    );
+}
+
+/// B3 phases. `D2R_STEP=stale-a`: open the writer, hold until the
+/// supervisor writes a line, then offer cycle 2 on the head seen at open.
+/// `D2R_STEP=stale-b`: open, seal cycle 2 on the current head, exit.
+/// `D2R_STEP=timeline`: report the head and every cycle-2 frame.
+#[tokio::test(flavor = "multi_thread")]
+#[ignore = "child process entry point; run by the b* tests"]
+async fn phase_stale() {
+    emit("PID", &std::process::id().to_string());
+    let mut w = LanceCycleWriter::open(dataset()).await.unwrap();
+    match env("D2R_STEP").as_deref() {
+        Some("stale-a") => {
+            let base = w.head().0;
+            emit("HOLD", &format!("opened-at-{base}"));
+            let mut line = String::new();
+            std::io::stdin().lock().read_line(&mut line).unwrap();
+            let r = w.commit_cycle(frozen(2, base, 0x33)).await;
+            emit("WAL", &format!("a={}", outcome(&r)));
+        }
+        Some("stale-b") => {
+            let base = w.head().0;
+            let r = w.commit_cycle(frozen(2, base, 0x22)).await;
+            emit("WAL", &format!("b={}", outcome(&r)));
+        }
+        Some("timeline") => {
+            let frames = w.timeline().await.unwrap();
+            let c2: Vec<String> = frames
+                .iter()
+                .filter(|f| f.cycle.0 == 2)
+                .map(|f| format!("{:016x}@base{}", f.batch_hash, f.base_version.0))
+                .collect();
+            let again = w.commit_cycle(frozen(2, 1, 0x22)).await;
+            emit(
+                "WAL",
+                &format!(
+                    "head={};cycle2={};redeliver_b={}",
+                    w.head().0,
+                    c2.join(","),
+                    outcome(&again)
+                ),
+            );
+        }
+        other => panic!("D2R_STEP {other:?}"),
+    }
+}
+
+/// B3 (stale worker, two real processes). Worker A opens the store and is
+/// held; worker B opens, seals cycle 2 and exits; A is released and offers a
+/// DIFFERENT cycle 2 on the head it saw at open. This is a GAP WITNESS: it
+/// pins that the stale offer is appended (two cycle-2 frames on one base),
+/// because the fence compares against the head cached at open and the
+/// in-process owner guard does not reach another process. It goes red the
+/// day a cross-process fence refuses A, which is the D3 acceptance gate.
+#[test]
+fn b3_stale_worker_in_another_process_is_not_fenced() {
+    use std::io::Write;
+    let dir = workdir("b3");
+    assert_eq!(wal(&dir, "commit"), "first=Committed(v1,c1)");
+    let mut c = Command::new(std::env::current_exe().unwrap());
+    c.args([
+        "--ignored",
+        "--exact",
+        "phase_stale",
+        "--nocapture",
+        "--test-threads=1",
+    ])
+    .env("D2R_DATASET", dir.join("m1.lance"))
+    .env("D2R_STEP", "stale-a")
+    .stdin(Stdio::piped())
+    .stdout(Stdio::piped())
+    .stderr(Stdio::null());
+    let mut a = c.spawn().unwrap();
+    let mut a_in = a.stdin.take().unwrap();
+    let mut a_out = std::io::BufReader::new(a.stdout.take().unwrap());
+    let mut seen = String::new();
+    loop {
+        let mut line = String::new();
+        assert!(
+            a_out.read_line(&mut line).unwrap() > 0,
+            "A exited early: {seen}"
+        );
+        seen.push_str(&line);
+        if line.contains("@@HOLD=") {
+            break;
+        }
+    }
+    let (ok, b) = spawn_raw("phase_stale", &dir, &[("D2R_STEP", "stale-b")]);
+    assert!(ok, "{b}");
+    writeln!(a_in, "go").unwrap();
+    let mut rest = String::new();
+    std::io::Read::read_to_string(&mut a_out, &mut rest).unwrap();
+    let status = a.wait().unwrap();
+    let a_wal = rest
+        .split("@@")
+        .find(|s| s.starts_with("WAL="))
+        .unwrap_or("WAL=<none>")
+        .to_string();
+    let (ok, t) = spawn_raw("phase_stale", &dir, &[("D2R_STEP", "timeline")]);
+    assert!(ok, "{t}");
+    let tl = t
+        .split_whitespace()
+        .find(|s| s.starts_with("WAL="))
+        .unwrap()
+        .to_string();
+    println!("B3 A held after open: {}", seen.trim());
+    println!("B3 B: {b}");
+    println!("B3 A released: {a_wal} (exit {status:?})");
+    println!("B3 store: {tl}");
+    // Pinned after observation; see docs/d2r/09 §B.
+    assert!(status.success());
+    assert!(b.contains("b=Committed(v2,c2)"), "{b}");
+    assert_eq!(a_wal, "WAL=a=Committed(v3,c2)");
+    let frames = tl
+        .split(";cycle2=")
+        .nth(1)
+        .unwrap()
+        .split(';')
+        .next()
+        .unwrap();
+    assert_eq!(frames.split(',').count(), 2, "{tl}");
+    assert!(tl.starts_with("WAL=head=3;"), "{tl}");
+}
