@@ -1,0 +1,33 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/88_multi_database_maintenance_backlog.sql:1: NOTICE:  extension "dblink" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/88_multi_database_maintenance_backlog.sql:8: NOTICE:  database "_e88_busy" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/88_multi_database_maintenance_backlog.sql:9: NOTICE:  database "_e88_peer" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/88_multi_database_maintenance_backlog.sql:10: NOTICE:  database "_e88_unavailable" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/88_multi_database_maintenance_backlog.sql:11: NOTICE:  database "_e88_failed" does not exist, skipping
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/88_multi_database_maintenance_backlog.sql:135: NOTICE:  E88 exhaustion evidence: {"first_progress":"2026-12-08T22:33:17.342728+08:00","peer_done":"2026-12-08T22:33:18.056775+08:00","busy_done":"2026-12-08T22:33:19.636058+08:00","first_attempt":"2026-12-08T22:33:17.1899+08:00","next_cycle_attempt":"2026-12-08T22:34:19.938769+08:00"}
+ dblink_disconnect 
+-------------------
+ OK
+ OK
+ OK
+ OK
+(4 rows)
+
+                                               result                                               
+----------------------------------------------------------------------------------------------------
+ TEST PASSED: maintenance pages continue promptly, peers progress, and removed registrations expire
+(1 row)

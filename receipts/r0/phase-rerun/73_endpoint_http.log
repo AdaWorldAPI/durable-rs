@@ -1,0 +1,78 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:2: NOTICE:  server "eh_none" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:2: NOTICE:  server "eh_bearer" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:2: NOTICE:  server "eh_header" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:2: NOTICE:  server "eh_query" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:2: NOTICE:  server "eh_missing" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:2: NOTICE:  server "eh_denied" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:2: NOTICE:  server "eh_blocked" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:8: NOTICE:  role "eh_no_http" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:10: NOTICE:  pg_durable: granted df usage privileges to "eh_no_http"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:11: NOTICE:  pg_durable: granted df usage privileges to "df_e2e_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:32: NOTICE:  pg_durable: granted df usage privileges to "eh_raw_http"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:33: NOTICE:  pg_durable: granted df usage privileges to "eh_typed_http"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:34: NOTICE:  pg_durable: granted df usage privileges to "eh_revoked_http"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:54: NOTICE:  pg_durable: revoked df usage privileges granted by "postgres" from "eh_revoked_http"
+ revoke_usage 
+--------------
+ 
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:55: NOTICE:  pg_durable: granted df usage privileges to "eh_revoked_http"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+ unsetvar 
+----------
+ OK
+(1 row)
+
+ unsetvar 
+----------
+ OK
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/73_endpoint_http.sql:181: NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to user mapping for df_e2e_user on server eh_query
+drop cascades to user mapping for df_e2e_user on server eh_header
+drop cascades to user mapping for df_e2e_user on server eh_bearer
+   result    
+-------------
+ TEST PASSED
+(1 row)

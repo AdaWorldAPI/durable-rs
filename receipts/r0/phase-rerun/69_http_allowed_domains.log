@@ -1,0 +1,17 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/69_http_allowed_domains.sql:94: ERROR:  invalid value for parameter "pg_durable.http_allowed_domains": "example.com,https://api.github.com"
+DETAIL:  entry 2 ("https://api.github.com"): expected a hostname or *.hostname
+ pg_reload_conf 
+----------------
+ t
+(1 row)
+
+ pg_reload_conf 
+----------------
+ t
+(1 row)
+
+   result    
+-------------
+ TEST PASSED
+(1 row)
+

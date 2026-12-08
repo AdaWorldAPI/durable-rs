@@ -1,0 +1,147 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:36: NOTICE:  Testing HTTP GET: 2e60d29f
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:36: NOTICE:  TEST PASSED: http_get
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:70: NOTICE:  Testing HTTP POST: 9ee877e8
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:70: NOTICE:  TEST PASSED: http_post
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:141: NOTICE:  Testing HTTP multipart upload: d7b402ed
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:141: NOTICE:  TEST PASSED: http_multipart (content verified)
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:211: NOTICE:  Testing multipart with produced payload: 04e6f5bb
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:211: NOTICE:  TEST PASSED: http_multipart_produced_payload (content verified)
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:261: NOTICE:  Testing multipart partial interpolation rejection: 51ee6c63
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:261: NOTICE:  TEST PASSED: http_multipart_partial_interpolation_rejected
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:350: NOTICE:  Testing binary HTTP response capture: 081e98e3
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:350: NOTICE:  TEST PASSED: http_binary_response (256 bytes captured and re-uploaded)
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:388: NOTICE:  Testing textual response encoding: a64e618c
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:388: NOTICE:  TEST PASSED: http_text_encoding
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:439: NOTICE:  Testing envelope field access: 82d1b93c
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:439: NOTICE:  TEST PASSED: http_envelope_fields
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:472: NOTICE:  Testing HTTP with headers: 86039092
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:472: NOTICE:  TEST PASSED: http_headers
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:507: NOTICE:  Testing HTTP sequence: fcdfec86
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:507: NOTICE:  TEST PASSED: http_sequence
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:538: NOTICE:  Testing HTTP parallel: d73162b2
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:538: NOTICE:  TEST PASSED: http_parallel
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:570: NOTICE:  Testing HTTP 404 handling: ad266d09
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:570: NOTICE:  TEST PASSED: http_404_handling
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:598: NOTICE:  Testing HTTP delay: d0929302
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:598: NOTICE:  TEST PASSED: http_delay
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:636: NOTICE:  Testing HTTP timeout: 3b8768a1
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:636: NOTICE:  TEST PASSED: http_timeout
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:678: NOTICE:  TEST PASSED: http_multipart_timeout
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:724: NOTICE:  TEST PASSED: http_timeout_recovery
+ clearvars 
+-----------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:756: NOTICE:  Testing HTTP with vars: 4d87f009
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:756: NOTICE:  TEST PASSED: http_vars
+ clearvars 
+-----------
+ OK
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:763: NOTICE:  table "http_loop_results" does not exist, skipping
+ clearvars 
+-----------
+ OK
+(1 row)
+
+ setvar 
+--------
+ OK
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:833: NOTICE:  Testing HTTP JSON API with vars and loop: 211a8172
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:833: NOTICE:  Fetched 1 HTTP JSON row(s)
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:833: NOTICE:  Cancelled scheduled loop after successful first iteration
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:833: NOTICE:  TEST PASSED: http_json_api_with_vars_and_loop
+                     url                     |     source     |     user_agent      
+---------------------------------------------+----------------+---------------------
+ https://httpbingo.org/get?source=pg_durable | ["pg_durable"] | ["pg_durable-test"]
+(1 row)
+
+ clearvars 
+-----------
+ OK
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:875: NOTICE:  Testing SSRF block (metadata endpoint): 73afb333
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:875: NOTICE:  TEST PASSED: ssrf_block_metadata
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:911: NOTICE:  Testing SSRF block (localhost): acf8fde2
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:911: NOTICE:  TEST PASSED: ssrf_block_localhost
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:948: NOTICE:  TEST PASSED: restricted_http_requires_https_at_dsl_time
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:970: NOTICE:  TEST PASSED: ssrf_block_file_scheme
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1004: NOTICE:  Testing non-Azure domain blocked: cf88e69b
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1004: NOTICE:  TEST PASSED: ssrf_non_azure_blocked
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1035: NOTICE:  Testing Azure Blob domain passes allow-list: d8c1f2df
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1035: NOTICE:  TEST PASSED: ssrf_azure_blob_allowed
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1071: NOTICE:  Testing bare public IP blocked: a8ffb93f
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1071: NOTICE:  TEST PASSED: ssrf_bare_ip_blocked
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1107: NOTICE:  Testing management.azure.com blocked: 9b43b7f4
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1107: NOTICE:  TEST PASSED: ssrf_mgmt_azure_blocked
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1148: NOTICE:  Testing redirect not followed: 55f51c6b
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1148: NOTICE:  TEST PASSED: ssrf_redirect_not_followed (got HTTP 302)
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .blob.core.windows.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .blob.storage.azure.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .queue.core.windows.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .table.core.windows.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .file.core.windows.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .azurewebsites.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .azurecontainerapps.io
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .azurecontainer.io
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .azure-api.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .documents.azure.com
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .servicebus.windows.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .openai.azure.com
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .cognitiveservices.azure.com
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .services.ai.azure.com
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .vault.azure.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .redis.cache.windows.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .database.windows.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .kusto.windows.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .azurefd.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .azureedge.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .azure-devices.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .trafficmanager.net
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1206: NOTICE:  TEST PASSED: ssrf_azure_suffix_allowed .cloudapp.azure.com
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1233: NOTICE:  Testing allowed test domain (httpbingo.org): 787950ff
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1233: NOTICE:  TEST PASSED: ssrf_allow_test_domain
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1272: NOTICE:  Testing scheme-bypass block (file:// via raw JSON): e6d1575a
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1272: NOTICE:  TEST PASSED: ssrf_scheme_execution_time_rejection
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1309: NOTICE:  TEST PASSED: ssrf_plaintext_execution_time_rejection
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1346: NOTICE:  TEST PASSED: ssrf_multipart_plaintext_execution_time_rejection
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1395: NOTICE:  Testing backslash bypass (exact test domain): fc331f7a
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1395: NOTICE:  Testing backslash bypass (allowed suffix): 79c43a37
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1395: NOTICE:  Testing backslash bypass (ip literal): 83a867da
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1395: NOTICE:  TEST PASSED: ssrf_backslash_authority_bypass_blocked
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1431: NOTICE:  pg_durable: granted df usage privileges to "http_priv_alice"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1471: NOTICE:  TEST PASSED: http_grant_allowed
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1512: NOTICE:  TEST PASSED: http_grant_revoked_blocks_execution
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1551: NOTICE:  TEST PASSED: http_grant_restored
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1556: NOTICE:  pg_durable: granted df usage privileges to "http_priv_bob"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1592: NOTICE:  TEST PASSED: http_no_grant_blocks_execution
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/06_http_and_ssrf.sql:1627: NOTICE:  TEST PASSED: superuser_bypasses_http_privilege_check
+   result    
+-------------
+ TEST PASSED
+(1 row)

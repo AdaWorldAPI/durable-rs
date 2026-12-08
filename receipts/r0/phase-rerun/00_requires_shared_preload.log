@@ -1,0 +1,5 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/00_requires_shared_preload.sql:23: NOTICE:  TEST PASSED: pg_durable correctly requires shared_preload_libraries
+   result    
+-------------
+ TEST PASSED
+(1 row)

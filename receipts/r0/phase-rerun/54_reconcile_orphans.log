@@ -1,0 +1,13 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/54_reconcile_orphans.sql:43: NOTICE:  table "_orphan" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/54_reconcile_orphans.sql:81: NOTICE:  PASSED [orphan_reclaimed]: reconciliation reclaimed the df-less (orphan) engine record
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/54_reconcile_orphans.sql:92: NOTICE:  table "_keep" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/54_reconcile_orphans.sql:125: NOTICE:  PASSED [live_kept]: reconciliation left the live df-backed instance intact
+ signal 
+--------
+ OK
+(1 row)
+
+             result             
+--------------------------------
+ TEST PASSED: reconcile orphans
+(1 row)

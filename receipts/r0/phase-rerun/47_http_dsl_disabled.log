@@ -1,0 +1,6 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/47_http_dsl_disabled.sql:88: NOTICE:  TEST PASSED: http_dsl_disabled_raises
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/47_http_dsl_disabled.sql:138: NOTICE:  TEST PASSED: http_execution_blocked_by_startup_policy
+   result    
+-------------
+ TEST PASSED
+(1 row)

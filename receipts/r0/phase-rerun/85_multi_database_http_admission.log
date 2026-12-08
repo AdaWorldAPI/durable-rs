@@ -1,0 +1,147 @@
+ set_config |           set_config           |            set_config             
+------------+--------------------------------+-----------------------------------
+ 37465      | /home/kimi/pgdata-pg17/logfile | /tmp/tmp.gNH9eVk6gb/requests.json
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/85_multi_database_http_admission.sql:10: NOTICE:  extension "dblink" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/85_multi_database_http_admission.sql:17: NOTICE:  database "_e85_origin" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/85_multi_database_http_admission.sql:18: NOTICE:  database "_e85_target" does not exist, skipping
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ e85_setup 
+-----------
+ 
+(1 row)
+
+ e85_start 
+-----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ REVOKE
+(1 row)
+
+ e85_finish 
+------------
+ 
+(1 row)
+
+ e85_setup 
+-----------
+ 
+(1 row)
+
+ e85_start 
+-----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ REVOKE
+(1 row)
+
+ e85_finish 
+------------
+ 
+(1 row)
+
+ e85_setup 
+-----------
+ 
+(1 row)
+
+ e85_start 
+-----------
+ 
+(1 row)
+
+ pg_terminate_backend 
+----------------------
+ t
+(1 row)
+
+ e85_finish 
+------------
+ 
+(1 row)
+
+ e85_start 
+-----------
+ 
+(1 row)
+
+  dblink_exec   
+----------------
+ DROP EXTENSION
+(1 row)
+
+ e85_setup 
+-----------
+ 
+(1 row)
+
+ e85_finish 
+------------
+ 
+(1 row)
+
+ e85_start 
+-----------
+ 
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ e85_setup 
+-----------
+ 
+(1 row)
+
+ e85_finish 
+------------
+ 
+(1 row)
+
+ e85_start 
+-----------
+ 
+(1 row)
+
+ e85_finish 
+------------
+ 
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+                                           result                                           
+--------------------------------------------------------------------------------------------
+ TEST PASSED: HTTP admission revalidates source identity and privileges after catalog waits
+(1 row)

@@ -1,0 +1,87 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/79_multi_database_remote_origin.sql:7: NOTICE:  extension "dblink" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/79_multi_database_remote_origin.sql:18: NOTICE:  database "_e2e79_a" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/79_multi_database_remote_origin.sql:19: NOTICE:  database "_e2e79_b" does not exist, skipping
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_exec 
+-------------
+ SET
+(1 row)
+
+ dblink_exec 
+-------------
+ GRANT
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ e79_wait 
+----------
+ 
+(1 row)
+
+ e79_wait 
+----------
+ 
+(1 row)
+
+  dblink_exec   
+----------------
+ DROP EXTENSION
+(1 row)
+
+ dblink_exec 
+-------------
+ SET
+(1 row)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+ e79_wait 
+----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+                                result                                
+----------------------------------------------------------------------
+ TEST PASSED: removed source cannot dispatch queued remote-target SQL
+(1 row)

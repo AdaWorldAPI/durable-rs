@@ -1,0 +1,41 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/75_http_sink.sql:54: NOTICE:  drop cascades to table "Sink.Schema"."Body.Table"
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/75_http_sink.sql:66: NOTICE:  table "_http_sink_partitioned_foreign" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/75_http_sink.sql:66: NOTICE:  table "_http_sink_foreign_data" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/75_http_sink.sql:67: NOTICE:  server "_http_sink_loopback" does not exist, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/75_http_sink.sql:158: NOTICE:  pg_durable: granted df usage privileges to "df_e2e_user"
+ grant_usage 
+-------------
+ 
+(1 row)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_exec 
+-------------
+ BEGIN
+(1 row)
+
+ dblink_exec 
+-------------
+ LOCK TABLE
+(1 row)
+
+ dblink_exec 
+-------------
+ ROLLBACK
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/75_http_sink.sql:449: NOTICE:  drop cascades to user mapping for df_e2e_user on server _http_sink_loopback
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/75_http_sink.sql:451: NOTICE:  drop cascades to table "Sink.Schema"."Body.Table"
+   result    
+-------------
+ TEST PASSED
+(1 row)

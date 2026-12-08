@@ -1,0 +1,5 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/67_host_guc.sql:16: NOTICE:  table "host_guc_log" does not exist, skipping
+   result    
+-------------
+ TEST PASSED
+(1 row)

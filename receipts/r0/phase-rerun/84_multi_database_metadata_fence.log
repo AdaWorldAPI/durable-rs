@@ -1,0 +1,106 @@
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/84_multi_database_metadata_fence.sql:3: NOTICE:  extension "dblink" already exists, skipping
+psql:/home/kimi/r0/pg_durable/tests/e2e/sql/84_multi_database_metadata_fence.sql:10: NOTICE:  database "_e84_origin" does not exist, skipping
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_connect 
+----------------
+ OK
+(1 row)
+
+ dblink_exec 
+-------------
+ SET
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ e84_wait 
+----------
+ 
+(1 row)
+
+ e84_wait 
+----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ RESET
+(1 row)
+
+ dblink_exec 
+-------------
+ LOCK TABLE
+(1 row)
+
+ dblink_exec 
+-------------
+ COMMIT
+(1 row)
+
+ e84_wait 
+----------
+ 
+(1 row)
+
+ pg_terminate_backend 
+----------------------
+ t
+(1 row)
+
+ e84_wait 
+----------
+ 
+(1 row)
+
+ dblink_exec 
+-------------
+ ROLLBACK
+(1 row)
+
+ dblink_exec 
+-------------
+ DO
+(1 row)
+
+ e84_wait 
+----------
+ 
+(1 row)
+
+ e84_wait 
+----------
+ 
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+ dblink_disconnect 
+-------------------
+ OK
+(1 row)
+
+                                           result                                            
+---------------------------------------------------------------------------------------------
+ TEST PASSED: metadata origin identity survives waits, session loss and same-OID replacement
+(1 row)
