@@ -37,7 +37,7 @@ If an earlier doc and this set disagree, this set is canonical. The specific con
 | `d2-correction-external-boundary.md:82`, RBAC is checked at execution time | **CORRECTED**: false when a `Committed` invocation is re-dispatched, and RBAC is skipped when `required_role` is `None` | `01-census.md`; ledger A2, A3, A6 |
 | `d2-correction-external-boundary.md:105`, session persistence EXISTS | **QUALIFIED**: the session is a last-writer-wins snapshot, and the z8run node saves only at `WaitingForInput` | `01-census.md`; ledger B2, B3, B8 |
 | `03-composition-proposal.md` §1–2: Duroxide activity as the unit of execution (Duroxide calling into the gate) | **SUPERSEDED by `06`** (ruling in EXO-552, 2026-12-08: durability through immutability). Duroxide is a reference and a possible provider of effect execution, not the architecture. §3–§5 (compliance separation, G1–G19, next gate) stand |  `06` §0, §6 |
-| `05-polyfill-durable-functions-crosswalk.md` §2: is a DT64 method an orchestration or a durable function, workflow or activity | **SUPERSEDED by `06`**: a Method Polyfill is immutable behaviour, never a Durable Function, workflow or activity. The §1 concept table stands as a comparison of observable guarantees | `06` §2, §5 |
+| `05-polyfill-durable-functions-crosswalk.md` §2: is a DT64 method an orchestration or an activity | **SUPERSEDED by `06`**: a Method Polyfill is immutable behaviour, never a Durable Function, workflow or activity. The §1 concept table stands as a comparison of observable guarantees | `06` §2, §5 |
 
 The split between the two kinds of work:
 - **Native-provider research** asks what lance-graph and rs-graph-llm already guarantee. That is this set's matrix (`02`).
