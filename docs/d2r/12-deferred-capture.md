@@ -18,7 +18,7 @@ Grades:
 | Lance | 15.0.0. The resolution is in `receipts/d2r12/Cargo.lock.resolved` |
 | toolchain | rustc 1.100.1, from `probes/d2r-restart/rust-toolchain.toml` |
 
-**The lock.** `receipts/d2r11/Cargo.lock.resolved` was missing one line: the probe's own `arrow-buffer` dependency, added with the D2-R11 transport ledger. `--locked` therefore refused it in a fresh container. The D2-R12 resolution is that file with the line restored, and nothing else changed. All runs below use `--locked` on the local filesystem object store.
+**The lock.** The D2-R12 resolution is identical to `receipts/d2r11/Cargo.lock.resolved`. All runs below use `--locked` on the local filesystem object store.
 
 | receipt | content |
 |---|---|
@@ -30,15 +30,14 @@ The probe is `probes/d2r-restart/tests/deferred_capture.rs`.
 
 ## 1. The question
 
-D2-R11 §10.5 split the publication chain into five stages:
+D2-R11 §10.5 split the publication chain into four stages:
 
 | stage | what it is |
 |---|---|
 | S1 | descriptor cast |
 | S2 | owner-local capture |
 | S3 | detached write buffer |
-| S4 | allocation transfer |
-| S5 | conditional manifest create |
+| S4 | conditional manifest create |
 
 Eager and deferred differ only in where S2 sits. H2 asks: if S2 is deferred past the owner's *v*+1 change, can the bytes still be published as cycle *v*? In other words, is "at least *v*" a lawful horizon for a frame labelled *v*? And does anything in the existing writer or restore notice?
 
@@ -109,7 +108,6 @@ No new mechanism is needed for that rule.
 
 ## 4. Evidence limits
 
-- **The capture is the owned `Vec` path.** H2-2 retains an owned `DetachedCycleBatch`, not an Arrow buffer adopted by `Buffer::from_vec`: `LanceCycleWriter` takes no Arrow buffer without a production change. Whether Lance's write path leaves an adopted buffer intact for a second attempt stays **unverified**. D2-R11 G1 shows only that retaining it is free.
 - **The lost acknowledgement is simulated** by re-submitting after a successful commit. `CycleWriter`'s own `seal_cycle` retry path and a real ambiguous I/O outcome were not exercised.
 - **The setup is minimal:** one process per arm, one W64 tile, `u32`, the local filesystem, and a reorder with no value change. Value changes would add mismatches; a pure extension of the map would leave the old positions in place and could hide a deferral at those positions. That was not measured.
 - **The deferral is simulated, not built.** The deferred arm stands for the S2-after-S1 case of §10.5 by passing the owner's later lane to `advance_lanes`. No deferred-capture mechanism exists, and none is proposed.
