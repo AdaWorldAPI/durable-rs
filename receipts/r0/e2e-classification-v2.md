@@ -7,7 +7,15 @@ error**, rerun in the **dedicated server phase** the repo's own harness defines
 fresh extension recreation, and isolated-role cleanup where required.
 
 Rerun harness: local adaptation of the repo's phase model on the sandbox PostgreSQL 17.6 source
-build (no Docker). External egress verified working (`https://httpbingo.org` and `https://example.com`
+build (no Docker). **Reconciliation of the first-run record.** `e2e-results.txt` (preserved unchanged) has the header
+"29 FAIL"; its category lines cover only 28 by name, because two failing tests left logs without an
+`ERROR` marker: `00_requires_shared_preload` (log absent — the extension already existed) and
+`83_multi_database_same_oid` (single file-not-found line, above). The intermediate corrected
+classification on the PR branch (commit 63cf185) listed only 25 by name — it dropped
+`69_http_allowed_domains`, `69_http_options`, `70_http_allowed_domains_empty` (found by Codex/Claude
+review) plus the same `83`. 25 + 4 = 29; every test is accounted for in the table below.
+
+External egress verified working (`https://httpbingo.org` and `https://example.com`
 return 200); earlier HTTP failures were caused by the missing `pg_durable.http_allowed_domains`
 allowlist GUC that the standard phase sets, not by the network.
 
@@ -34,13 +42,13 @@ allowlist GUC that the standard phase sets, not by the network.
 | 75_http_sink | extension "postgres_fdw" is not available | postgres_fdw contrib built from the same PG 17.6 source tree as dblink | **PASS** | phase-rerun/75_http_sink.log |
 | 76_multi_database_reconcile | TEST SETUP ERROR: use reconcile phase | reconcile phase | **PASS** | phase-rerun/76_multi_database_reconcile.log |
 | 78_multi_database_force_drop | TEST SETUP ERROR: force-drop phase | force-drop phase (max_user_connections=1, reconcile_interval=0) | **PASS** | phase-rerun/78_multi_database_force_drop.log |
-| 79_multi_database_remote_origin | (failed in default phase) | force-drop phase (loopback dblink origin) | **PASS** | phase-rerun/79_multi_database_remote_origin.log |
-| 80_multi_database_http_origin | (failed in default phase) | http-allow-all phase + local HTTPS origin mock (repo's http_origin_server.py, SSL_CERT_FILE exported before server start) | **PASS** | phase-rerun/80_multi_database_http_origin.log |
+| 79_multi_database_remote_origin | TEST SETUP ERROR: requires the force-drop phase | force-drop phase (loopback dblink origin) | **PASS** | phase-rerun/79_multi_database_remote_origin.log |
+| 80_multi_database_http_origin | syntax error at or near ":" (`\getenv` placeholder reached the server — origin-mock env `PGDURABLE_TEST_HTTP_PORT` unset in run 1) | http-allow-all phase + local HTTPS origin mock (repo's http_origin_server.py, SSL_CERT_FILE exported before server start) | **PASS** | phase-rerun/80_multi_database_http_origin.log |
 | 82_multi_database_ddl_cycle | TEST SETUP ERROR: force-drop phase | force-drop phase | **PASS** | phase-rerun/82_multi_database_ddl_cycle.log |
-| 83_multi_database_same_oid | (failed in default phase) | force-drop phase | **PASS** | phase-rerun/83_multi_database_same_oid.log |
+| 83_multi_database_same_oid | harness: `79_multi_database_remote_origin.sql: No such file or directory` — wrong SQL filename in my adapted runner; the log's only line, no server-side error (same no-marker shape as 00) | force-drop phase | **PASS** | phase-rerun/83_multi_database_same_oid.log |
 | 84_multi_database_metadata_fence | TEST SETUP ERROR: force-drop phase | force-drop phase | **PASS** | phase-rerun/84_multi_database_metadata_fence.log |
-| 85_multi_database_http_admission | (failed in default phase) | http-allow-all phase + local origin mock | **PASS** | phase-rerun/85_multi_database_http_admission.log |
-| 86_multi_database_untrusted_origin | (failed in default phase) | force-drop phase | **PASS** | phase-rerun/86_multi_database_untrusted_origin.log |
+| 85_multi_database_http_admission | syntax error at or near ":" (origin-mock env unset in run 1, same as 80) | http-allow-all phase + local origin mock | **PASS** | phase-rerun/85_multi_database_http_admission.log |
+| 86_multi_database_untrusted_origin | TEST SETUP ERROR: requires force-drop phase | force-drop phase | **PASS** | phase-rerun/86_multi_database_untrusted_origin.log |
 | 88_multi_database_maintenance_backlog | (150s timeout in run 1) | maintenance-backlog phase (reconcile_interval=60, retention_days=30) + 600s test timeout | **PASS** | phase-rerun/88_multi_database_maintenance_backlog.log |
 | 95_start_limits_rollback_cleanup | quota still consumed | reconcile phase | **PASS** | phase-rerun/95_start_limits_rollback_cleanup.log |
 | 96_start_limits_failed_metadata_cleanup | metadata deletion not attempted | reconcile phase | **PASS** | phase-rerun/96_start_limits_failed_metadata_cleanup.log |
