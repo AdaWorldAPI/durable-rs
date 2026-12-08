@@ -27,6 +27,7 @@ Receipts in `receipts/d2r10/`:
 | `lance-commit-audit.md` | the source map behind §3.1 |
 | `admission-audit.md` | the source map behind §1 |
 | `env.txt` | pins and toolchain |
+| `Cargo.lock.resolved` | the probe's exact dependency resolution for these runs (lance 15.0.0, lance-table-runtime 15.0.0, arrow 59.3.3, datafusion 55.3.0, object_store 0.14.2). Stored as a receipt because the repo does not commit `Cargo.lock` |
 
 The two audit maps were drafted by delegated reviewers. Every claim this document relies on was re-read at its cited line before use.
 
@@ -359,11 +360,16 @@ No row is approved. Each row lists the owner and the gate that turns its witness
 
 ## Reproduce
 
+The probe uses path dependencies on sibling checkouts. For the exact resolution of these receipts, first check out lance-graph, OGAR and ndarray at the commits in `env.txt` beside this repository, then:
+
 ```bash
 cd probes/d2r-restart
+cp ../../receipts/d2r10/Cargo.lock.resolved Cargo.lock
 CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0 \
-  cargo test -- --nocapture --test-threads=1
+  cargo test --locked -- --nocapture --test-threads=1
 ```
+
+Without the copied lockfile, `lance = "15.*"` resolves to the newest 15.x patch at run time.
 
 The disable runs edit one line each:
 
