@@ -79,11 +79,16 @@ Four composition surfaces exist. None of them adds anything to the method contra
 
 ## 3. How the execution trajectory is represented, and what can be re-derived (Questions 2 and 3)
 
-**The native representation of a trajectory is a reference, not a history.** This is already the stated design of thought git (`lance-graph-thought-git/src/lib.rs:34-41`): input = sealed Lance version, computation = admitted `MethodRef` with its binding digest, and the replay = running it again. It generalises to the tuple *(composition id, method version, data version)*:
+**The native representation of a trajectory is a reference, not a history.** This is already the stated design of thought git (`lance-graph-thought-git/src/lib.rs:34-41`): input = sealed Lance version, computation = admitted `MethodRef` with its binding digest, and the replay = running it again. It generalises to the owner's replay key plus the composition (corrected 2026-12-08 after review in EXO-552: an earlier version collapsed the data version into the route version). The owner's replay key is *data version × DR reference × BindStore version*, and the three move independently (`LG:.claude/knowledge/register-contract-reconciliation.md:118-139`):
 
-- composition id: loco function identity, R2IL `plan_id`, or VRL recipe;
-- method version: DT64 `binding_digest`;
-- data version: DR `RouteVersion`.
+- **data version:** the source's sealed generation, `FrameRevisions::source` (for Lance, the dataset version the lanes come from);
+- **DR reference:** `FrameRevisions::{relation_map, coordinates}` plus `RouteVersion`, under which mappings are kept;
+- **BindStore version:** the registered class reference (classid, revision, basis digest), i.e. the DT64 `binding_digest`;
+- plus the **composition id:** loco function identity, R2IL `plan_id`, or VRL recipe.
+
+An artifact is reused only while every component it depends on is unchanged; otherwise it is recomputed or replayed under the old key. Replaying a mapping reproduces the assignment, not the values: contents stay with their source owner (EXO-255). A refusal under an old key means "not witnessed for this version", not "refuted" (EXO-256).
+
+What the key does not yet carry, per #2327's own audit (`docs/research/d-cogflow0-register-contract-audit-v1.md`, Kimi's note in EXO-552): U1 operand ↔ composed-view correspondence, U2 guard executed over the population, U3 a persisted replay triple. All three are UNBOUND, so a re-derived method realization is not yet proven.
 
 R2IL already returns a `Receipt { plan_id, method, frame: FrameRevisions, steps_executed, programs_run, output }`. It is bounded and "not a proof" (C11). Given the same tuple, a deterministic read or fold composition is re-derived, not replayed from a stored history. That is the claim. Its limits, OBSERVED at the pin:
 
@@ -94,6 +99,7 @@ R2IL already returns a `Receipt { plan_id, method, frame: FrameRevisions, steps_
 | bound lane values at the **latest** version after restart | `Restored.lanes` is "as of the last cycle that wrote it" (`dt64-lance/src/lib.rs:705-716`) | OBSERVED |
 | bound lane values at a **past** version after restart | each cycle is its own Lance version, but no reader at the pin returns lane values at a past version | INFERRED retained physically; **not readable today** |
 | a re-run under admitted reads at a past version after restart | frames do not survive a restore; issuing frames at a past version after a restore is "a DR owner decision this crate does not make (OPEN)" (`dt64-lance/src/lib.rs:51-55`) | **OPEN** |
+| kept DR × DT mappings (`MapTable::keep / kept_under`, #2150) after restart | the kept log is the in-memory field `MapTable.kept: Vec<Kept>` (`dt64/src/dr.rs:880`); `dt64-lance` restores the map log, not the kept log | OBSERVED in memory; **not restored today** |
 | content outside DR-landed lanes | stays with its owner (Lance dataset versions, EXO-255) | owner-specific, UNVERIFIED per source |
 
 **Not re-derivable, so it must be landed or evidenced:**
@@ -125,7 +131,7 @@ The comparison is by observable guarantee, not mechanism. DTFx statements are fr
 
 | Durable Functions guarantee | Microsoft mechanism | native counterpart | status |
 |---|---|---|---|
-| orchestration survives a restart and continues | persist every decision as a history event, replay deterministic code (E5) | re-derive the composition against (composition id, digest, route version) and skip effects with landed completion | **PARTIAL**: past-version lane reads and frames after restore are OPEN (§3) |
+| orchestration survives a restart and continues | persist every decision as a history event, replay deterministic code (E5) | re-derive the composition under its replay key (data version × DR reference × BindStore version, §3) and skip effects with landed completion | **PARTIAL**: past-version lane reads and frames after restore are OPEN (§3) |
 | activity results are not recomputed on replay | history stores results | read/fold results are recomputed deterministically, and no store is needed. Only effect results need landing (§4) | **re-derivable for reads; MISSING for effects** (G2) |
 | at-least-once activities + idempotency advice | retries + user idempotency | same obligation: target idempotency or landed completion before retry | **MISSING** (A4, A10) |
 | durable timer | timer event in history | a timer fired is an observation of time: intake | **MISSING** (no native timer; B4) |
@@ -161,7 +167,7 @@ These need independent validation, and none was run:
 | retention: past Lance versions are never removed | `SHARED-DO-DESIGN.md` §10 conflict 7: "Replay needs the base version still present; Lance cleanup removes untagged old versions." A retention or tag rule for every version a replay may name; not checked (UNVERIFIED) |
 | recovery after process kill | kill-injection between `try_submit` and seal, and between seal and `advance_at`. The existing tests simulate a failed or ambiguous seal, not a kill (`tests/map_log.rs:282, 540`) |
 | effect deduplication | F21, F24, F30 (D2R-4); no dedup point exists (A17) |
-| atomic acknowledgment | ack after seal on every intake path; the action-ws daemon acks before the gate (A11, F25) |
+| atomic acknowledgment | ack after seal on every intake path; the action-ws daemon sends its ack with the result after synchronous dispatch and persists nothing first, so its ack is not durable acceptance (A11, F25) |
 | past-version re-derivation after restart | a reader for lane values at a past route version, plus a frame-issuing decision (OPEN, dt64-lance:51-55) |
 
 **Constraints kept:** no second version ledger (effect evidence lands as DR intake); no duplicate population store (results are recomputed); no competing method registry (DT64 `BindStore` only).

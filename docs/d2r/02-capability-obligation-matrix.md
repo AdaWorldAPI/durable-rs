@@ -114,7 +114,7 @@ The lifecycle is admission, authorization, dispatch, external effect, landed ver
 ### 3. Dispatch (O3)
 
 - Today: `commit_via` reads neither `idempotency_key` nor `trace_id` (A4). The REST call has no idempotency header or request id (A10).
-- **Daemon ack-before-gate and `idempotency_key=0`.** The daemon acknowledges a routed, id-valid `submitAction` before parameters are bound and before the gate runs (A11). Every invocation is built with `cycle = 1, idempotency_key = 0, trace_id = 0` (A12).
+- **Daemon ack is not acceptance, and `idempotency_key=0`.** The daemon builds the ack before parameters are bound and before the gate runs, but sends it with the result after synchronous dispatch; it can accompany a refusal and persists nothing (A11). Every invocation is built with `cycle = 1, idempotency_key = 0, trace_id = 0` (A12).
 - **Daemon drops target identity and passes guard None.** It builds `NodeGuid::new(object_class, 0, 0, 0, 0, 0)` and uses the wire `node` only to resolve the class (A12). It passes `guard_field_value = None`, so a guarded action is `Cancelled` (A12).
 - A redelivered frame with the same wire id is adjudicated again, because each `submitAction` builds a fresh `Pending` invocation (A13). The duplicate effect is INFERRED (A13).
 - Gap: no dedup point exists in the gate today (A17, EXO-506 comment). A dedup point is a semantic need here. It is not a new state.
@@ -134,7 +134,7 @@ The lifecycle is admission, authorization, dispatch, external effect, landed ver
 
 ### 6. Acknowledgment (O6)
 
-- Today: `commit_via` returns the state (A1). The daemon replies before the gate (A11).
+- Today: `commit_via` returns the state (A1). The daemon sends ack and result together after the gate; nothing is persisted before the ack (A11).
 - Gap: an ack to the caller can precede the decision and the effect (A11). An engine-level ack exists in DX (E2), but it is a work-item ack and is not a caller ack.
 
 ### 7. Verification and durable progress (O7, O8)
