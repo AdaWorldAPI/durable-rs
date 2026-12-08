@@ -131,7 +131,7 @@ The comparison is by observable guarantee, not mechanism. DTFx statements are fr
 
 | Durable Functions guarantee | Microsoft mechanism | native counterpart | status |
 |---|---|---|---|
-| orchestration survives a restart and continues | persist every decision as a history event, replay deterministic code (E5) | re-derive the composition under its replay key (data version × DR reference × BindStore version, §3) and skip effects with landed completion | **PARTIAL**: past-version lane reads and frames after restore are OPEN (§3) |
+| orchestration survives a restart and continues | persist every decision as a history event, replay deterministic code (E5) | both sides replay deterministic code. We re-derive the composition under its replay key (data version × DR reference × BindStore version, §3) instead of reading recorded activity results, and skip effects with landed completion | **PARTIAL**: past-version lane reads and frames after restore are OPEN (§3) |
 | activity results are not recomputed on replay | history stores results | read/fold results are recomputed deterministically, and no store is needed. Only effect results need landing (§4) | **re-derivable for reads; MISSING for effects** (G2) |
 | at-least-once activities + idempotency advice | retries + user idempotency | same obligation: target idempotency or landed completion before retry | **MISSING** (A4, A10) |
 | durable timer | timer event in history | a timer fired is an observation of time: intake | **MISSING** (no native timer; B4) |
@@ -140,10 +140,20 @@ The comparison is by observable guarantee, not mechanism. DTFx statements are fr
 | versioning | deterministic-code constraints + versioned registration | immutable behaviour + digest + derived classid on change (C3, C5) | **stronger by construction** for method behaviour (INFERRED); composition versioning UNVERIFIED |
 | crash-consistent acknowledgment | engine acks after history append | seal ticket before `advance_at` (dt64-lance) | **OBSERVED pattern; crash-kill not tested** (UNVERIFIED) |
 
-**What Microsoft must persist explicitly that we can reconstruct through immutability:**
-- the inputs and results of deterministic read/fold steps;
-- intermediate orchestration local state;
-- the "which step are we at" position, recovered by re-deriving to the next effect boundary.
+**Corrected 2026-12-08 (review in EXO-552).** An earlier version said Microsoft must persist orchestration local state and the current step, which we would reconstruct. That was too generous to our side. Microsoft also reconstructs both by re-executing the deterministic orchestration code (E5: replay). What it reads back from history instead of re-running are the **activity** inputs and results. Per the review, it can also store references instead of large payloads; that is UNVERIFIED here because the Microsoft Learn pages were blocked by the proxy (Q5).
+
+So the difference is not replay against no replay. It is where activity boundaries sit and what crosses them:
+
+| Durable Functions | native approach |
+|---|---|
+| recorded activity inputs and outputs | version-addressable source data (the replay key, §3) |
+| activity completion history | re-derivation where it is sufficient |
+| serialized activity boundaries | resident method composition, no boundary between deterministic steps |
+| orchestration replay | replay over immutable methods and DR references |
+| external effect evidence | external effect evidence (§4) |
+| explicit scheduling infrastructure | only where execution semantics demand it |
+
+**The thesis to benchmark:** eliminating unnecessary activity boundaries, serialization and duplicated intermediate results between deterministic steps. Not the elimination of replay. PROPOSED, unmeasured.
 
 **What both must persist:**
 - inputs and external observations (our intake);

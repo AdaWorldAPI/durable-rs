@@ -1,0 +1,27 @@
+[package]
+name = "d2r-gate"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "D2R falsifier probes (docs/d2r/04-falsifiers.md) run against sibling checkouts. Probes only: no production code."
+
+# Standalone: not part of any workspace. Siblings are wired by path, the same
+# layout rs-graph-llm uses (checkouts side by side under one parent directory).
+[workspace]
+
+[dependencies]
+graph-flow-action = { path = "../../../rs-graph-llm/graph-flow-action" }
+graph-flow-action-ogar = { path = "../../../rs-graph-llm/graph-flow-action-ogar", features = ["daemon"] }
+lance-graph-contract = { path = "../../../lance-graph/crates/lance-graph-contract" }
+ogar-from-schema = { path = "../../../OGAR/crates/ogar-from-schema" }
+lance-graph-dt64 = { path = "../../../lance-graph/crates/lance-graph-dt64" }
+serde_json = "1"
+graph-flow = { path = "../../../rs-graph-llm/graph-flow" }
+graph-flow-lance = { path = "../../../rs-graph-llm/crates/graph-flow-lance" }
+z8run-core = { path = "../../../z8run/crates/z8run-core" }
+z8run-lance = { path = "../../../z8run/crates/z8run-lance" }
+lance-graph-report = { path = "../../../lance-graph/crates/lance-graph-report" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+async-trait = "0.1"
+uuid = { version = "1", features = ["v7"] }
+anyhow = "1"

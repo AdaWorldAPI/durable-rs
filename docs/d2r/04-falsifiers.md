@@ -1,6 +1,6 @@
 # D2R-4 — Independent falsifiers and negative controls
 
-**Status:** every falsifier here is PROPOSED. None has been run. Each expected outcome on current heads is INFERRED from the ledger rows cited (`docs/d2r/00-evidence-ledger.md`, pins in its table).
+**Status:** run 2026-12-08 against main; results in `07-falsifier-run.md`, which supersedes the INFERRED expectations below. Originally PROPOSED and not run. Each expected outcome on current heads is INFERRED from the ledger rows cited (`docs/d2r/00-evidence-ledger.md`, pins in its table).
 **Numbering:** F1-F8, F9-F14 and F15-F20 already exist in `d2-falsifiers.md`, `d2-compliance-pushdown.md` and `d2-correction-falsifiers-gaps.md`. New ids start at F21.
 **Overlap, stated once:** F17 (admitted is not landed) and F18 (handles across restart) exist already. F30 and F31 here test narrower, different points. F19 (IAM at execution) exists. F27 tests the re-drive case that F19 does not name (A2, A6).
 **Control rule:** each falsifier carries a paired negative control. A falsifier that cannot stay silent on the control is vacuous and is deleted.
