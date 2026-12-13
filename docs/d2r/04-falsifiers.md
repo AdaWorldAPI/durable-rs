@@ -32,6 +32,7 @@ Shorthand: `LG`, `RGL`, `Z8`, `OG` are the ledger pins. "Red" means the falsifie
 - **Expected:** the state is `Committed`; RBAC was not consulted (A3). The hole is OBSERVED, only its reachability from a durable path is INFERRED.
 - **Negative control:** a def with `Some(role)` and an actor lacking that role yields `Failed` (A3; `action.rs:359-361`). Corrected 2026-12-08: an earlier version said `Cancelled`, which is the guard refusal.
 - **Red when:** the `None` case commits. Green would need a deny-by-default rule or a mandatory role (a policy decision, not made here).
+- **Status 2026-12-13: closed upstream.** lance-graph #2369 (ACTION-GATE) made the policy decision: `ActionDef.access: ActionAccess { Public, Restricted(role) }` is required and has no `Default`, so the `None` def no longer compiles. `gate.rs` now carries closure witnesses (`f23_closed_*`) in place of the firing test. The finding above stays as the historical record.
 
 ## F24 — Daemon redelivery with the same wire id runs twice
 - **Claim:** the `action-ws` daemon has no dedup on the wire id (A13).

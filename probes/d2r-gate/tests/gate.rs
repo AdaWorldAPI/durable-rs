@@ -11,7 +11,9 @@ use std::sync::Arc;
 use graph_flow_action::{dispatch_via, HandlerOutcome};
 use graph_flow_action_ogar::daemon::{Auth, Daemon, Route};
 use graph_flow_action_ogar::GatedOgarHandler;
-use lance_graph_contract::action::{ActionDef, ActionInvocation, ActionState, StateGuard};
+use lance_graph_contract::action::{
+    ActionAccess, ActionDef, ActionInvocation, ActionState, StateGuard,
+};
 use lance_graph_contract::canonical_node::NodeGuid;
 use lance_graph_contract::kanban::ExecTarget;
 use lance_graph_contract::mul::GateDecision;
@@ -48,6 +50,7 @@ impl CapabilityExecutor for Counting {
 }
 
 /// "op" holds role R ("operator") with ACT on CLASS; a revocable flag drops it.
+/// "clerk" holds the role "clerk", which no grant permits.
 struct Rbac {
     revoked: bool,
 }
@@ -55,6 +58,7 @@ impl ClassRbac for Rbac {
     fn actor_roles(&self, actor: ActorId<'_>) -> &[RoleId] {
         match (actor, self.revoked) {
             ("op", false) => &["operator"],
+            ("clerk", _) => &["clerk"],
             _ => &[],
         }
     }
@@ -63,19 +67,37 @@ impl ClassRbac for Rbac {
     }
 }
 
-fn def(predicate: &'static str, role: Option<RoleId>, guard: Option<StateGuard>) -> ActionDef {
+const OPERATOR: ActionAccess = ActionAccess::Restricted("operator");
+
+fn def(predicate: &'static str, access: ActionAccess, guard: Option<StateGuard>) -> ActionDef {
+    def_on(CLASS, predicate, access, guard)
+}
+
+fn def_on(
+    object_class: u32,
+    predicate: &'static str,
+    access: ActionAccess,
+    guard: Option<StateGuard>,
+) -> ActionDef {
     ActionDef {
         predicate,
-        object_class: CLASS,
+        object_class,
         exec: ExecTarget::Native,
         guard,
-        required_role: role,
+        access,
         overrides: None,
     }
 }
 
 fn pending(predicate: &'static str) -> ActionInvocation {
-    ActionInvocation::pending(CLASS, predicate, NodeGuid::new(CLASS, 0, 0, 0, 0, 0), 1, 0, 0)
+    ActionInvocation::pending(
+        CLASS,
+        predicate,
+        NodeGuid::new(CLASS, 0, 0, 0, 0, 0),
+        1,
+        0,
+        0,
+    )
 }
 
 fn dispatch(
@@ -97,20 +119,33 @@ fn dispatch(
 fn f21_redispatch_of_committed_runs_executor_again() {
     let exec = Counting::default();
     let rbac = Rbac { revoked: false };
-    let d = def("P", Some("operator"), None);
+    let d = def("P", OPERATOR, None);
     let mut inv = pending("P");
-    assert_eq!(dispatch(&exec, "P", &rbac, "op", &d, &mut inv), HandlerOutcome::Done);
+    assert_eq!(
+        dispatch(&exec, "P", &rbac, "op", &d, &mut inv),
+        HandlerOutcome::Done
+    );
     assert_eq!(inv.state, ActionState::Committed);
-    assert_eq!(dispatch(&exec, "P", &rbac, "op", &d, &mut inv), HandlerOutcome::Done);
-    println!("F21 executor count after two dispatches of one invocation: {}", exec.count());
-    assert_eq!(exec.count(), 2, "F21 fires: the second dispatch ran the effect again");
+    assert_eq!(
+        dispatch(&exec, "P", &rbac, "op", &d, &mut inv),
+        HandlerOutcome::Done
+    );
+    println!(
+        "F21 executor count after two dispatches of one invocation: {}",
+        exec.count()
+    );
+    assert_eq!(
+        exec.count(),
+        2,
+        "F21 fires: the second dispatch ran the effect again"
+    );
 }
 
 #[test]
 fn f21_control_fresh_invocation_runs_once() {
     let exec = Counting::default();
     let rbac = Rbac { revoked: false };
-    let d = def("P", Some("operator"), None);
+    let d = def("P", OPERATOR, None);
     let mut inv = pending("P");
     let _ = dispatch(&exec, "P", &rbac, "op", &d, &mut inv);
     assert_eq!(exec.count(), 1);
@@ -122,26 +157,32 @@ fn f21_control_fresh_invocation_runs_once() {
 fn f22_terminal_invocation_runs_under_a_different_def() {
     let exec = Counting::default();
     let rbac = Rbac { revoked: false };
-    let p = def("P", Some("operator"), None);
-    let q = def("Q", Some("operator"), None);
+    let p = def("P", OPERATOR, None);
+    let q = def("Q", OPERATOR, None);
     let mut inv = pending("P");
     let _ = dispatch(&exec, "P", &rbac, "op", &p, &mut inv);
     assert_eq!(inv.state, ActionState::Committed);
     let before = exec.count();
     let out = dispatch(&exec, "Q", &rbac, "op", &q, &mut inv);
     let caps = exec.last_capability.lock().unwrap().clone();
-    println!("F22 outcome {out:?}, executor calls {caps:?}, invocation predicate {}", inv.predicate);
+    println!(
+        "F22 outcome {out:?}, executor calls {caps:?}, invocation predicate {}",
+        inv.predicate
+    );
     assert_eq!(out, HandlerOutcome::Done);
     assert_eq!(exec.count(), before + 1);
     assert_eq!(caps.last().map(String::as_str), Some("Q"));
-    assert_eq!(inv.predicate, "P", "F22 fires: Q's executor ran on P's invocation");
+    assert_eq!(
+        inv.predicate, "P",
+        "F22 fires: Q's executor ran on P's invocation"
+    );
 }
 
 #[test]
 fn f22_control_pending_invocation_with_wrong_def_is_refused() {
     let exec = Counting::default();
     let rbac = Rbac { revoked: false };
-    let q = def("Q", Some("operator"), None);
+    let q = def("Q", OPERATOR, None);
     let mut inv = pending("P");
     let out = dispatch(&exec, "Q", &rbac, "op", &q, &mut inv);
     assert_eq!(out, HandlerOutcome::Denied);
@@ -149,25 +190,122 @@ fn f22_control_pending_invocation_with_wrong_def_is_refused() {
     assert_eq!(exec.count(), 0);
 }
 
-// ── F23: required_role None skips RBAC ──
+// ── F23: closed by ACTION-GATE (lance-graph #2369) ──
+//
+// Historical evidence (docs/d2r/07-falsifier-run.md): F23 fired. A def with
+// `required_role: None` committed for an actor holding no roles, because
+// `None` skipped RBAC. Under ACTION-GATE that behaviour is gone:
+//
+// - Missing metadata no longer compiles. `ActionDef.access` is a required
+//   field of type `ActionAccess { Public, Restricted(role) }` with no
+//   `Default`, so a def cannot be built without declaring its access. The
+//   contract pins this with compile_fail doctests in `action.rs`; the old
+//   `def("P", None, None)` call this falsifier used is a type error.
+// - Open access is an explicit, reviewable `ActionAccess::Public`.
+// - `Restricted` requires the role to be held AND granted on the class.
+//
+// The witnesses below replace the firing test. Each refusal also shows the
+// executor was never reached. `Committed` is admission, not landing: F30
+// below still shows nothing records that the effect completed.
 
 #[test]
-fn f23_no_required_role_commits_for_an_actor_without_roles() {
+fn f23_closed_explicit_public_admits_a_role_less_actor() {
+    let exec = Counting::default();
     let rbac = Rbac { revoked: false };
-    let d = def("P", None, None);
+    let d = def("P", ActionAccess::Public, None);
     let mut inv = pending("P");
-    let st = inv.commit_via(&d, &rbac, "nobody", &GateDecision::Flow, None, 1000);
-    println!("F23 state for role-less actor, required_role None: {st:?}");
-    assert_eq!(st, ActionState::Committed, "F23 fires: RBAC not consulted");
+    let out = dispatch(&exec, "P", &rbac, "nobody", &d, &mut inv);
+    assert_eq!(out, HandlerOutcome::Done);
+    assert_eq!(inv.state, ActionState::Committed);
+    assert_eq!(exec.count(), 1);
 }
 
 #[test]
-fn f23_control_required_role_missing_is_failed() {
+fn f23_closed_public_is_still_vetoed_by_the_state_guard() {
+    let exec = Counting::default();
     let rbac = Rbac { revoked: false };
-    let d = def("P", Some("operator"), None);
+    let guard = Some(StateGuard {
+        field: "status",
+        value: "ready",
+    });
+    let d = def("P", ActionAccess::Public, guard);
     let mut inv = pending("P");
-    let st = inv.commit_via(&d, &rbac, "nobody", &GateDecision::Flow, None, 1000);
-    assert_eq!(st, ActionState::Failed);
+    let out = dispatch(&exec, "P", &rbac, "nobody", &d, &mut inv);
+    assert_eq!(out, HandlerOutcome::Escalated);
+    assert_eq!(exec.count(), 0);
+}
+
+#[test]
+fn f23_closed_restricted_actor_without_roles_is_refused() {
+    let exec = Counting::default();
+    let rbac = Rbac { revoked: false };
+    let d = def("P", OPERATOR, None);
+    let mut inv = pending("P");
+    let out = dispatch(&exec, "P", &rbac, "nobody", &d, &mut inv);
+    assert_eq!(out, HandlerOutcome::Denied);
+    assert_eq!(inv.state, ActionState::Failed);
+    assert_eq!(exec.count(), 0);
+}
+
+#[test]
+fn f23_closed_restricted_role_held_but_not_granted_is_refused() {
+    let exec = Counting::default();
+    let rbac = Rbac { revoked: false };
+    let d = def("P", ActionAccess::Restricted("clerk"), None);
+    let mut inv = pending("P");
+    let out = dispatch(&exec, "P", &rbac, "clerk", &d, &mut inv);
+    assert_eq!(out, HandlerOutcome::Denied);
+    assert_eq!(inv.state, ActionState::Failed);
+    assert_eq!(exec.count(), 0);
+}
+
+#[test]
+fn f23_closed_restricted_empty_role_is_refused() {
+    let exec = Counting::default();
+    let rbac = Rbac { revoked: false };
+    let d = def("P", ActionAccess::Restricted(""), None);
+    let mut inv = pending("P");
+    let out = dispatch(&exec, "P", &rbac, "op", &d, &mut inv);
+    assert_eq!(out, HandlerOutcome::Denied);
+    assert_eq!(exec.count(), 0);
+}
+
+#[test]
+fn f23_closed_lawful_role_and_grant_commits() {
+    let exec = Counting::default();
+    let rbac = Rbac { revoked: false };
+    let d = def("P", OPERATOR, None);
+    let mut inv = pending("P");
+    let out = dispatch(&exec, "P", &rbac, "op", &d, &mut inv);
+    assert_eq!(out, HandlerOutcome::Done);
+    assert_eq!(inv.state, ActionState::Committed);
+    assert_eq!(exec.count(), 1);
+}
+
+#[test]
+fn f23_closed_grant_on_another_class_is_refused() {
+    const OTHER: u32 = 0x0C05_0000;
+    let exec = Counting::default();
+    let rbac = Rbac { revoked: false };
+    let d = def_on(OTHER, "P", OPERATOR, None);
+    let mut inv =
+        ActionInvocation::pending(OTHER, "P", NodeGuid::new(OTHER, 0, 0, 0, 0, 0), 1, 0, 0);
+    let out = dispatch(&exec, "P", &rbac, "op", &d, &mut inv);
+    assert_eq!(out, HandlerOutcome::Denied);
+    assert_eq!(inv.state, ActionState::Failed);
+    assert_eq!(exec.count(), 0);
+}
+
+#[test]
+fn f23_closed_wrong_action_is_refused() {
+    let exec = Counting::default();
+    let rbac = Rbac { revoked: false };
+    let d = def("Q", OPERATOR, None);
+    let mut inv = pending("P");
+    let out = dispatch(&exec, "Q", &rbac, "op", &d, &mut inv);
+    assert_eq!(out, HandlerOutcome::Denied);
+    assert_eq!(inv.state, ActionState::Failed);
+    assert_eq!(exec.count(), 0);
 }
 
 // ── F27: re-drive after revocation still executes ──
@@ -175,19 +313,26 @@ fn f23_control_required_role_missing_is_failed() {
 #[test]
 fn f27_redrive_after_revocation_reaches_executor() {
     let exec = Counting::default();
-    let d = def("P", Some("operator"), None);
+    let d = def("P", OPERATOR, None);
     let mut inv = pending("P");
     let _ = dispatch(&exec, "P", &Rbac { revoked: false }, "op", &d, &mut inv);
     assert_eq!(exec.count(), 1);
     let out = dispatch(&exec, "P", &Rbac { revoked: true }, "op", &d, &mut inv);
-    println!("F27 outcome after revocation: {out:?}, count {}", exec.count());
-    assert_eq!(exec.count(), 2, "F27 fires: revoked actor's re-drive executed");
+    println!(
+        "F27 outcome after revocation: {out:?}, count {}",
+        exec.count()
+    );
+    assert_eq!(
+        exec.count(),
+        2,
+        "F27 fires: revoked actor's re-drive executed"
+    );
 }
 
 #[test]
 fn f27_control_revoked_actor_on_fresh_invocation_is_refused() {
     let exec = Counting::default();
-    let d = def("P", Some("operator"), None);
+    let d = def("P", OPERATOR, None);
     let mut inv = pending("P");
     let out = dispatch(&exec, "P", &Rbac { revoked: true }, "op", &d, &mut inv);
     assert_eq!(out, HandlerOutcome::Denied);
@@ -196,9 +341,9 @@ fn f27_control_revoked_actor_on_fresh_invocation_is_refused() {
 
 // ── F24–F26: the action-ws daemon ──
 
-fn route(predicate: &'static str, role: Option<RoleId>, guard: Option<StateGuard>) -> Route {
+fn route(predicate: &'static str, access: ActionAccess, guard: Option<StateGuard>) -> Route {
     Route {
-        action: def(predicate, role, guard),
+        action: def(predicate, access, guard),
         signature: vec![ActionParam {
             name: "command".to_owned(),
             mandatory: true,
@@ -215,10 +360,10 @@ fn daemon(exec: &Counting, actor: &str) -> Daemon<Rbac, Counting> {
         GateDecision::Flow,
         1000,
     )
-    .with_route(route("Run", Some("operator"), None))
+    .with_route(route("Run", OPERATOR, None))
     .with_route(route(
         "Guarded",
-        Some("operator"),
+        OPERATOR,
         Some(StateGuard {
             field: "status",
             value: "ready",
@@ -243,10 +388,12 @@ fn frame(id: &str, capability: &str, node: Option<&str>) -> String {
 fn types(frames: &[String]) -> Vec<String> {
     frames
         .iter()
-        .map(|f| serde_json::from_str::<serde_json::Value>(f).unwrap()["type"]
-            .as_str()
-            .unwrap()
-            .to_owned())
+        .map(|f| {
+            serde_json::from_str::<serde_json::Value>(f).unwrap()["type"]
+                .as_str()
+                .unwrap()
+                .to_owned()
+        })
         .collect()
 }
 
@@ -266,7 +413,12 @@ fn f24_same_wire_id_delivered_twice_runs_twice() {
     let f = frame("aaaaaaaaaaaa-1", "Run", None);
     let a = d.react(&f);
     let b = d.react(&f);
-    println!("F24 replies {:?} / {:?}, executor count {}", types(&a), types(&b), exec.count());
+    println!(
+        "F24 replies {:?} / {:?}, executor count {}",
+        types(&a),
+        types(&b),
+        exec.count()
+    );
     assert_eq!(exec.count(), 2, "F24 fires: no dedup on the wire id");
 }
 
@@ -307,19 +459,35 @@ fn f25_control_allowed_frame_acks_and_executes() {
 fn f26_guarded_action_refused_whatever_node_is_supplied() {
     let exec = Counting::default();
     let d = daemon(&exec, "op");
-    let with = d.react(&frame("aaaaaaaaaaaa-5", "Guarded", Some("0c040000-0001-0002-0003-000000000004")));
+    let with = d.react(&frame(
+        "aaaaaaaaaaaa-5",
+        "Guarded",
+        Some("0c040000-0001-0002-0003-000000000004"),
+    ));
     let without = d.react(&frame("aaaaaaaaaaaa-6", "Guarded", None));
-    println!("F26 guarded with node: {}, without: {}", result_text(&with), result_text(&without));
+    println!(
+        "F26 guarded with node: {}, without: {}",
+        result_text(&with),
+        result_text(&without)
+    );
     assert!(result_text(&with).contains("escalated"));
     assert!(result_text(&without).contains("escalated"));
-    assert_eq!(exec.count(), 0, "F26 fires: guarded action never runs via the daemon");
+    assert_eq!(
+        exec.count(),
+        0,
+        "F26 fires: guarded action never runs via the daemon"
+    );
 }
 
 #[test]
 fn f26_control_unguarded_action_executes() {
     let exec = Counting::default();
     let d = daemon(&exec, "op");
-    let out = d.react(&frame("aaaaaaaaaaaa-7", "Run", Some("0c040000-0001-0002-0003-000000000004")));
+    let out = d.react(&frame(
+        "aaaaaaaaaaaa-7",
+        "Run",
+        Some("0c040000-0001-0002-0003-000000000004"),
+    ));
     assert!(result_text(&out).contains("ran"));
     assert_eq!(exec.count(), 1);
 }
@@ -333,7 +501,7 @@ fn f26_control_unguarded_action_executes() {
 
 fn deliver(exec: &Counting, crash_before_effect: bool) {
     let rbac = Rbac { revoked: false };
-    let d = def("P", Some("operator"), None);
+    let d = def("P", OPERATOR, None);
     let mut inv = pending("P");
     if !crash_before_effect {
         let _ = dispatch(exec, "P", &rbac, "op", &d, &mut inv);
@@ -346,7 +514,10 @@ fn f30_effect_then_crash_then_redelivery_applies_twice() {
     let exec = Counting::default();
     deliver(&exec, false); // effect ran, then crash
     deliver(&exec, false); // redelivery after restart
-    println!("F30 side effects after crash-after-effect + redelivery: {}", exec.count());
+    println!(
+        "F30 side effects after crash-after-effect + redelivery: {}",
+        exec.count()
+    );
     assert_eq!(exec.count(), 2, "F30 fires: the effect was applied twice");
 }
 
