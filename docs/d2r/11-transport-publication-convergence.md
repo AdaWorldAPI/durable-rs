@@ -2,7 +2,7 @@
 
 **Coordination:** EXO-555 / EXO-552  
 **Source pin:** `AdaWorldAPI/lance-graph@719c575f50399711e9e563f89cc4a88a80eae560`  
-**Status:** source-audited evidence only; no production change, no reference-fork change, no D3 approval  
+**Status:** source-audited evidence only; no production change, no reference-fork change, no D3 approval; `MailboxFleet` is quarantined and detached deferred owner lookup is **BLOCKED BY QUARANTINE**  
 **Ownership boundary:** Flow owns relational commutation. This ledger consumes Flow's byte-chain handoff and does not repeat or extend the relational investigation.
 
 For compact citations below, `LG:` means a path at the exact source pin above. The browsable base is:
@@ -22,10 +22,10 @@ Grades are **OBSERVED** (read at the pin), **INFERRED** (reasoning from observed
 3. **OBSERVED — the documented descriptor model was not realized because its live plumbing was never connected.** The repository explicitly calls it `DECLARED`, `UNWIRED`, `declared-but-unbuilt`, and `implementation debt / interim wiring`. `BatchWriter<P>` is descriptor-capable, and examples/tests use mailbox-less row-range descriptors, but the supervisor seam is concrete `BatchWriter<Vec<u8>>`, `SweepSlot.payload` is `Vec<u8>`, and no live persistence caller reaches `NodeRowPacket::as_le_bytes`.  
    Evidence: `LG:crates/lance-graph-planner/src/batch_writer.rs:12-20,30-39,95-107,132-180`; `LG:crates/lance-graph-supervisor/src/cycle_driver.rs:337-393`; `LG:crates/lance-graph-planner/src/persist_sink.rs:165-194`; `LG:docs/lotus/SEAL-FINALIZATION-MAP.md:141-162`; `LG:docs/lotus/CASCADE-ACCUMULATED-SEAL-SPEC.md:80-128`; `LG:.claude/board/entries/2026-09-23-freeze-at-64k-is-hash-and-copy-not-order.md:20-34`.
 
-4. **INFERRED — this is unfinished caller/sink migration, not evidence that descriptor transport failed a technical gate.** The history records the zero-copy ruling, repeated unwired-status audits, and later connection of DR/lane callers to the already-byte-based `CycleWriter`. No inspected source or commit records an experiment showing that descriptors could not preserve fire-and-forget. The real missing piece is an owner/source resolution invocation at flush, not a new persistence architecture.
+4. **INFERRED — this is unfinished caller/sink migration, not evidence that descriptor transport failed a technical gate.** The history records the zero-copy ruling, repeated unwired-status audits, and later connection of DR/lane callers to the already-byte-based `CycleWriter`. No inspected source or commit records an experiment showing that descriptors could not preserve fire-and-forget. The earlier shorthand that the missing piece was an owner/source resolver is withdrawn: under the operative ruling, any detached `MailboxId → owner` capability is **BLOCKED BY QUARANTINE**, not authorization to adopt or replace one.
 
-5. **OBSERVED + INFERRED — #2160 borrows, canonical geometry, and sole SoA ownership provide necessary native facts, but are not sufficient native transport as currently composed.** They supply owner identity, checked lane addresses, zero-copy borrows, and durable widths. They do not currently give the background writer a live source/fleet resolver, and their borrows cannot simply be retained in the queued job. In addition, the documented `NodeRowPacket` is over contiguous `[NodeRow]`, whereas the real `MailboxSoA` explicitly owns separate SoA columns. The exact gap must not be hidden behind the phrase “zero-copy descriptor.”  
-   Evidence: §§4–5 below.
+5. **OBSERVED + INFERRED — #2160 borrows, canonical geometry, and sole SoA ownership provide necessary native facts, but are not sufficient detached native transport.** They supply owner identity, checked lane addresses, zero-copy borrows, and durable widths while the caller supplies the live source and frame. They do not make those borrows transferable after the owner publication ends. In addition, the documented `NodeRowPacket` is over contiguous `[NodeRow]`, whereas the real `MailboxSoA` explicitly owns separate SoA columns. The exact limits must not be hidden behind the phrase “zero-copy descriptor.”  
+   Evidence: §§4–5 and §8 below.
 
 6. **OBSERVED — durability reconciliation, authoritative publication, and restart reconstruction already have a separate cycle-store boundary.** Nothing in this byte-chain finding requires moving those concerns into native lane transport or introducing snapshot isolation, frozen generations, MVCC, another owner, or another writer.  
    Evidence: §6 below.
@@ -79,7 +79,7 @@ Repository history: `1b52788419fe07a0c4938732204de4e8a6fd3902` (“background cy
 
 | existing contract | observed capability | transport limit at this pin |
 |---|---|---|
-| Sole `MailboxSoA<N>` ownership and `cast_on_behalf` | The mailbox owns its columns; `cast_on_behalf` derives `on_behalf` from `self.mailbox_id()`, preserving owner pairing without putting an owner field in the DTO. `LG:crates/cognitive-shader-driver/src/mailbox_soa.rs:14-27,58-153,776-812`. | Ownership authority is not a flush-time source resolver. `CycleWriter` currently receives only its sink and queued owned jobs. |
+| Sole `MailboxSoA<N>` ownership and `cast_on_behalf` | The mailbox owns its columns; `cast_on_behalf` derives `on_behalf` from `self.mailbox_id()`, preserving owner pairing without putting an owner field in the DTO. `LG:crates/cognitive-shader-driver/src/mailbox_soa.rs:14-27,58-153,776-812`. | This proves owner pairing at cast, not deferred owner reacquisition. `CycleWriter` currently receives only its sink and queued owned jobs. No resolver may be inferred from the pairing. |
 | `BatchWriter<P>` and descriptor prior art | Generic payload staging is content-blind. Examples use `RowSpanDescriptor { row_lo,row_hi,cycle }`; tests use `DirtyRange { first_row,rows,cycle }`. Ownership rides the cast pairing. `LG:crates/lance-graph-planner/examples/blw_rows.rs:521-538,1085-1143`; `LG:crates/cognitive-shader-driver/src/mailbox_soa.rs:1817-1877`. | These are examples/tests. The supervisor drain accepts only `BatchWriter<Vec<u8>>`; the descriptor never reaches the durable sink. |
 | `LaneBinding` / `LaneAddr` | Binding carries route, frame, scope, selection coordinate space, field references, and `(field,LaneAddr)` mappings, never values. It can be kept in a `MapTable`; `addr(field)` returns the resolved address. `LG:crates/lance-graph-dt64/src/lane.rs:28-43,255-278,390-420`. | `MapLog::advance_lanes` reduces this to `addr.lane: u16` plus caller-supplied `TileId` and borrowed values for immediate encoding. It does not submit the binding, coordinate space, source, or frame store to the writer. `LG:crates/lance-graph-dt64-lance/src/lib.rs:421-450,503-540`. |
 | #2160 `borrow_all_at` | Validates the binding and current frame, returns borrowed lanes one at a time, and returns the original positions without allocation, preserving order/repeats. `LG:crates/lance-graph-dt64/src/lane.rs:829-874,901-935`. | The returned `PresentLanes` borrows both the binding and source. It is not an owned, `'static` queued transport value. It proves native access while the source borrow is valid, not asynchronous resolution after the call returns. |
@@ -89,14 +89,14 @@ Repository history: `1b52788419fe07a0c4938732204de4e8a6fd3902` (“background cy
 
 ### Sufficiency answer
 
-**INFERRED:** existing contracts already provide the owner identity, native addresses, checked borrow mechanism, and physical widths that a descriptor needs. They do **not** yet provide the complete native transport because the submitted form discards the source/binding context and the background writer has no lawful invocation back into the sole owner at flush.
+**OBSERVED + INFERRED:** existing contracts provide owner identity, native addresses, checked borrows, and physical widths for resident access while the caller still holds the source and current frame. They do **not** establish detached flush dereference after that publication ends. Any composition requiring rediscovery of the owner object from its ID is **BLOCKED BY QUARANTINE**; this ledger supplies no substitute.
 
-**OBSERVED:** the borrowed packet itself is deliberately not `Clone`/`Copy`; its contract says a borrow must not escape its mailbox and that work elsewhere takes an address and resolves it against the corpus there. This supports address-based flush resolution and rules out merely stuffing `NodeRowPacket<'a>` or `PresentLanes<'_, '_>` into the Tokio queue.  
+**OBSERVED:** the borrowed packet itself is deliberately not `Clone`/`Copy`; its contract says a borrow must not escape its mailbox and that work elsewhere takes an address and resolves it against the corpus there. This rules out merely stuffing `NodeRowPacket<'a>` or `PresentLanes<'_, '_>` into the Tokio queue. It is not evidence that the current detached writer already has such a corpus or a lawful invocation into it.  
 Evidence: `LG:crates/lance-graph-contract/src/canonical_node.rs:1812-1833`.
 
-## 5. Exact missing invocation points
+## 5. Exact unwired boundaries and quarantine disposition
 
-The following are observed code boundaries, not a proposal for a replacement architecture:
+The following are observed code boundaries and dependency findings, not a proposal for a replacement architecture:
 
 1. **Descriptor erasure at the supervisor adapter.** `collect_casts(writer: &mut BatchWriter<Vec<u8>>, ...)` constructs concrete `SweepSlot { payload: Vec<u8> }`. Generic descriptors stop here.  
    `LG:crates/lance-graph-supervisor/src/cycle_driver.rs:337-393`.
@@ -104,13 +104,13 @@ The following are observed code boundaries, not a proposal for a replacement arc
 2. **Concrete owned payload throughout seal/freeze.** `SweepSlot.payload`, `DetachedCycleBatch.landings`, and `DetachedCycleBatch.image` all require owned bytes. `persist_cycle` tests payload emptiness, freezes owned artifacts, and passes the owned batch to `WalSink`.  
    `LG:crates/lance-graph-planner/src/persist_sink.rs:165-194,345-390,580-633`.
 
-3. **No owner/source resolver in background seal.** `seal_cycle` takes `&mut S`, `CycleFrame`, and `Vec<SweepSlot>`; it has no fleet, `LaneSource`, `LaneBinding`, `FrameStore`, or resolution callback. `CycleWriter::run` calls it with only `&mut self.sink`, the frame, and `job.casts`.  
+3. **No owner/source capability in background seal.** `seal_cycle` takes `&mut S`, `CycleFrame`, and `Vec<SweepSlot>`; it has no owner, `LaneSource`, `LaneBinding`, `FrameStore`, or resolution callback. `CycleWriter::run` calls it with only `&mut self.sink`, the frame, and `job.casts`. The quarantined supervisor fleet appears elsewhere in the driver; that is dependency identification only, not architectural precedent.  
    `LG:crates/lance-graph-supervisor/src/cycle_driver.rs:434-460`; `LG:crates/lance-graph-supervisor/src/cycle_writer.rs:300-347`.
 
 4. **No live real-owner envelope at the Lance membrane.** At the pin, the only non-test production `SoaEnvelope` implementation found is `NodeRowPacket<'a>` over `[NodeRow]`; `MailboxSoA` has none. `NodeRowPacket::new` has other callers (including contract OCR and the deprecated symbiont bridge), but no cycle-writer caller reaches it.  
    `LG:crates/lance-graph-contract/src/canonical_node.rs:1800-1898`; `LG:crates/lance-graph-contract/src/ocr.rs:218`; `LG:crates/cognitive-shader-driver/src/mailbox_soa.rs:135-176`; `LG:docs/lotus/SEAL-FINALIZATION-MAP.md:149-155`.
 
-**Exact missing contract (INFERRED):** at the existing flush seam, the writer must be able to resolve the descriptor against the same sole owner's current native source under the correct frame/coordinate space and obtain a borrow there. The current signatures provide no such invocation. This is the missing transport evidence. It is not evidence for a snapshot, frozen row generation, second owner, new writer, or new persistence carrier.
+**Disposition (OBSERVED + INFERRED):** the current signatures do not implement the documented live-state flush. In the inspected supervisor persistence path, the only post-cast `MailboxId → owner object` mechanism is quarantined `MailboxFleet`. Detached deferred dereference is therefore **BLOCKED BY QUARANTINE**. No new resolver is proposed, and none is inferred from `BatchWriter::resolve_owner`, `LaneSource`, `SoaEnvelope`, or #2160. This blocker is not evidence for a snapshot, frozen generation, second owner, new writer, or new persistence carrier.
 
 ## 6. Fire-and-forget and publication remain at the existing boundary
 
@@ -128,35 +128,74 @@ The following are observed code boundaries, not a proposal for a replacement arc
 
 - **INFERRED:** non-blocking submission and zero-copy production are separate obligations. The current handle satisfies the former after C1/C2 have already been paid; it does not make those pre-submit copies architecturally necessary.
 
+- **OBSERVED — implemented byte-path ordering:** values are encoded into owned bytes before `try_submit`; the submitted cycle seals those bytes. A later resident mutation is not reflected in that already-submitted batch unless another cast/cycle carries it. `CycleWriter` orders cycle seals and base versions, not arbitrary owner mutations.  
+  `LG:crates/lance-graph-dt64-lance/src/lib.rs:109-152,503-541`; `LG:crates/lance-graph-supervisor/src/cycle_writer.rs:29-39,300-354`.
+
+- **OBSERVED as historical design, not current implementation:** Addendum-7 defines the intended descriptor operation as reading the live backing store at flush. One physical row flush then satisfies earlier stacked intents, last-state-wins is the replay target, and the move log retains ordered history. Because descriptor flush is unwired—and detached owner access is blocked by quarantine—this is not a promise made by the current byte path. No general “state at cycle boundary” guarantee is claimed.  
+  `LG:.claude/v3/INTEGRATION-PLAN.md:292-308`; `LG:.claude/v3/knowledge/d-mbx-a6-owner-consume-and-persistence.md:20-46`.
+
 No B3, writer-topology, reconciliation, or restart-overlap conclusion from D2-R10 is changed by this ledger.
 
 ## 7. Shared handoff and convergence conditions
 
 ### For CC (EXO-555)
 
-The shared finding is the exact unwired path in §5. The next implementation discussion can start from existing owner/address contracts and the existing cycle sink; it does not need another architecture or another relational investigation. D3 production implementation remains unapproved here.
+This leg contributes a retraction and a usable boundary, not a request for another architecture. Do not adopt `MailboxFleet` as descriptor authority, extend it, add dependencies on it, or route native landing/deferred persistence through it. Do not replace it with another fleet, registry, resolver authority, or ownership abstraction. The detached descriptor path is **BLOCKED BY QUARANTINE** at the owner-access boundary identified in §5. D3 production implementation remains unapproved.
 
 ### For Flow (relational commutation)
 
-This leg consumed the supplied byte-chain handoff and did not reopen relational composition. Native transport findings are compatible with address correspondence: lane addresses and borrows already exist independently of tuple materialization. Nothing here requires a tuple carrier, global-ID round trip, or Cube-owned persistence columns.
+This leg consumed the supplied byte-chain handoff and did not reopen relational composition. The reusable native facts are source-owned addressing, current-frame validation, and in-place `borrow_all` access. They already exist independently of tuple materialization. Nothing here requires a tuple carrier, global-ID round trip, Cube-owned persistence columns, or native landing through the quarantined fleet.
 
-### PROPOSED evidence gates, not implementation authorization
+### Constraints other sessions can apply directly
 
-A future minimal transport witness should be judged against the existing documented contract, with the cycle-store semantics held constant:
+1. Treat `BatchWriter::resolve_owner` only as the existing `MailboxId → MailboxId` delegation cache. It neither returns nor lends an owner object.
+2. Keep `Published`, `NodeRowPacket`, `PresentLanes`, and publication-scoped `LaneAddr`/`LaneBinding` values inside their lawful source/frame lifetime. Do not queue them as context-free durable descriptors.
+3. Classify resident zero-copy access, descriptor transport without payload copies, and Arrow physical encoding separately. None proves either of the others.
+4. Preserve the actual pre-submit byte semantics and the historical live-flush design as distinct claims. Do not call the former “live state at flush.”
+5. Where deferred owner access exists only through `MailboxFleet`, stop at **BLOCKED BY QUARANTINE**. No substitute transport composition is supplied here.
 
-1. A descriptor/address reaches the existing flush seam without C1/C2 eager payload materialization.
-2. Resolution occurs against the real sole SoA owner under the valid frame/coordinate space; stale, foreign, or vanished resolution fails closed rather than reading a same-numbered lane from another source.
-3. Freeze/coalescing selects descriptors/registers without C4 payload cloning; no snapshot isolation or frozen generation is introduced.
-4. The single flush dereference feeds the existing Arrow membrane. Any digest change remains a separately reviewed cycle-store identity decision, not silently bundled with transport.
-5. Existing `(cycle,batch_hash)` reconciliation, `SealTicket`, durable-prefix, failure-poisoning, and restore behavior remain unchanged unless separately authorized.
-6. Normal fire-and-forget performs no Lance payload readback; restore-only R1 remains outside the resident hot path.
+## 8. Recovered Contract/Planner lineage
 
-These gates restate the repository's existing zero-copy doctrine and the obligations exposed by this audit. They are not a competing design and were not executed in this leg.
+### 8.1 Delegated ownership is established at cast, not recovered at flush
 
-## 8. Evidence limits
+**OBSERVED:** Addendum-6's original payload is `(mailbox, dirty row-range, cycle) + intent moves`; deltas stay in the SoA and the intended sink reads at flush. The later executable examples refine the DTO to owner-free `RowSpanDescriptor { row_lo, row_hi, cycle }`, while `MailboxSoA::cast_on_behalf` derives `on_behalf` from `self.mailbox_id()`. `owner_adapter::emit_bootstrap_intent` rebinds only the bootstrap owner/cycle sentinel and refuses to re-own an already-owned move. Thus the original lineage proves owner-descriptor pairing at cast and ordered descriptor drain, not owner-object recovery after the cast scope ends.  
+Evidence: `LG:.claude/v3/INTEGRATION-PLAN.md:265-308`; `LG:crates/lance-graph-planner/examples/blw_rows.rs:521-538,1085-1143`; `LG:crates/lance-graph-planner/src/owner_adapter.rs:54-100`; `LG:crates/cognitive-shader-driver/src/mailbox_soa.rs:776-812,1817-1877`.
+
+**OBSERVED:** `BatchWriter::resolve_owner` accepts a closure returning another `MailboxId` and caches that ID. Its source calls this the W1c delegation cache. It is not a `MailboxSoA` lookup, source borrow, frame witness, or flush resolver.  
+Evidence: `LG:crates/lance-graph-planner/src/batch_writer.rs:92-107,152-181`; `LG:.claude/v3/knowledge/mailbox-kanban-model.md:69-86`.
+
+### 8.2 Facet and envelope geometry carry no deferred owner capability
+
+**OBSERVED:** the V3 facet has a fixed 16-byte stride—4-byte class/address prefix plus 12-byte content-blind payload. Slot purity forbids putting ownership into a facet slot; `SoaEnvelope::mailbox_owner` is the nominal ownership stamp on the envelope. Neither the facet nor its `ColumnDescriptor.row_offset` is a mailbox-object address.  
+Evidence: `LG:.claude/v3/soa_layout/le-contract.md:12-48,294-310,341-361`; `LG:crates/lance-graph-contract/src/soa_envelope.rs:86-117,151-201`.
+
+**OBSERVED:** the original `SoaEnvelope` doctrine calls this an in-place backing-store descriptor, explicitly not a transmitted packet. Its views are `&self` borrows and cannot outlive the implementing owner. Its required `as_le_bytes` representation is one contiguous row-strided sequence of `row_stride * n_rows` bytes; `column_le(row, col)` carves inside one such row.  
+Evidence: `LG:crates/lance-graph-contract/src/soa_envelope.rs:1-39,142-216`; historical introduction and correction commits `4d0774b6e9cbbe1e072c14b27b27b80a4d824ec2` and `edf0a9dfef12d27544dfcf383663bbc2497236a2`.
+
+**OBSERVED + INFERRED:** `NodeRowPacket` lawfully supplies that contiguous representation for `&[NodeRow]`. Real `MailboxSoA<N>` instead owns independent arrays and boxed planes and implements no `SoaEnvelope` at the pin. Therefore `NodeRowPacket` is not proof of zero-copy transport for those separate columns. Resident typed-column access can be zero-copy; a queued descriptor can be payload-copy-free; Arrow `FixedSizeBinary(512)` encoding can still copy into its physical buffers. Full canonical-row encoding directly from every separate `MailboxSoA` column is not implemented or assumed here, and no row materialization is proposed.
+
+### 8.3 #2160 proves checked in-place reads, not deferred persistence
+
+**OBSERVED:** [lance-graph#2160](https://github.com/AdaWorldAPI/lance-graph/pull/2160) defines `borrow_all_at` for `identity[index]`-shaped reads. At the pin, its caller still supplies `&BindStore`, the source's own `&FrameStore`, `&source`, positions, and the frame under which they were resolved. It checks the bound route/mapping and current frame, returns source borrows without allocation, and hands the positions back in their original order with repeats. It neither stores a source nor creates an owned queued transport value.  
+Evidence: `LG:crates/lance-graph-dt64/src/lane.rs:54-82,696-764,829-874,901-935`.
+
+**OBSERVED:** `MailboxLanes` makes the lifetime constraint explicit. One `Published<'a>` is a shared owner borrow; each socket has its own `FrameStore` and process-wide socket number in `CoordSpace.coordinates`. Frames, bindings, selections, and lane addresses are valid only for that publication and are foreign to a later publication, even of the same mailbox. Nothing survives the borrow and nothing is replayable.  
+Evidence: `LG:crates/lance-graph-mailbox-lanes/src/lib.rs:1-39,156-193,202-231,297-340`.
+
+### 8.4 Operative disposition
+
+**INFERRED:** the recovered original lineage supplies no source-proven detached composition that dereferences a descriptor after the original owner borrow ends. In the inspected supervisor persistence path, that missing capability exists only through quarantined `MailboxFleet`. The result is therefore **BLOCKED BY QUARANTINE**, not a new resolver design. A same-scope owner borrow would be a different synchronous execution contract and is not promoted as a substitute. Claiming a smallest detached composition under these constraints would repeat the withdrawn architectural invention.
+
+## 9. Publication and recovery remain separate
+
+[durable-rs#13](https://github.com/AdaWorldAPI/durable-rs/pull/13) remains the publication/recovery context. Its strict expected-version CAS candidate reconciles at the head by data, strict-publishes on the frame's base version, and reconciles again on conflict; its local filesystem witnesses identify conditional manifest creation as the commit point, and route recovery restores/fast-forwards the clock before the first new claim. These are consumed #13 receipts, not executions by this transport leg.
+
+CAS does not resolve a descriptor, supply an SoA owner, or encode separate columns. It stays at authoritative cycle-store publication, separate from transport. No production CAS wiring is approved or added here.
+
+## 10. Evidence limits
 
 - **UNVERIFIED at runtime:** no Rust test, benchmark, allocator trace, or Lance write was executed by this transport leg. All runtime claims above are source-level control/data-flow conclusions.
 - **OBSERVED as historical records only:** the 64k freeze timings and background-writer latency figures in repository documents/commits were not reproduced and are not used as current measurements.
 - **UNVERIFIED:** the exact internal arrow-rs memcpy implementation behind `FixedSizeBinaryBuilder::append_value`; the call boundary and owning builder are source-observed.
-- **UNVERIFIED:** a safe, production-quality flush resolver and its concurrency/lifetime behavior do not exist at this pin and were not designed or tested here.
+- **UNVERIFIED:** owner-local flush scheduling and its concurrency/lifetime behavior are not implemented at this pin and were not designed or tested here. Any detached ID-based owner lookup remains **BLOCKED BY QUARANTINE**.
 - **OBSERVED:** original receipts are untouched; this document adds evidence only and modifies neither `lance-graph` production code nor the reference fork.
